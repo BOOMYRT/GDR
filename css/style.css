@@ -1,4 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap');
+
+/* page entière */
+
+* {
+    font-family: 'Montserrat';  /* définit la police */
+
+}
+
+body{
+    margin: 0 auto;   /*suppression marge*/
+}
+
+/* tete de page */
+
+header.header {
+    display: flex; /* met le texte du menu à droite */
+    align-items: center; /* aligne le texte par rapport au logo */
+}
+
+
+header.header img {
+    width: 200px;  /*définit taille logo */
+}
 
 section.top-page {
     background: url('../images/vue-dessus-table-bois-texture-bois-fond-bois_705027-1347.png');
+    /*background-size: cover;*/
+    height: 50vh ;  /*définit taille arrière plan*/
+    padding: 25px ; /* rajoute une marge verticale */
+
 }
+
+/* page de bienvenue (landing page) */
+
+.landing-page {
+    padding: 20px 50px; /* marge 20px de hauteur et 50px vers la gauche */
+
+}
+
+.big-title {
+   color:white;
+   font-size: 50px;
+   font-family: 'Abril FatFace';    /* définit la police */
+}
+
+.scroll-down {
+    color: white;
+    text-decoration: none; /* enleve le soulignage sur scroll */
+    position: absolute;  /*permet de faire abstraction des uatres élément et de pouvoir modifier la position du scroll sans impacter le reste */
+    bottom: 10px;
+}
+
+/* menu de navigation */
+
+nav.nav {
+    display: flex;  /*  affichage du menu sur une ligne */
+    justify-content: space-between;
+    list-style: none; /* enlève les points */
+    width: 400px; /* rajoute un espace entre chaque texte */
+    margin-left: 30px;  /* rajout d'une marge décalant le texte à 30 pixels vers la gauche */
+}
+
+nav.nav li{
+    color: white; /* met le texte du menu en blanc */
+}
+
+
