@@ -62,8 +62,17 @@ nav.nav {
     margin-left: 30px;  /* rajout d'une marge décalant le texte à 30 pixels vers la gauche */
 }
 
+/*texte du menu */
+
 nav.nav li{
     color: white; /* met le texte du menu en blanc */
+    text-transform: uppercase; /* met le texte du menu en majuscule */
+    border: 1px solid; /* ajoute de l'épaisseur à la bordure */
+    font-weight: 500;  /* ajoute de l'épaisseur au texte */
+    transition: 0.6s ease;
+
+
 }
+
 
 
