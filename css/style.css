@@ -64,7 +64,7 @@ nav.nav {
 
 /*texte du menu */
 
-nav.nav li{
+nav.nav a{
     color: white; /* met le texte du menu en blanc */
     text-transform: uppercase; /* met le texte du menu en majuscule */
     border: 1px solid; /* ajoute de l'épaisseur à la bordure */
@@ -73,6 +73,12 @@ nav.nav li{
 
 
 }
+
+nav.nav a:hover{
+    background-color: rgb(106, 123, 123);
+    color: black;
+}
+
 
 
 
