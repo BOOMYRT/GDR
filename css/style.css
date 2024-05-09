@@ -177,6 +177,196 @@ nav.nav a:hover{
     flex: 0 0 70%; 
 }
 
+.jeux .jeu4 {
+    display: flex;
+    flex-wrap: wrap;    /* utile pour le format mobile */
+    justify-content: center;
+    margin-bottom: 20px;
+}
 
+.jeux .jeu4 .left img{
+    height: 300px;
+    width: 300px;
+    margin-top: 5px; /* utile pour le format mobile */
+}
+
+.jeux .jeu4 .right{
+    flex: 0 0 30%; 
+    padding: 20px;
+    background-color: black;
+    color: white;
+}
+
+.jeux .jeu4.left{
+    flex: 0 0 70%; 
+}
+
+.jeux .jeu5 {
+    display: flex;
+    flex-wrap: wrap;    /* utile pour le format mobile */
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.jeux .jeu5 .right img{
+    height: 300px;
+    width: 300px;
+    margin-top: 5px; /* utile pour le format mobile */
+}
+
+.jeux .jeu5 .left{
+    flex: 0 0 30%; 
+    padding: 20px;
+    background-color: black;
+    color: white;
+}
+
+.jeux .jeu5.right{
+    flex: 0 0 70%; 
+}
+
+.jeux .jeu6 {
+    display: flex;
+    flex-wrap: wrap;    /* utile pour le format mobile */
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.jeux .jeu6 .left img{
+    height: 300px;
+    width: 300px;
+    margin-top: 5px; /* utile pour le format mobile */
+}
+
+.jeux .jeu6 .right{
+    flex: 0 0 30%; 
+    padding: 20px;
+    background-color: black;
+    color: white;
+}
+
+.jeux .jeu6.left{
+    flex: 0 0 70%; 
+}
+
+.jeux .jeu7 {
+    display: flex;
+    flex-wrap: wrap;    /* utile pour le format mobile */
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.jeux .jeu7 .right img{
+    height: 300px;
+    width: 300px;
+    margin-top: 5px; /* utile pour le format mobile */
+}
+
+.jeux .jeu7 .left{
+    flex: 0 0 30%; 
+    padding: 20px;
+    background-color: black;
+    color: white;
+}
+
+.jeux .jeu7.right{
+    flex: 0 0 70%; 
+}
+
+.jeux .jeu8 {
+    display: flex;
+    flex-wrap: wrap;    /* utile pour le format mobile */
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.jeux .jeu8 .left img{
+    height: 300px;
+    width: 300px;
+    margin-top: 5px; /* utile pour le format mobile */
+}
+
+.jeux .jeu8 .right{
+    flex: 0 0 30%; 
+    padding: 20px;
+    background-color: black;
+    color: white;
+}
+
+.jeux .jeu8.left{
+    flex: 0 0 70%; 
+}
+
+.jeux .jeu9 {
+    display: flex;
+    flex-wrap: wrap;    /* utile pour le format mobile */
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.jeux .jeu9 .right img{
+    height: 300px;
+    width: 300px;
+    margin-top: 5px; /* utile pour le format mobile */
+}
+
+.jeux .jeu9 .left{
+    flex: 0 0 30%; 
+    padding: 20px;
+    background-color: black;
+    color: white;
+}
+
+.jeux .jeu9.right{
+    flex: 0 0 70%; 
+}
+
+.jeux .jeu10 {
+    display: flex;
+    flex-wrap: wrap;    /* utile pour le format mobile */
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.jeux .jeu10 .left img{
+    height: 300px;
+    width: 300px;
+    margin-top: 5px; /* utile pour le format mobile */
+}
+
+.jeux .jeu10 .right{
+    flex: 0 0 30%; 
+    padding: 20px;
+    background-color: black;
+    color: white;
+}
+
+.jeux .jeu10.left{
+    flex: 0 0 70%; 
+}
+
+.jeux .jeu11 {
+    display: flex;
+    flex-wrap: wrap;    /* utile pour le format mobile */
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.jeux .jeu11 .right img{
+    height: 300px;
+    width: 300px;
+    margin-top: 5px; /* utile pour le format mobile */
+}
+
+.jeux .jeu11 .left{
+    flex: 0 0 30%; 
+    padding: 20px;
+    background-color: black;
+    color: white;
+}
+
+.jeux .jeu11.right{
+    flex: 0 0 70%; 
+}
 
 
