@@ -79,6 +79,15 @@ nav.nav a:hover{
     color: black;
 }
 
+.Accueil{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+    justify-content: center;
+
+}
+
 .jeux {
     margin-top: 100px;
     display: flex;
@@ -132,10 +141,41 @@ nav.nav a:hover{
     color: white;
 }
 
-.jeux .jeu2 .left{
+.jeux .jeu2.left{
     flex: 0 0 70%; 
 }
 
+.jeux .jeu3 {
+    display: flex;
+    flex-wrap: wrap;    /* utile pour le format mobile */
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+
+.jeux .jeu3 {
+    display: flex;
+    flex-wrap: wrap;    /* utile pour le format mobile */
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.jeux .jeu3 .right img{
+    height: 300px;
+    width: 300px;
+    margin-top: 5px; /* utile pour le format mobile */
+}
+
+.jeux .jeu3 .left{
+    flex: 0 0 30%; 
+    padding: 20px;
+    background-color: black;
+    color: white;
+}
+
+.jeux .jeu3.right{
+    flex: 0 0 70%; 
+}
 
 
 
