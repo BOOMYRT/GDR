@@ -10,6 +10,7 @@
 
 body{
     margin: 0 auto;   /*suppression marge*/
+    background-image:url('../images/vue-dessus-table-bois-texture-bois-fond-bois_705027-1347.png');;
 }
 
 /* tete de page */
@@ -22,20 +23,24 @@ header.header {
 
 header.header img {
     width: 200px;  /*définit taille logo */
+    
 }
 
 section.top-page {
-    background: url('../images/vue-dessus-table-bois-texture-bois-fond-bois_705027-1347.png');
-    /*background-size: cover;*/
-    height: 50vh ;  /*définit taille arrière plan*/
+    background-color: black; /* Couleur de fond noire */
+    height: 25vh ;  /*définit taille arrière plan*/
     padding: 25px ; /* rajoute une marge verticale */
+    position: sticky;
+    top: 0; /* Le menu restera collé en haut de la fenêtre */
+    z-index: 1000; /* Assurez-vous que le menu soit au-dessus des autres éléments */
 
 }
 
-/* page de bienvenue (landing page) */
+/* page de bienvenue (landing page) la guilde des rolistes */
 
-.landing-page {
+.Accueil .landing-page {
     padding: 20px 50px; /* marge 20px de hauteur et 50px vers la gauche */
+    position: fixed;
 
 }
 
@@ -48,8 +53,9 @@ section.top-page {
 .scroll-down {
     color: white;
     text-decoration: none; /* enleve le soulignage sur scroll */
-    position: absolute;  /*permet de faire abstraction des uatres élément et de pouvoir modifier la position du scroll sans impacter le reste */
-    bottom: 10px;
+    bottom: 20px;
+    left: 20px; /* Adjust the distance from the left */
+
 }
 
 /* menu de navigation */
@@ -70,23 +76,30 @@ nav.nav a{
     border: 1px solid; /* ajoute de l'épaisseur à la bordure */
     font-weight: 500;  /* ajoute de l'épaisseur au texte */
     transition: 0.6s ease;
+    text-decoration: none;
 
 
 }
 
 nav.nav a:hover{
     background-color: rgb(106, 123, 123);
-    color: black;
+    color: white;
 }
 
 .Accueil{
     display: flex;
     flex-direction: column;
-    align-items: center;
     margin-bottom: 20px;
     justify-content: center;
+    margin-top: 100px; /* marge 20px de hauteur et 50px vers la gauche */
+
 
 }
+
+.Accueil .center {
+    color: white
+}
+
 
 .jeux {
     margin-top: 100px;
@@ -369,4 +382,21 @@ nav.nav a:hover{
     flex: 0 0 70%; 
 }
 
+.Aproposdenous .apropos{
+    color: rgb(255, 255, 255);
+    font-size: 50px;
+}
 
+.Aproposdenous .Loukas {
+    color: white;
+    background-color: black;
+    padding: 10px;
+    margin-top: 100px;
+}
+
+.Aproposdenous .Thomas {
+    color: white;
+    background-color: black;
+    padding: 10px;
+    margin-top: 100px;
+}
