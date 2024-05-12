@@ -10,6 +10,7 @@
 
 body{
     margin: 0 auto;   /*suppression marge*/
+    background-image:url('../images/vue-dessus-table-bois-texture-bois-fond-bois_705027-1347.png');;
 }
 
 /* tete de page */
@@ -21,24 +22,19 @@ header.header {
 
 
 header.header img {
-    width: 200px;  /*définit taille logo */
+    width: 175px;  /*définit taille logo */
+    
 }
 
 section.top-page {
-    background: url('../images/vue-dessus-table-bois-texture-bois-fond-bois_705027-1347.png');
-    /*background-size: cover;*/
-    height: 50vh ;  /*définit taille arrière plan*/
-    padding: 25px ; /* rajoute une marge verticale */
+    background-color: black; /* Couleur de fond noire */
+    height: 25vh ;  /*définit taille arrière plan*/
+    position: sticky;
+    top: 0; /* Le menu restera collé en haut de la fenêtre */
 
 }
 
-/* page de bienvenue (landing page) */
-
-.landing-page {
-    padding: 20px 50px; /* marge 20px de hauteur et 50px vers la gauche */
-
-}
-
+/* page de bienvenue  la guilde des rolistes */
 .big-title {
    color:white;
    font-size: 50px;
@@ -47,13 +43,14 @@ section.top-page {
 
 .scroll-down {
     color: white;
-    text-decoration: none; /* enleve le soulignage sur scroll */
-    position: absolute;  /*permet de faire abstraction des uatres élément et de pouvoir modifier la position du scroll sans impacter le reste */
-    bottom: 10px;
+    text-decoration: none; /* enlève le soulignage sur scroll */
+    position: fixed;
+    bottom: 20px;
+    right: 20px; /* Ajuste la distance depuis la droite */
 }
 
-/* menu de navigation */
 
+/* menu de navigation */
 nav.nav {
     display: flex;  /*  affichage du menu sur une ligne */
     justify-content: space-between;
@@ -70,30 +67,30 @@ nav.nav a{
     border: 1px solid; /* ajoute de l'épaisseur à la bordure */
     font-weight: 500;  /* ajoute de l'épaisseur au texte */
     transition: 0.6s ease;
-
-
+    text-decoration: none;
 }
 
+/*animation sur le texte du menu*/
 nav.nav a:hover{
     background-color: rgb(106, 123, 123);
-    color: black;
+    color: white;
 }
 
 .Accueil{
     display: flex;
     flex-direction: column;
-    align-items: center;
-    margin-bottom: 20px;
-    justify-content: center;
-
+    scroll-margin-top: 40px;
 }
 
+.Accueil .center {
+    color: white
+}
+
+
 .jeux {
-    margin-top: 100px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 20px;
+    margin-top: 200px;
+    scroll-margin-top: 250px;
+    color: white
 
 }
 
@@ -101,7 +98,8 @@ nav.nav a:hover{
     display: flex;
     flex-wrap: wrap;    /* utile pour le format mobile */
     justify-content: center;
-    margin-bottom: 20px;
+    margin-bottom: 20px; /* utile pour le format mobile */
+
 }
 
 .jeux .jeu1 .right img{
@@ -369,4 +367,61 @@ nav.nav a:hover{
     flex: 0 0 70%; 
 }
 
+
+.seances {
+    color: white;
+    margin-top: 100px;
+    scroll-margin-top: 200px;
+}
+
+.seances .seance_titre{
+    font-size: 50px;
+}
+
+.seances .seance_texte {
+    color: white;
+    background-color: black;
+    padding: 10px;
+    margin-top: 25px;
+}
+
+.horaires .horaire_titre{
+    font-size: 20px;
+}
+
+
+.horaires .horaire_texte {
+    color: white;
+    background-color: black;
+    padding: 10px;
+}
+
+
+.Aproposdenous {
+    color: white;
+    scroll-margin-top: 200px;
+
+}
+
+.Aproposdenous .apropos{
+    color: white;
+    font-size: 50px;
+
+}
+
+.Aproposdenous .Loukas {
+    color: white;
+    background-color: black;
+    padding: 10px;
+    margin-top: 50px;
+
+}
+
+.Aproposdenous .Thomas {
+    color: white;
+    background-color: black;
+    padding: 10px;
+    margin-top: 100px;
+
+}
 
