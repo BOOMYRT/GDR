@@ -11,6 +11,7 @@
 body{
     margin: 0 auto;   /*suppression marge*/
     background-image:url('../images/vue-dessus-table-bois-texture-bois-fond-bois_705027-1347.png');;
+    background-image:url('../images/vue-dessus-table-bois-texture-bois-fond-bois_705027-1347.png');;
 }
 
 /* tete de page */
@@ -73,6 +74,7 @@ nav.nav a{
 /*animation sur le texte du menu*/
 nav.nav a:hover{
     background-color: rgb(106, 123, 123);
+    color: white;
     color: white;
 }
 
