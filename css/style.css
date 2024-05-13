@@ -11,7 +11,6 @@
 body{
     margin: 0 auto;   /*suppression marge*/
     background-image:url('../images/vue-dessus-table-bois-texture-bois-fond-bois_705027-1347.png');;
-    background-image:url('../images/vue-dessus-table-bois-texture-bois-fond-bois_705027-1347.png');;
 }
 
 /* tete de page */
@@ -51,17 +50,18 @@ section.top-page {
 }
 
 
+
 /* menu de navigation */
 nav.nav {
     display: flex;  /*  affichage du menu sur une ligne */
     justify-content: space-between;
     list-style: none; /* enlève les points */
-    width: 400px; /* rajoute un espace entre chaque texte */
+    width: 650px; /* rajoute un espace entre chaque texte */
     margin-left: 30px;  /* rajout d'une marge décalant le texte à 30 pixels vers la gauche */
+    flex-shrink: 0; /* Empêche le rétrécissement des boutons */
 }
 
 /*texte du menu */
-
 nav.nav a{
     color: white; /* met le texte du menu en blanc */
     text-transform: uppercase; /* met le texte du menu en majuscule */
@@ -74,7 +74,6 @@ nav.nav a{
 /*animation sur le texte du menu*/
 nav.nav a:hover{
     background-color: rgb(106, 123, 123);
-    color: white;
     color: white;
 }
 
