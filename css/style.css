@@ -1,16 +1,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap');
 /* page entière */
 
 * {
-    font-family: 'Montserrat';  /* définit la police */
+    font-family: 'MedievalSharp';  /* définit la police */
 
 }
 
 body{
     margin: 0 auto;   /*suppression marge*/
-    background-image:url('../images/vue-dessus-table-bois-texture-bois-fond-bois_705027-1347.png');;
+
+    background-image:url('../images/vue-dessus-table-bois-texture-bois-fond-bois_705027-1347.png');
+
+
+
 }
 
 /* tete de page */
@@ -22,7 +26,7 @@ header.header {
 
 
 header.header img {
-    width: 175px;  /*définit taille logo */
+    width: 100px;  /*définit taille logo */
     
 }
 
@@ -34,11 +38,31 @@ section.top-page {
 
 }
 
+/* Marges pour les écrans très petits (téléphones) */
+@media (max-width: 600px) {
+    .bodysection {
+        margin: 10px;
+    }
+}
+
+/* Marges pour les écrans moyens (tablettes) */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .bodysection {
+        margin: 60px;
+    }
+}
+
+/* Marges pour les grands écrans (ordinateurs de bureau) */
+@media (min-width: 1025px) {
+    .bodysection {
+        margin: 200px;
+    }
+}
+
 /* page de bienvenue  la guilde des rolistes */
 .big-title {
    color:white;
    font-size: 50px;
-   font-family: 'Abril FatFace';    /* définit la police */
 }
 
 .scroll-down {
@@ -65,7 +89,6 @@ nav.nav {
 nav.nav a{
     color: white; /* met le texte du menu en blanc */
     text-transform: uppercase; /* met le texte du menu en majuscule */
-    border: 1px solid; /* ajoute de l'épaisseur à la bordure */
     font-weight: 500;  /* ajoute de l'épaisseur au texte */
     transition: 0.6s ease;
     text-decoration: none;
@@ -81,298 +104,111 @@ nav.nav a:hover{
     display: flex;
     flex-direction: column;
     scroll-margin-top: 40px;
+    padding : 20px;
+    border-radius: 20px;
 }
 
 .Accueil .center {
-    color: white
+    color: white;
+    background-color: black;
+    border-radius: 20px;
+    padding: 20px;
+    
 }
 
 
 .jeux {
     margin-top: 200px;
     scroll-margin-top: 250px;
-    color: white
-
+    color: white;
+    
 }
 
-.jeux .jeu1 {
+.jeu_titre {
+    font-size: 50px;
+}
+
+.jeu1 {
     display: flex;
-    flex-wrap: wrap;    /* utile pour le format mobile */
+    flex-wrap: wrap;    /* Utile pour le format mobile */
     justify-content: center;
-    margin-bottom: 20px; /* utile pour le format mobile */
-
+    align-items: stretch; /* Ajout pour aligner verticalement et étendre */
+    margin-bottom: 20px;  /* Utile pour le format mobile */
+    background-color: #333; /* Couleur de fond pour améliorer le contraste */
+    border-radius: 20px;
 }
 
-.jeux .jeu1 .right img{
-    height: 300px;
-    width: 300px;
-    margin-top: 5px; /* utile pour le format mobile */
+.jeu1 .left, .jeu1 .right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centrage du contenu */
 }
 
-.jeux .jeu1 .left{
-    flex: 0 0 30%; 
+.jeu1 .left {
+    flex: 2; /* Prend deux fois plus de place que le .right */
     padding: 20px;
     background-color: black;
     color: white;
+    border-radius: 20px 0px 0px 20px; /* Arrondit les coins gauches de la carte */
 }
 
-.jeux .jeu1.right{
-    flex: 0 0 70%; 
+.jeu1 .right {
+    flex: 1; /* Prend deux fois moins de place que le .left */
 }
 
-.jeux .jeu2 {
+.jeu1 .right img {
+    width: 100%; /* Largeur complète du conteneur */
+    height: auto; /* Hauteur auto pour maintenir le ratio */
+    object-fit: cover; /* Couvre la zone de contenu sans distorsion */
+    border-radius: 0px 20px 20px 0px; /* Arrondit les coins droits de l'image */
+}
+
+
+
+.jeu2 {
     display: flex;
-    flex-wrap: wrap;    /* utile pour le format mobile */
+    flex-wrap: wrap;    /* Utile pour le format mobile */
     justify-content: center;
-    margin-bottom: 20px;
+    align-items: stretch; /* Ajout pour aligner verticalement et étendre */
+    margin-bottom: 20px;  /* Utile pour le format mobile */
+    border-radius: 20px;  /* Arrondit les coins de la carte */
+    background-color: #333; /* Couleur de fond pour améliorer le contraste */
 }
 
-.jeux .jeu2 .left img{
-    height: 300px;
-    width: 300px;
-    margin-top: 5px; /* utile pour le format mobile */
+.jeu2 .left, .jeu2 .right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centrage du contenu */
 }
 
-.jeux .jeu2 .right{
-    flex: 0 0 30%; 
+.jeu2 .right {
+    flex: 2; /* Prend deux fois plus de place que le .right */
     padding: 20px;
     background-color: black;
     color: white;
+    border-radius: 0px 20px 20px 0px; /* Arrondit les coins droits de l'image */
 }
 
-.jeux .jeu2.left{
-    flex: 0 0 70%; 
+.jeu2 .left {
+    flex: 1; /* Même flexion que le .left pour équilibre */
 }
 
-.jeux .jeu3 {
-    display: flex;
-    flex-wrap: wrap;    /* utile pour le format mobile */
-    justify-content: center;
-    margin-bottom: 20px;
+.jeu2 .left img {
+    width: 100%; /* Largeur complète du conteneur */
+    height: auto; /* Hauteur auto pour maintenir le ratio */
+    object-fit: cover; /* Couvre la zone de contenu sans distorsion */
+    border-radius: 20px 0px 0px 20px; /* Arrondit les coins droits de l'image */
 }
 
 
-.jeux .jeu3 {
-    display: flex;
-    flex-wrap: wrap;    /* utile pour le format mobile */
-    justify-content: center;
-    margin-bottom: 20px;
-}
 
-.jeux .jeu3 .right img{
-    height: 300px;
-    width: 300px;
-    margin-top: 5px; /* utile pour le format mobile */
-}
-
-.jeux .jeu3 .left{
-    flex: 0 0 30%; 
-    padding: 20px;
-    background-color: black;
-    color: white;
-}
-
-.jeux .jeu3.right{
-    flex: 0 0 70%; 
-}
-
-.jeux .jeu4 {
-    display: flex;
-    flex-wrap: wrap;    /* utile pour le format mobile */
-    justify-content: center;
-    margin-bottom: 20px;
-}
-
-.jeux .jeu4 .left img{
-    height: 300px;
-    width: 300px;
-    margin-top: 5px; /* utile pour le format mobile */
-}
-
-.jeux .jeu4 .right{
-    flex: 0 0 30%; 
-    padding: 20px;
-    background-color: black;
-    color: white;
-}
-
-.jeux .jeu4.left{
-    flex: 0 0 70%; 
-}
-
-.jeux .jeu5 {
-    display: flex;
-    flex-wrap: wrap;    /* utile pour le format mobile */
-    justify-content: center;
-    margin-bottom: 20px;
-}
-
-.jeux .jeu5 .right img{
-    height: 300px;
-    width: 300px;
-    margin-top: 5px; /* utile pour le format mobile */
-}
-
-.jeux .jeu5 .left{
-    flex: 0 0 30%; 
-    padding: 20px;
-    background-color: black;
-    color: white;
-}
-
-.jeux .jeu5.right{
-    flex: 0 0 70%; 
-}
-
-.jeux .jeu6 {
-    display: flex;
-    flex-wrap: wrap;    /* utile pour le format mobile */
-    justify-content: center;
-    margin-bottom: 20px;
-}
-
-.jeux .jeu6 .left img{
-    height: 300px;
-    width: 300px;
-    margin-top: 5px; /* utile pour le format mobile */
-}
-
-.jeux .jeu6 .right{
-    flex: 0 0 30%; 
-    padding: 20px;
-    background-color: black;
-    color: white;
-}
-
-.jeux .jeu6.left{
-    flex: 0 0 70%; 
-}
-
-.jeux .jeu7 {
-    display: flex;
-    flex-wrap: wrap;    /* utile pour le format mobile */
-    justify-content: center;
-    margin-bottom: 20px;
-}
-
-.jeux .jeu7 .right img{
-    height: 300px;
-    width: 300px;
-    margin-top: 5px; /* utile pour le format mobile */
-}
-
-.jeux .jeu7 .left{
-    flex: 0 0 30%; 
-    padding: 20px;
-    background-color: black;
-    color: white;
-}
-
-.jeux .jeu7.right{
-    flex: 0 0 70%; 
-}
-
-.jeux .jeu8 {
-    display: flex;
-    flex-wrap: wrap;    /* utile pour le format mobile */
-    justify-content: center;
-    margin-bottom: 20px;
-}
-
-.jeux .jeu8 .left img{
-    height: 300px;
-    width: 300px;
-    margin-top: 5px; /* utile pour le format mobile */
-}
-
-.jeux .jeu8 .right{
-    flex: 0 0 30%; 
-    padding: 20px;
-    background-color: black;
-    color: white;
-}
-
-.jeux .jeu8.left{
-    flex: 0 0 70%; 
-}
-
-.jeux .jeu9 {
-    display: flex;
-    flex-wrap: wrap;    /* utile pour le format mobile */
-    justify-content: center;
-    margin-bottom: 20px;
-}
-
-.jeux .jeu9 .right img{
-    height: 300px;
-    width: 300px;
-    margin-top: 5px; /* utile pour le format mobile */
-}
-
-.jeux .jeu9 .left{
-    flex: 0 0 30%; 
-    padding: 20px;
-    background-color: black;
-    color: white;
-}
-
-.jeux .jeu9.right{
-    flex: 0 0 70%; 
-}
-
-.jeux .jeu10 {
-    display: flex;
-    flex-wrap: wrap;    /* utile pour le format mobile */
-    justify-content: center;
-    margin-bottom: 20px;
-}
-
-.jeux .jeu10 .left img{
-    height: 300px;
-    width: 300px;
-    margin-top: 5px; /* utile pour le format mobile */
-}
-
-.jeux .jeu10 .right{
-    flex: 0 0 30%; 
-    padding: 20px;
-    background-color: black;
-    color: white;
-}
-
-.jeux .jeu10.left{
-    flex: 0 0 70%; 
-}
-
-.jeux .jeu11 {
-    display: flex;
-    flex-wrap: wrap;    /* utile pour le format mobile */
-    justify-content: center;
-    margin-bottom: 20px;
-}
-
-.jeux .jeu11 .right img{
-    height: 300px;
-    width: 300px;
-    margin-top: 5px; /* utile pour le format mobile */
-}
-
-.jeux .jeu11 .left{
-    flex: 0 0 30%; 
-    padding: 20px;
-    background-color: black;
-    color: white;
-}
-
-.jeux .jeu11.right{
-    flex: 0 0 70%; 
-}
 
 
 .seances {
     color: white;
     margin-top: 100px;
     scroll-margin-top: 200px;
+
 }
 
 .seances .seance_titre{
@@ -382,19 +218,23 @@ nav.nav a:hover{
 .seances .seance_texte {
     color: white;
     background-color: black;
-    padding: 10px;
-    margin-top: 25px;
+    padding: 20px;
+    border-radius: 20px;
+
+    margin-top: 0px;
 }
 
 .horaires .horaire_titre{
-    font-size: 20px;
+    font-size: 50px;
+
 }
 
 
 .horaires .horaire_texte {
     color: white;
     background-color: black;
-    padding: 10px;
+    padding: 20px;
+    border-radius: 20px;
 }
 
 
@@ -407,13 +247,16 @@ nav.nav a:hover{
 .Aproposdenous .apropos{
     color: white;
     font-size: 50px;
+    padding : 20px;
+    border-radius: 20px;
 
 }
 
 .Aproposdenous .Loukas {
     color: white;
     background-color: black;
-    padding: 10px;
+    padding: 20px;
+    border-radius: 20px;
     margin-top: 50px;
 
 }
@@ -421,7 +264,8 @@ nav.nav a:hover{
 .Aproposdenous .Thomas {
     color: white;
     background-color: black;
-    padding: 10px;
+    padding: 20px;
+    border-radius: 20px;
     margin-top: 100px;
 
 }
