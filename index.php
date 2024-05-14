@@ -6,7 +6,30 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <title>GDR</title>
+
 </head>
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription</title>
+    <link rel="stylesheet" href="css/style.css">
+<head>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion</title>
+    <link rel="stylesheet" href="css/style.css">
+<head>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deconnexion</title>
+    <link rel="stylesheet" href="css/style.css">
+<head>
 
 <body>
 
@@ -22,12 +45,11 @@
             <a href="#jeux">Jeux</a> <!-- Lien vers la section "Jeux" de la page -->
             <a href="#seances">Séances</a> <!-- Lien vers la section "Séances" de la page -->
             <a href="#aproposdenous">Qui sommes nous ?</a> <!-- Lien vers la section "Qui sommes nous ?" de la page -->
-            <a href="inscription.php">Inscription</a> <!-- Lien vers la page d'inscription -->
-            <a href="connexion.php">Connexion</a> <!-- Lien vers la page de connexion -->
+            <a href="./Pages/inscription.php">Inscription</a> <!-- Lien vers la page d'inscription -->
+            <a href="./Pages/connexion.php">Connexion</a> <!-- Lien vers la page de connexion -->
         </nav>
     </header>
 </section>
-
 
       
     <section class="Accueil bodysection" id="accueil">

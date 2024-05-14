@@ -21,6 +21,7 @@ body{
 
 header.header {
     display: flex; /* met le texte du menu à droite */
+    position: fixed; /* Fixe le menu en haut de la fenêtre */
     align-items: center; /* aligne le texte par rapport au logo */
 }
 
@@ -32,7 +33,7 @@ header.header img {
 
 section.top-page {
     background-color: black; /* Couleur de fond noire */
-    height: 25vh ;  /*définit taille arrière plan*/
+    height: 120px; /* Hauteur fixe en pixels */
     position: sticky;
     top: 0; /* Le menu restera collé en haut de la fenêtre */
 
@@ -73,14 +74,6 @@ section.top-page {
     right: 20px; /* Ajuste la distance depuis la droite */
 }
 
-.scroll-down {
-    color: white;
-    text-decoration: none; /* enlève le soulignage sur scroll */
-    position: fixed;
-    bottom: 20px;
-    right: 20px; /* Ajuste la distance depuis la droite */
-}
-
 /* menu de navigation */
 nav.nav {
     display: flex;  /*  affichage du menu sur une ligne */
@@ -110,8 +103,7 @@ nav.nav a:hover{
     display: flex;
     flex-direction: column;
     scroll-margin-top: 40px;
-    padding : 20px;
-    border-radius: 20px;
+
 }
 
 .Accueil .center {
@@ -121,6 +113,16 @@ nav.nav a:hover{
     padding: 20px;
     
 }
+
+.Accueil .center h1{
+    font-size: 50px;
+}
+
+.Accueil .center p{
+    color: white;
+    font-weight: bold;
+}
+
 
 
 .jeux {
@@ -287,7 +289,6 @@ nav.nav a:hover{
 
 }
 
-
 .footer .about_us .contact a{
     justify-content: center;
     text-decoration: none;
@@ -295,4 +296,61 @@ nav.nav a:hover{
 
 .footer .about_us .contact li{
     list-style-type: none; /* Enlever les puces */
+}
+
+.inscription {
+    color: white;
+    background-color: black;
+    padding: 10px;
+    margin-top: 100px;
+    text-align: center; /*Centre le contenu horizontalement*/
+}
+
+.connexion {
+    color: white;
+    background-color: black;
+    padding: 10px;
+    margin-top: 100px;
+    text-align: center; /*Centre le contenu horizontalement*/
+
+}
+
+.Inscription_Reussie {
+    color: white;
+    background-color: black;
+    padding: 10px;
+    margin-top: 100px;
+    text-align: center; /*Centre le contenu horizontalement*/
+}
+
+.Connexion_Reussie {
+    color: white;
+    background-color: black;
+    padding: 10px;
+    margin-top: 100px;
+}
+
+
+.status-banner {
+    position: fixed; /* Position fixe pour rester en haut de la page */
+    top: 0; /* En haut de la page */
+    right: 0; /* À droite de la page */
+    background-color: #f0f0f0; /* Couleur de fond */
+    padding: 10px; /* Espacement intérieur */
+    border-bottom-left-radius: 5px; /* Coins arrondis */
+}
+
+.status-message {
+    margin: 0; /* Supprime les marges par défaut */
+    font-weight: bold; /* Texte en gras */
+}
+
+/* Style pour le logo */
+.logo {
+    height: 100px; /* Ajustez la hauteur selon votre besoin */
+}
+
+/* Style pour le lien du logo */
+.logo-link {
+    display: inline-block; /* Pour que le lien occupe seulement l'espace nécessaire */
 }

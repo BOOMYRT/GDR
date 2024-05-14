@@ -1,46 +1,55 @@
-<?php
-// Connexion à la base de données
-$servername = "localhost"; // Adresse du serveur MySQL
-$username = "root"; // Nom d'utilisateur MySQL
-$password = "root"; // Mot de passe MySQL
-$dbname = "GDR_DATABASE"; // Nom de la base de données
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription Réussie</title>
+    <link rel="stylesheet" href="./../css/style.css">
+    <style>
+        /* Style pour masquer le message de succès par défaut */
+        .success-message {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <section class="top-page">
+        <!-- Cette section représente la partie supérieure de la page -->
+        <header class="header">
+            <!-- Le contenu de l'en-tête, qui contient le logo et le menu de navigation -->
+            <a href="./../index.php" class="logo-link">
+                <img src="./../images/Logo_sans_fond.png" alt="Logo du site" class="logo">
+            </a>
+            <!-- Un élément de navigation qui contient les liens vers différentes sections du site -->
+            <nav class="nav">
+                <!-- Liens vers la page de garde -->
+                <a href="./../index.php">Accueil</a>
+                <a href=./../index.php/#jeux>Jeux</a> <!-- Lien vers la section "Jeux" de la page -->
+                <a href=./../index.php/#seances>Séances</a> <!-- Lien vers la section "Séances" de la page -->
+                <a href=./../index.php/#aproposdenous>Qui sommes nous ?</a> <!-- Lien vers la section "Qui sommes nous ?" de la page -->
+                <a href="inscription.php">Inscription</a> <!-- Lien vers la page d'inscription -->
+                <a href="connexion.php">Connexion</a> <!-- Lien vers la page de connexion -->
+            </nav>
+        </header>
+    </section>
+    
+    <section class="Inscription_Reussie">
+        <!-- Message de confirmation -->
+        <h2>Inscription Réussie</h2>
+        <!-- Affichage du message de succès -->
+        <div class="success-message">
+            Votre inscription a été réussie !
+        </div>
+    </section>
 
-// Créer une connexion
-$conn = new mysqli($servername, $username, $password, $dbname);
-
-// Vérifier la connexion
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
-
-// Récupérer les données du formulaire
-$firstname = $_POST['firstname']; // Prénom de l'utilisateur
-$lastname = $_POST['lastname']; // Nom de famille de l'utilisateur
-$email = $_POST['email']; // Adresse email de l'utilisateur
-$password = password_hash($_POST['password'], PASSWORD_DEFAULT); // Hachage sécurisé du mot de passe
-$gender = $_POST['gender']; // Genre de l'utilisateur
-
-// Préparer et exécuter la requête SQL pour insérer les données dans la base de données
-$sql = "INSERT INTO utilisateurs (firstname, lastname, email, password, gender) VALUES ('$firstname', '$lastname', '$email', '$password', '$gender')";
-
-if ($conn->query($sql) === TRUE) {
-    // Enregistrement réussi
-    $response = array(
-        'success' => true, // Indique si l'inscription a réussi
-        'message' => 'Inscription réussie' // Message de succès
-    );
-} else {
-    // Erreur lors de l'enregistrement
-    $response = array(
-        'success' => false, // Indique si l'inscription a échoué
-        'message' => 'Erreur lors de l\'inscription: ' . $conn->error // Message d'erreur
-    );
-}
-
-// Fermer la connexion
-$conn->close();
-
-// Renvoyer une réponse JSON
-header('Content-Type: application/json'); // Définit le type de contenu comme JSON
-echo json_encode($response); // Convertit le tableau en JSON et l'envoie en réponse
-?>
+    <!-- Script JavaScript pour afficher le message de succès pendant quelques secondes et rediriger -->
+    <script>
+        // Afficher le message de succès
+        document.querySelector('.success-message').style.display = 'block';
+        // Rediriger après 2 secondes
+        setTimeout(function() {
+            window.location.href = "./../index.php";
+        }, 2000);
+    </script>
+</body>
+</html>
