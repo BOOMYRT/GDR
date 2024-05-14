@@ -1,33 +1,35 @@
 <?php
-// Récupération des données du formulaire
-$email = $_POST['email'];
-$password = $_POST['password'];
+include_once "Conn_db.php";
 
-// Validation des données (vous pouvez ajouter des vérifications supplémentaires ici)
+// Déclaration et initialisation de la variable $error_msg
+$error_msg = "";
 
-// Connexion à la base de données
-$servername = "localhost"; // Adresse du serveur MySQL
-$username = "root"; // Nom d'utilisateur MySQL
-$password = "root"; // Mot de passe MySQL
-$dbname = "GDR_DATABASE"; // Nom de la base de données
-
-// Création de la connexion
-$conn = new mysqli($servername, $username, $password, $dbname);
-
-// Vérification de la connexion
-if ($conn->connect_error) {
-    die("Connexion échouée: " . $conn->connect_error);
+// Récupération des données du formulaire et Validation des données
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $email = $_POST['email'];
+    $password = $_POST['password'];
+    if ($email != "" && $password != "") {
+        $req = $conn->query("SELECT * FROM inscription WHERE email = '$email' AND password = '$password' ");
+        if ($req) {
+            // Vérifie si des lignes ont été retournées
+            if ($req->num_rows > 0) {
+                // Utilise une boucle pour parcourir les résultats
+                while ($row = $req->fetch_assoc()) {
+                    // Traite chaque ligne ici (ce code dépend de votre structure de base de données)
+                    echo "Vous êtes connecté !";
+                    // Redirection vers la page d'accueil après une connexion réussie
+                    header("Location:./../index.php");
+                    exit(); // Assure que le script se termine après la redirection
+                }
+            } else {
+                $error_msg = "Email ou Password incorrect !";
+            }
+        } else {
+            // Gérer l'erreur si la requête échoue
+            $error_msg = "Erreur lors de l'exécution de la requête.";
+        }
+    }
 }
-
-// Requête SQL pour insérer les données dans la base de données
-$sql = "INSERT INTO utilisateurs (email, password) VALUES ('$email', '$password')";
-
-if ($conn->query($sql) === TRUE) {
-    echo "Nouvel enregistrement créé avec succès";
-} else {
-    echo "Erreur: " . $sql . "<br>" . $conn->error;
-}
-
 // Fermeture de la connexion à la base de données
 $conn->close();
 ?>
