@@ -74,14 +74,6 @@ section.top-page {
     right: 20px; /* Ajuste la distance depuis la droite */
 }
 
-.scroll-down {
-    color: white;
-    text-decoration: none; /* enlève le soulignage sur scroll */
-    position: fixed;
-    bottom: 20px;
-    right: 20px; /* Ajuste la distance depuis la droite */
-}
-
 /* menu de navigation */
 nav.nav {
     display: flex;  /*  affichage du menu sur une ligne */
