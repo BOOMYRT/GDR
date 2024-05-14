@@ -9,7 +9,6 @@
 
 </head>
 
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,23 +32,23 @@
 
 <body>
 
-<section class="top-page">
-<!-- Cette section représente la partie supérieure de la page -->
-    <header class="header">
-    <!-- Le contenu de l'en-tête, qui contient le logo et le menu de navigation -->
-        <img src="images/Logo_sans_fond.png" alt="Logo du site">
-        <!-- Un élément de navigation qui contient les liens vers différentes sections du site -->
-        <nav class="nav">
-            <!-- Liens vers différentes sections du site -->
-            <a href="#accueil">Accueil</a> <!-- Lien vers la section "Accueil" de la page -->
-            <a href="#jeux">Jeux</a> <!-- Lien vers la section "Jeux" de la page -->
-            <a href="#seances">Séances</a> <!-- Lien vers la section "Séances" de la page -->
-            <a href="#aproposdenous">Qui sommes nous ?</a> <!-- Lien vers la section "Qui sommes nous ?" de la page -->
-            <a href="./Pages/inscription.php">Inscription</a> <!-- Lien vers la page d'inscription -->
-            <a href="./Pages/connexion.php">Connexion</a> <!-- Lien vers la page de connexion -->
-        </nav>
-    </header>
-</section>
+    <section class="top-page">
+    <!-- Cette section représente la partie supérieure de la page -->
+        <header class="header">
+        <!-- Le contenu de l'en-tête, qui contient le logo et le menu de navigation -->
+            <img src="images/Logo_sans_fond.png" alt="Logo du site">
+            <!-- Un élément de navigation qui contient les liens vers différentes sections du site -->
+            <nav class="nav">
+                <!-- Liens vers différentes sections du site -->
+                <a href="#accueil">Accueil</a> <!-- Lien vers la section "Accueil" de la page -->
+                <a href="#jeux">Jeux</a> <!-- Lien vers la section "Jeux" de la page -->
+                <a href="#seances">Séances</a> <!-- Lien vers la section "Séances" de la page -->
+                <a href="#aproposdenous">Qui sommes nous ?</a> <!-- Lien vers la section "Qui sommes nous ?" de la page -->
+                <a href="./Pages/inscription.php">Inscription</a> <!-- Lien vers la page d'inscription -->
+                <a href="./Pages/connexion.php">Connexion</a> <!-- Lien vers la page de connexion -->
+            </nav>
+        </header>
+    </section>
 
       
     <section class="Accueil bodysection" id="accueil">
@@ -270,7 +269,8 @@
                 </ul>
             </div>
         </div>
-        </footer>
+        
+    </footer>
 
 </body>
 </html>
