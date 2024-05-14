@@ -33,7 +33,7 @@ header.header img {
 
 section.top-page {
     background-color: black; /* Couleur de fond noire */
-    height: 180px; /* Hauteur fixe en pixels */
+    height: 120px; /* Hauteur fixe en pixels */
     position: sticky;
     top: 0; /* Le menu restera collé en haut de la fenêtre */
 
@@ -103,8 +103,7 @@ nav.nav a:hover{
     display: flex;
     flex-direction: column;
     scroll-margin-top: 40px;
-    padding : 20px;
-    border-radius: 20px;
+
 }
 
 .Accueil .center {
