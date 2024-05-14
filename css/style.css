@@ -4,12 +4,8 @@
 /* page entière */
 
 * {
-<<<<<<< HEAD
     font-family: 'MedievalSharp';  /* définit la police */
 
-=======
-    font-family: 'Montserrat';  /* définit la police */
->>>>>>> 8449ed61283e2eee02e1ff22d60d737d57ed82b8
 }
 
 body{
@@ -121,13 +117,10 @@ nav.nav a:hover{
 
 .Accueil .center {
     color: white;
-<<<<<<< HEAD
     background-color: black;
     border-radius: 20px;
     padding: 20px;
     
-=======
->>>>>>> 8449ed61283e2eee02e1ff22d60d737d57ed82b8
 }
 
 .Accueil .center h1{
@@ -148,20 +141,11 @@ nav.nav a:hover{
     
 }
 
-<<<<<<< HEAD
 .jeu_titre {
     font-size: 50px;
 }
 
 .jeu1 {
-=======
-.jeux .jeu_titre{
-    font-size: 50px;
-
-}
-
-.jeux .jeu1 {
->>>>>>> 8449ed61283e2eee02e1ff22d60d737d57ed82b8
     display: flex;
     flex-wrap: wrap;    /* Utile pour le format mobile */
     justify-content: center;
@@ -304,10 +288,6 @@ nav.nav a:hover{
 }
 
 
-<<<<<<< HEAD
-=======
-
->>>>>>> 8449ed61283e2eee02e1ff22d60d737d57ed82b8
 .footer .about_us {
     color: black;
     padding: 1px;
