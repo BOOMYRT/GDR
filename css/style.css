@@ -298,7 +298,6 @@ nav.nav a:hover{
 
 }
 
-
 .footer .about_us .contact a{
     justify-content: center;
     text-decoration: none;
@@ -306,4 +305,61 @@ nav.nav a:hover{
 
 .footer .about_us .contact li{
     list-style-type: none; /* Enlever les puces */
+}
+
+.inscription {
+    color: white;
+    background-color: black;
+    padding: 10px;
+    margin-top: 100px;
+    text-align: center; /*Centre le contenu horizontalement*/
+}
+
+.connexion {
+    color: white;
+    background-color: black;
+    padding: 10px;
+    margin-top: 100px;
+    text-align: center; /*Centre le contenu horizontalement*/
+
+}
+
+.Inscription_Reussie {
+    color: white;
+    background-color: black;
+    padding: 10px;
+    margin-top: 100px;
+    text-align: center; /*Centre le contenu horizontalement*/
+}
+
+.Connexion_Reussie {
+    color: white;
+    background-color: black;
+    padding: 10px;
+    margin-top: 100px;
+}
+
+
+.status-banner {
+    position: fixed; /* Position fixe pour rester en haut de la page */
+    top: 0; /* En haut de la page */
+    right: 0; /* À droite de la page */
+    background-color: #f0f0f0; /* Couleur de fond */
+    padding: 10px; /* Espacement intérieur */
+    border-bottom-left-radius: 5px; /* Coins arrondis */
+}
+
+.status-message {
+    margin: 0; /* Supprime les marges par défaut */
+    font-weight: bold; /* Texte en gras */
+}
+
+/* Style pour le logo */
+.logo {
+    height: 50px; /* Ajustez la hauteur selon votre besoin */
+}
+
+/* Style pour le lien du logo */
+.logo-link {
+    display: inline-block; /* Pour que le lien occupe seulement l'espace nécessaire */
 }
