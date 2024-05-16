@@ -215,7 +215,9 @@ nav.nav a:hover{
 .seances {
     color: white;
     margin-top: 100px;
+    margin-bottom: 100px;
     scroll-margin-top: 200px;
+    padding : 100 px;
 
 }
 
@@ -280,12 +282,13 @@ nav.nav a:hover{
 
 
 .footer .about_us {
-    color: black;
+    color: white;
     padding: 1px;
     margin-top: 100px;
-    background-color:rgb(255, 127, 127);
+    background-color:black;
     text-align: center; /* Centre le contenu horizontalement */
 
+    /*rgb(255, 127, 127)*/
 
 }
 

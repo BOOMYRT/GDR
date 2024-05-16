@@ -18,13 +18,12 @@
                 </a>
                 <!-- Un élément de navigation qui contient les liens vers différentes sections du site -->
                 <nav class="nav">
-                    <!-- Liens vers la page de garde -->
-                    <a href="./../index.php">Accueil</a>
-                    <a href=./../index.php/#jeux>Jeux</a> <!-- Lien vers la section "Jeux" de la page -->
-                    <a href=./../index.php/#seances>Séances</a> <!-- Lien vers la section "Séances" de la page -->
-                    <a href=./../index.php/#aproposdenous>Qui sommes nous ?</a> <!-- Lien vers la section "Qui sommes nous ?" de la page -->
-                    <a href="inscription.php">Inscription</a> <!-- Lien vers la page d'inscription -->
-                    <a href="connexion.php">Connexion</a> <!-- Lien vers la page de connexion -->
+                <a href="./../index.php">Accueil</a>
+                <a href=./../jeux.php>Jeux</a> <!-- Lien vers la section "Jeux" de la page -->
+                <a href=./../seances.php>Séances</a> <!-- Lien vers la section "Séances" de la page -->
+                <a href=./../A_propos.php>Qui sommes nous ?</a> <!-- Lien vers la section "Qui sommes nous ?" de la page -->
+                <a href="inscription.php">Inscription</a> <!-- Lien vers la page d'inscription -->
+                <a href="connexion.php">Connexion</a> <!-- Lien vers la page de connexion -->
                 </nav>
             </header>
         </section>
