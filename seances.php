@@ -74,7 +74,7 @@
                 <div class="horaire_texte">
                 <p>Nous sommes à votre disposition les week-ends et jours fériés aux horaires suivants :</p>
                 <ul>
-                    <li>Le matin : de 9h-13h</li>
+                    <li>Le matin : 9h-13h</li>
                     <li>L’après-midi : 14h30-18h30</li>
                 </ul>
                 <p>Tarifs par personne :</p>
