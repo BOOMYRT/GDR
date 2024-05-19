@@ -6,8 +6,11 @@ include_once "Conn_db.php";
 try {
     // Vérifie si l'adresse e-mail existe déjà dans la base de données
     $email = $_POST['email'];
-    $query = "SELECT * FROM inscription WHERE email = '$email'";
-    $result = $conn->query($query);
+    $query = "SELECT * FROM inscription WHERE email = ?";
+    $stmt = $conn->prepare($query);
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $result = $stmt->get_result();
     
     if ($result->num_rows > 0) {
         // L'adresse e-mail existe déjà, donc définis un message d'erreur dans la session
@@ -23,9 +26,12 @@ try {
             $email = $_POST['email'];
             $password = $_POST['password'];
 
+            // Hacher le mot de passe avant de l'insérer dans la base de données
+            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+
             // Préparation de la requête SQL pour l'insertion des données
             $requete = $conn->prepare("INSERT INTO inscription (Nom_complet, username, email, password) VALUES (?, ?, ?, ?)");
-            $requete->bind_param("ssss", $Nom_complet, $username, $email, $password);
+            $requete->bind_param("ssss", $Nom_complet, $username, $email, $hashed_password);
             $requete->execute();
             $requete->close();
             
@@ -35,7 +41,6 @@ try {
             $_SESSION['email'] = $email;
             $_SESSION['inscription_success'] = true; // Ajout d'une clé pour indiquer une inscription réussie
 
-            
             // Redirection vers inscription_reussie.php
             header("Location: inscription_reussie.php");
             exit(); // Assure que le script se termine après la redirection

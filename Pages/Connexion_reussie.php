@@ -12,12 +12,22 @@
         }
     </style>
 </head>
-<body>
-    <section class="Connexion_Reussie">
-    <!-- Message de confirmation -->
-    <h2>Connexion Reussie</h2>
-    <form action="process_connexion.php" method="POST">
-    </form>
+<section class="Connexion_Reussie">
+        <!-- Message de confirmation -->
+        <h2>Connexion Réussie</h2>
+        <!-- Affichage du message de succès -->
+        <div class="success-message">
+            Votre Connexion a été réussie !
+        </div>
     </section>
-</body>
 </html>
+
+<!-- Script JavaScript pour afficher le message de succès pendant quelques secondes et rediriger -->
+<script>
+        // Afficher le message de succès
+        document.querySelector('.success-message').style.display = 'block';
+        // Rediriger après 2 secondes
+        setTimeout(function() {
+            window.location.href = "./../index.php";
+        }, 2000);
+</script>
