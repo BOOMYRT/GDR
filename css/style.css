@@ -105,7 +105,6 @@ button:hover {
     max-width: 800px; /* Largeur maximale du contenu */
     margin: auto; /* Centrer le contenu horizontalement */
     padding: 20px;
-    background-color: rgba(0, 0, 0, 0.5); /* Couleur de fond semi-transparente pour le contenu */
     display: flex;
     flex-direction: column;
     justify-content: center; /* Centrer verticalement le contenu dans la section */
@@ -390,16 +389,11 @@ button:hover {
     display: inline-block; /* Pour que le lien occupe seulement l'espace nécessaire */
 }
 
-
-.contact_fond{
-    background-image: url('../images/contact_image.png'); 
-    background-size: cover; 
-    background-position: center center; 
-    height: 100vh; 
-
+.contact_fond {
+    background: linear-gradient(#ffdad5, #fff7f9) !important;
 }
 
-.container{
+.container {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -407,41 +401,66 @@ button:hover {
     height: 100vh;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-evenly;
+    background-color: #ffffff; /* Added to ensure it's noticeable */
 }
 
-form {
-    background: #fff;
-    display:flex;
+.contact-left {
+    display: flex;
     flex-direction: column;
-    padding: 2vm 4vw;
-    width: 90%;
-    max-width: 600px;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.contact-left-title {
+    font-weight: 600;
+    color: #a363aa;
+    font-size: 40px;
+    margin-bottom: 5px;
+}
+
+.contact-left-title hr {
+    border: none;
+    width: 120px;
+    height: 5px;
+    background-color: #a363aa;
     border-radius: 10px;
 }
 
-form h3{
-    color: #555;
-    font-weight: 800;
-    margin-bottom: 20px;
-}
-
-form input, form textarea {
-    border: 0;
-    margin: 10px 0;
-    padding: 20px;
+.contact-input {
+    width: 400px;
+    height: 50px;
+    border: none;
     outline: none;
-    background: #f5f5f5;
-    font-size: 16px;
+    padding-left: 25px;
+    font-weight: 500;
+    color: #665;
+    border-radius: 50px;
 }
 
-form button {
-    padding: 15px;
-    background: #ff5361;
-    color: #fff;
-    font-size: 18px;
-    border: 0;
-    outline: none;
-    cursor: pointer
-
+.contact-input:focus {
+    border: 2px solid #ff994f !important;
 }
+
+.contact-input::placeholder {
+    color: #a9a9a9;
+}
+
+.contact-left textarea {
+    height: 140px;
+    padding-top: 15px;
+    border-radius: 20px;
+    width: 400px; /* Ensures consistent width */
+}
+
+.contact-left button {
+    cursor: pointer;
+    background-color: #a363aa;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+
