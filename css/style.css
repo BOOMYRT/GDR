@@ -226,7 +226,7 @@ button:hover {
 
 
 .jeux_fond {
-    background-image: url('../images/jeux.png'); 
+    background-image: url('../images/parchemin_sur_tableau.png'); 
     background-size: cover; 
     background-position: center center; 
     height: 100vh; 
@@ -383,7 +383,7 @@ button:hover {
 
 
 .quisommesnous_fond {
-    background-image: url('../images/qui.png'); 
+    background-image: url('../images/qui-sommes-nous.png'); 
     background-size: cover; 
     background-position: center center; 
     height: 100vh; 
@@ -412,6 +412,7 @@ button:hover {
 .Aproposdenous .aproposdenous_titre{
     font-size: 50px;
     margin-bottom: 50px;
+    text-align: center;
 
 }
 
@@ -517,19 +518,21 @@ button:hover {
 }
 
 .contact_fond {
-    background: linear-gradient(#ffdad5, #fff7f9) !important;
+    background-image: url('../images/inscription_image.png'); 
+    background-size: cover; 
+    background-position: center center; 
+    height: 100vh; 
+
 }
 
 .container {
-    margin: 0;
+    margin: 100;
     padding: 0;
-    box-sizing: border-box;
     width: 100%;
     height: 100vh;
     display: flex;
     align-items: center;
     justify-content: space-evenly;
-    background-color: #ffffff; /* Added to ensure it's noticeable */
 }
 
 .contact-left {
@@ -541,9 +544,11 @@ button:hover {
 
 .contact-left-title {
     font-weight: 600;
-    color: #a363aa;
     font-size: 40px;
+    background-color: black;
     margin-bottom: 5px;
+    padding: 20px;
+    border-radius: 20px;
 }
 
 .contact-left-title hr {
