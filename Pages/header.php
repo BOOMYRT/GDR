@@ -17,17 +17,17 @@ $estConnecte = isset($_SESSION['email']); // Assurez-vous que l'email est stock�
     <div class="navbar">
         <img src="images/Logo_sans_fond.png" alt="logo" class="logo">
             <ul class="nav-list">
-                    <li><a href="./index.html">Accueil</a></li>
-                    <li><a href="./jeux.html">Jeux</a></li>
-                    <li><a href="./seances.html">Séances</a></li>
-                    <li><a href="./A_propos.html">Qui sommes nous ?</a></li>
+                    <li><a href="./../index.html">Accueil</a></li>
+                    <li><a href="./../jeux.html">Jeux</a></li>
+                    <li><a href="./../seances.html">Séances</a></li>
+                    <li><a href="./../A_propos.html">Qui sommes nous ?</a></li>
                     <li><a href="./Pages/Inscription.php">Inscription</a></li>
                 <?php if ($_SESSION['inscription_success']): ?>
                     <li><a href="./Pages/deconnexion.php">Déconnexion</a></li>
                 <?php else: ?>
                     <li><a href="./Pages/connexion.php">Connexion</a></li>
                 <?php endif; ?>
-                    <li><a href="./contact.html">Contacts</a></li>
+                    <li><a href="./../contact.html">Contacts</a></li>
             </ul>
     </div>
 </header>
