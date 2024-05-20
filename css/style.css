@@ -1,42 +1,121 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap');
-/* page entière */
 
+
+/* Styles supplémentaires pour d'autres éléments */
 * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
     font-family: 'MedievalSharp';  /* définit la police */
 
 }
 
-body{
-    margin: 0 auto;   /*suppression marge*/
-
-    background-image:url('../images/vue-dessus-table-bois-texture-bois-fond-bois_705027-1347.png');
-
-
+body {
+    font-family: 'Montserrat', sans-serif; 
+    color: #fff; 
+    background-image: url('../images/hero-bg.jpg'); 
+    background-size: cover; 
+    background-position: center center; 
+    height: 100vh; 
 
 }
 
-/* tete de page */
 
-header.header {
-    display: flex; /* met le texte du menu à droite */
-    position: fixed; /* Fixe le menu en haut de la fenêtre */
-    align-items: center; /* aligne le texte par rapport au logo */
+.navbar {
+    width: 100%;
+    height: 60px; /* Hauteur de la barre de navigation */
+    background-color: #333; /* Couleur de fond */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    position: sticky; /* Rend la barre de navigation "sticky" */
+    top: 0; /* Fixe la barre de navigation en haut de la fenêtre du navigateur */
+    z-index: 1000; /* S'assure que la barre de navigation reste au-dessus des autres éléments de contenu */
+}
+
+.logo {
+    max-width: 100%; /* Limite la largeur maximale du logo */
+    max-height: 100%; /* Limite la hauteur maximale du logo */
 }
 
 
-header.header img {
-    width: 100px;  /*définit taille logo */
-    
+
+.nav-list li {
+    display: inline-block;
+    margin-right: 20px;
 }
 
-section.top-page {
-    background-color: black; /* Couleur de fond noire */
-    height: 120px; /* Hauteur fixe en pixels */
-    position: sticky;
-    top: 0; /* Le menu restera collé en haut de la fenêtre */
+.nav-list li a {
+    text-decoration: none;
+    color: hsl(0, 0%, 100%);
+}
 
+.page_accueil {
+    height: 100vh;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('../images/3097-mur-en-bois-WallFizz.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #fff;
+}
+
+.page_accueil_content {
+    margin-bottom: 20px; /* Marge en bas du contenu */
+    text-align: center; /* Centrer horizontalement le contenu */
+
+}
+
+.page_accueil_content h1 {
+    font-size: 3rem;
+    margin-bottom: 10px; /* Marge en bas du titre */
+}
+
+.page_accueil_content p {
+    font-size: 1.2rem;
+    margin-bottom: 20px; /* Marge en bas du paragraphe */
+}
+
+.les_boutons {
+    margin-bottom: 20px; /* Marge en bas des boutons */
+}
+
+button {
+    padding: 15px 30px; /* Ajustement du rembourrage */
+    font-size: 16px;
+    text-transform: uppercase; /* Convertir en majuscules */
+    border: 2px solid #009688; /* Bordure solide */
+    border-radius: 25px; /* Coins arrondis */
+    background-color: transparent; /* Fond transparent */
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease; /* Transition douce pour le changement de couleur de fond */
+}
+
+button:hover {
+    background-color: #009688; /* Changement de couleur de fond au survol */
+}
+
+
+.deuxieme_fond {
+    max-width: 800px; /* Largeur maximale du contenu */
+    margin: auto; /* Centrer le contenu horizontalement */
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.5); /* Couleur de fond semi-transparente pour le contenu */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centrer verticalement le contenu dans la section */
+    height: 100vh; /* Assure que la section prend toute la hauteur de la vue */
+}
+
+.deuxieme_fond_content {
+    width: 100%; /* Prend la largeur complète de son conteneur */
+    background-color: rgba(0, 0, 0, 0.5); /* Couleur de fond semi-transparente pour le contenu */
+    padding: 20px;
 }
 
 /* Marges pour les écrans très petits (téléphones) */
@@ -60,12 +139,6 @@ section.top-page {
     }
 }
 
-/* page de bienvenue  la guilde des rolistes */
-.big-title {
-   color:white;
-   font-size: 50px;
-}
-
 .scroll-down {
     color: white;
     text-decoration: none; /* enlève le soulignage sur scroll */
@@ -74,63 +147,23 @@ section.top-page {
     right: 20px; /* Ajuste la distance depuis la droite */
 }
 
-/* menu de navigation */
-nav.nav {
-    display: flex;  /*  affichage du menu sur une ligne */
-    justify-content: space-between;
-    list-style: none; /* enlève les points */
-    width: 650px; /* rajoute un espace entre chaque texte */
-    margin-left: 30px;  /* rajout d'une marge décalant le texte à 30 pixels vers la gauche */
-    flex-shrink: 0; /* Empêche le rétrécissement des boutons */
-}
-
-/*texte du menu */
-nav.nav a{
-    color: white; /* met le texte du menu en blanc */
-    text-transform: uppercase; /* met le texte du menu en majuscule */
-    font-weight: 500;  /* ajoute de l'épaisseur au texte */
-    transition: 0.6s ease;
-    text-decoration: none;
-}
-
-/*animation sur le texte du menu*/
-nav.nav a:hover{
-    background-color: rgb(106, 123, 123);
-    color: white;
-}
-
-.Accueil{
-    display: flex;
-    flex-direction: column;
-    scroll-margin-top: 40px;
-
-}
-
-.Accueil .center {
-    color: white;
-    background-color: black;
-    border-radius: 20px;
-    padding: 20px;
-    
-}
-
-.Accueil .center h1{
-    font-size: 50px;
-}
-
-.Accueil .center p{
-    color: white;
-    font-weight: bold;
+.jeux_premiere_page {
+    background-color: black; /* Fond noir */
+    color: white; /* Texte en blanc */
+    padding: 20px; /* Padding pour un peu d'espace autour du texte */
+    border-radius: 20px; /* Coins arrondis si vous le souhaitez */
+    margin: 20px 0; /* Marge pour espacer les éléments verticalement */
 }
 
 
+.jeux_fond {
+    background-image: url('../images/jeux.png'); 
+    background-size: cover; 
+    background-position: center center; 
+    height: 100vh; 
 
-.jeux {
-    margin-top: 200px;
-    scroll-margin-top: 250px;
-    color: white;
-    
 }
+
 
 .jeu_titre {
     font-size: 50px;
@@ -172,7 +205,6 @@ nav.nav a:hover{
 }
 
 
-
 .jeu2 {
     display: flex;
     flex-wrap: wrap;    /* Utile pour le format mobile */
@@ -209,20 +241,9 @@ nav.nav a:hover{
 }
 
 
-
-
-
-.seances {
-    color: white;
-    margin-top: 100px;
-    margin-bottom: 100px;
-    scroll-margin-top: 200px;
-    padding : 100 px;
-
-}
-
 .seances .seance_titre{
     font-size: 50px;
+    margin-bottom: 50px;
 }
 
 .seances .seance_texte {
@@ -230,14 +251,24 @@ nav.nav a:hover{
     background-color: black;
     padding: 20px;
     border-radius: 20px;
+    margin-bottom: 50px;
 
-    margin-top: 0px;
+}
+
+
+.quisommesnous_fond {
+    background-image: url('../images/qui.png'); 
+    background-size: cover; 
+    background-position: center center; 
+    height: 100vh; 
+
 }
 
 .horaires .horaire_titre{
     font-size: 50px;
+    margin-bottom: 50px;
+} 
 
-}
 
 
 .horaires .horaire_texte {
@@ -250,15 +281,11 @@ nav.nav a:hover{
 
 .Aproposdenous {
     color: white;
-    scroll-margin-top: 200px;
-
 }
 
-.Aproposdenous .apropos{
-    color: white;
+.Aproposdenous .aproposdenous_titre{
     font-size: 50px;
-    padding : 20px;
-    border-radius: 20px;
+    margin-bottom: 50px;
 
 }
 
@@ -267,7 +294,6 @@ nav.nav a:hover{
     background-color: black;
     padding: 20px;
     border-radius: 20px;
-    margin-top: 50px;
 
 }
 
@@ -288,7 +314,6 @@ nav.nav a:hover{
     background-color:black;
     text-align: center; /* Centre le contenu horizontalement */
 
-    /*rgb(255, 127, 127)*/
 
 }
 
@@ -301,6 +326,13 @@ nav.nav a:hover{
     list-style-type: none; /* Enlever les puces */
 }
 
+.compte {
+    background-image: url('../images/inscription_image.png'); 
+    background-size: cover; 
+    background-position: center center; 
+    height: 100vh; 
+
+}
 .inscription {
     color: white;
     background-color: black;
@@ -356,4 +388,60 @@ nav.nav a:hover{
 /* Style pour le lien du logo */
 .logo-link {
     display: inline-block; /* Pour que le lien occupe seulement l'espace nécessaire */
+}
+
+
+.contact_fond{
+    background-image: url('../images/contact_image.png'); 
+    background-size: cover; 
+    background-position: center center; 
+    height: 100vh; 
+
+}
+
+.container{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+form {
+    background: #fff;
+    display:flex;
+    flex-direction: column;
+    padding: 2vm 4vw;
+    width: 90%;
+    max-width: 600px;
+    border-radius: 10px;
+}
+
+form h3{
+    color: #555;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+form input, form textarea {
+    border: 0;
+    margin: 10px 0;
+    padding: 20px;
+    outline: none;
+    background: #f5f5f5;
+    font-size: 16px;
+}
+
+form button {
+    padding: 15px;
+    background: #ff5361;
+    color: #fff;
+    font-size: 18px;
+    border: 0;
+    outline: none;
+    cursor: pointer
+
 }
