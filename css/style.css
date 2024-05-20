@@ -17,9 +17,49 @@ body {
     color: #fff; 
     background-image: url('../images/hero-bg.jpg'); 
     background-size: cover; 
-    background-position: center center; 
-    height: 100vh; 
+    background-position: center; 
+    height: 97vh; 
+    animation: fadeIn 0.5s ease-in-out;
 
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+.img-effect {
+    width: 100%;
+    overflow: hidden;  /* Contient les débordements causés par le zoom */
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.img-effect img {
+    width: 100%;
+    transition: transform 0.5s ease;
+}
+
+.img-effect:hover img {
+    transform: scale(1.1);  /* Effet de zoom */
+    filter: brightness(80%); /* Assombrit légèrement l'image pour mettre en évidence */
+}
+
+input[type="text"], input[type="email"], textarea {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+    border-color: #009688;
+    box-shadow: 0 0 8px rgba(0, 150, 136, 0.5);
 }
 
 
@@ -43,15 +83,44 @@ body {
 
 
 
+.navbar {
+    display: flex; /* Utilise flexbox pour aligner les éléments de navigation */
+    justify-content: flex-start; /* Alignement à gauche */
+    align-items: center; /* Alignement vertical au centre */
+    background-color: #2353f0; /* Couleur de fond pour la barre de navigation */
+    padding: 10px 20px; /* Padding ajusté pour l'aspect général */
+    width: 100%; /* Assure que la navbar s'étend sur toute la largeur */
+}
+
+.nav-list {
+    display: flex; /* Flexbox pour la liste pour aligner les éléments en ligne */
+    list-style: none; /* Supprime les puces de liste */
+    margin: 0; /* Enlève la marge par défaut de la liste */
+    padding: 0; /* Enlève le padding par défaut de la liste */
+}
+
 .nav-list li {
-    display: inline-block;
-    margin-right: 20px;
+    margin-right: 20px; /* Ajoute un espace entre les éléments de la liste */
 }
 
 .nav-list li a {
+    color: #ede6e6;
     text-decoration: none;
-    color: hsl(0, 0%, 100%);
+    padding: 10px 15px;
+    display: block; /* Assurez-vous que le padding est appliqué correctement */
+    transition: background-color 0.3s, color 0.3s;
 }
+
+.nav-list li a:hover, .nav-list li a:focus {
+    background-color: #412444;
+    color: white;
+}
+
+.nav-list li a.active {
+    border-bottom: 3px solid #a363aa;
+}
+
+
 
 .page_accueil {
     height: 100vh;
@@ -85,21 +154,22 @@ body {
 }
 
 button {
-    padding: 15px 30px; /* Ajustement du rembourrage */
+    padding: 15px 30px;
     font-size: 16px;
-    text-transform: uppercase; /* Convertir en majuscules */
-    border: 2px solid #009688; /* Bordure solide */
-    border-radius: 25px; /* Coins arrondis */
-    background-color: transparent; /* Fond transparent */
-    color: #fff;
+    text-transform: uppercase;
+    border: 2px solid #009688;
+    border-radius: 25px;
+    background-color: transparent;
+    color: white;
     cursor: pointer;
-    transition: background-color 0.3s ease; /* Transition douce pour le changement de couleur de fond */
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
 }
 
 button:hover {
-    background-color: #009688; /* Changement de couleur de fond au survol */
+    background-color: #009688;
+    color: #fff;
+    transform: scale(1.05);  /* Légère augmentation de taille pour un effet de focus */
 }
-
 
 .deuxieme_fond {
     max-width: 800px; /* Largeur maximale du contenu */
@@ -167,6 +237,25 @@ button:hover {
 .jeu_titre {
     font-size: 50px;
 }
+
+/* Ajoute un effet de transition pour tous les éléments de jeu */
+.jeu1, .jeu2 {
+    opacity: 0;
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hidden {
+    opacity: 0;
+    transform: translateY(-50px); /* Déplacement vers le haut pour disparition */
+}
+
+
+
 
 .jeu1 {
     display: flex;
@@ -237,6 +326,44 @@ button:hover {
     height: auto; /* Hauteur auto pour maintenir le ratio */
     object-fit: cover; /* Couvre la zone de contenu sans distorsion */
     border-radius: 20px 0px 0px 20px; /* Arrondit les coins droits de l'image */
+}
+
+/* Transitions de base */
+.seance_texte, .horaire_texte {
+    opacity: 0;
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Apparition de gauche à droite */
+.from-left {
+    transform: translateX(-100%);
+}
+
+.visible-from-left {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Apparition de droite à gauche */
+.from-right {
+    transform: translateX(100%);
+}
+
+.visible-from-right {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Apparition normale */
+.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Masqué */
+.hidden {
+    opacity: 0;
+    transform: translateY(50px);
 }
 
 
