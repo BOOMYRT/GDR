@@ -48,7 +48,7 @@ if (isset($_SESSION['connected']) && $_SESSION['connected'] === true) {
                     <a href="#seances">Séances</a> <!-- Lien vers la section "Séances" de la page -->
                     <a href="#aproposdenous">Qui sommes nous ?</a> <!-- Lien vers la section "Qui sommes nous ?" de la page -->
                     <a href="./Pages/inscription.php">Inscription</a> <!-- Lien vers la page d'inscription -->
-                    <?php if ($estConnecte): ?>
+                    <?php if ($_SESSION['inscription_success']): ?>
                         <a href="./Pages/deconnexion.php">Déconnexion</a>
                      <?php else: ?>
                         <a href="./Pages/connexion.php">Connexion</a>
