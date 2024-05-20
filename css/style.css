@@ -87,7 +87,7 @@ input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
     display: flex; /* Utilise flexbox pour aligner les éléments de navigation */
     justify-content: flex-start; /* Alignement à gauche */
     align-items: center; /* Alignement vertical au centre */
-    background-color: #2353f0; /* Couleur de fond pour la barre de navigation */
+    background-color: black; /* Couleur de fond pour la barre de navigation */
     padding: 10px 20px; /* Padding ajusté pour l'aspect général */
     width: 100%; /* Assure que la navbar s'étend sur toute la largeur */
 }
@@ -179,12 +179,14 @@ button:hover {
     flex-direction: column;
     justify-content: center; /* Centrer verticalement le contenu dans la section */
     height: 100vh; /* Assure que la section prend toute la hauteur de la vue */
+    border-radius: 20px;
 }
 
 .deuxieme_fond_content {
     width: 100%; /* Prend la largeur complète de son conteneur */
-    background-color: rgba(0, 0, 0, 0.5); /* Couleur de fond semi-transparente pour le contenu */
+    background-color: rgba(0, 0, 0, 0.7); /* Couleur de fond semi-transparente pour le contenu */
     padding: 20px;
+    border-radius: 20px;
 }
 
 /* Marges pour les écrans très petits (téléphones) */
@@ -366,6 +368,13 @@ button:hover {
     transform: translateY(50px);
 }
 
+.seance_fond {
+    background-image: url('../images/tableau_2.png'); 
+    background-size: cover; 
+    background-position: center center; 
+    height: 100vh; 
+    
+}
 
 .seances .seance_titre{
     font-size: 50px;
@@ -436,10 +445,10 @@ button:hover {
 
 .footer .about_us {
     color: white;
-    padding: 1px;
+    padding: 20px;
     margin-top: 100px;
     background-color:black;
-    text-align: center; /* Centre le contenu horizontalement */
+    text-align: left; /* Centre le contenu horizontalement */
 
 
 }
