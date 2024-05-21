@@ -23,6 +23,7 @@
                                 <?php if (isset($_SESSION['inscription_success'])) // on vérifie si la vairiable est définie, càd si l'utilisateur est connecté
                                     {  ?>
                                 <li><a href="./Deconnexion.php">Déconnexion</a></li> <!-- Lien redirection vers la déconnexion donc l'accueil -->
+                                <li><a href="./reservations.php">Réservations</a></li> <!-- Lien redirection vers la page de reservation -->  
                                     <?php }else {  ?>
                                 <li><a href="./connexion.php">Connexion</a></li> <!-- Lien redirection vers la page de connexion -->
                                     <?php } ?>

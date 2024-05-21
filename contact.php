@@ -20,10 +20,11 @@
             <hr>
             </div>
             <input type="hidden" name="access_key" value="02ca6ff4-0616-4ba4-a515-edd0a8b9e869">
-
             <input type="text" name=""name placeholder="Nom" class="contact-inputs" required>
             <input type="email" name=""name placeholder="Mail" class="contact-inputs" required>
             <textarea name="message" placeholder="Message" class="contact-inputs" required></textarea>
+            <script src="https://web3forms.com/client/script.js" async defer></script>
+            <div class="h-captcha" data-captcha="true"></div>
             <button type="submit">Soumettre</button>
             
         </form>
