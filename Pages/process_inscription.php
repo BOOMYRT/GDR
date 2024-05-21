@@ -40,6 +40,8 @@ try {
             $_SESSION['username'] = $username;
             $_SESSION['email'] = $email;
             $_SESSION['inscription_success'] = true; // Ajout d'une clé pour indiquer une inscription réussie
+            $_SESSION['connexion_fail'] = true; // Ajout d'une clé pour indiquer une inscription réussie
+
 
             // Redirection vers inscription_reussie.php
             header("Location: inscription_reussie.php");

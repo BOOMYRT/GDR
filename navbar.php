@@ -10,8 +10,8 @@
                     </a>
                         <ul class="nav-list">
                                 <li><a href="./index.php">Accueil</a></li> <!-- Lien redirection vers l'accueil -->
-                                <li><a href="../jeux.php">Jeux</a></li> <!-- Lien redirection vers la page jeux -->
-                                <li><a href="../seances.php">Séances</a></li> <!-- Lien redirection vers la page séances -->
+                                <li><a href="./jeux.php">Jeux</a></li> <!-- Lien redirection vers la page jeux -->
+                                <li><a href="./seances.php">Séances</a></li> <!-- Lien redirection vers la page séances -->
                                 <li><a href="./A_propos.php">Qui sommes nous ?</a></li>  <!-- Lien redirection vers la page Qui sommes nous -->
                                     <?php if (isset($_SESSION['inscription_success'])) // on vérifie si la vairiable est définie, càd si l'utilisateur est connecté
                                     {  ?>
