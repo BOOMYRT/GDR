@@ -32,11 +32,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 exit(); // Assure que le script se termine après la redirection
             } else { $_SESSION['inscription_failed'] = true;
                 unset($_SESSION['inscription_success']);
-                $error_msg = "Email ou mot de passe incorrect !";
+                header("Location:./Connexion.php");
+                exit(); // Assure que le script se termine après la redirection
             }
-        } else {
-            $error_msg = "Email ou mot de passe incorrect !";
-        }
+        } 
 
         $stmt->close();
     }
