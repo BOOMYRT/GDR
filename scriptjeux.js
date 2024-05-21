@@ -2,8 +2,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function isInViewport(element) {
         const rect = element.getBoundingClientRect();
         return (
-            rect.top >= 0 &&
-            rect.bottom <= (window.innerHeight || document.documentElement.clientHeight)
+            rect.top <= (window.innerHeight || document.documentElement.clientHeight) &&
+            rect.bottom >= 0
         );
     }
 

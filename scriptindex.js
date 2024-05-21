@@ -9,11 +9,6 @@
         window.scrollTo({ top: targetPosition, behavior: 'smooth' });
     });
 
-    // Gestion du bouton 'Se connecter'
-    document.getElementById('se-connecter').addEventListener('click', function() {
-        window.location.href = '/site1/Pages/connexion.php'; 
-    });
-
 
 
     

@@ -13,14 +13,14 @@
 }
 
 body {
-    font-family: 'Montserrat', sans-serif; 
-    color: #fff; 
-    background-image: url('../images/hero-bg.jpg'); 
+    font-family: 'Montserrat', sans-serif;
+    color: #fff;
+    background-image: url('../images/hero-bg.jpg');
     background-size: cover; 
-    background-position: center; 
-    height: 97vh; 
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;  /* Assure que le body prend au moins toute la hauteur de la fenêtre du navigateur */
     animation: fadeIn 0.5s ease-in-out;
-
 }
 
 @media (max-width: 600px) {
@@ -71,11 +71,11 @@ input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
 .navbar {
     width: 100%;
     height: 60px; /* Hauteur de la barre de navigation */
-    background-color: #333; /* Couleur de fond */
+    background-color: black; /* Couleur de fond pour la barre de navigation */
     display: flex;
     align-items: center;
-    justify-content: space-between;
     padding: 0 20px;
+    justify-content: flex-start; /* Alignement à gauche */
     position: sticky; /* Rend la barre de navigation "sticky" */
     top: 0; /* Fixe la barre de navigation en haut de la fenêtre du navigateur */
     z-index: 1000; /* S'assure que la barre de navigation reste au-dessus des autres éléments de contenu */
@@ -103,14 +103,6 @@ input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
   }
 
 
-.navbar {
-    display: flex; /* Utilise flexbox pour aligner les éléments de navigation */
-    justify-content: flex-start; /* Alignement à gauche */
-    align-items: center; /* Alignement vertical au centre */
-    background-color: black; /* Couleur de fond pour la barre de navigation */
-    padding: 10px 20px; /* Padding ajusté pour l'aspect général */
-    width: 100%; /* Assure que la navbar s'étend sur toute la largeur */
-}
 
 .nav-list {
     display: flex; /* Flexbox pour la liste pour aligner les éléments en ligne */
@@ -206,10 +198,11 @@ button:hover {
 
 .deuxieme_fond_content {
     width: 100%; /* Prend la largeur complète de son conteneur */
-    background-color: rgba(0, 0, 0, 0.7); /* Couleur de fond semi-transparente pour le contenu */
+    background-color: rgba(0, 0, 0, 0.5); /* Couleur de fond semi-transparente pour le contenu */
     padding: 20px;
     border-radius: 20px;
 }
+
 
 /* Marges pour les écrans très petits (téléphones) */
 @media (max-width: 600px) {
@@ -241,13 +234,14 @@ button:hover {
 }
 
 .jeux_premiere_page {
-    background-color: black; /* Fond noir */
+    background-color: rgba(0, 0, 0, 0.8); /* Noir avec 80% d'opacité */
     color: white; /* Texte en blanc */
     padding: 20px; /* Padding pour un peu d'espace autour du texte */
     border-radius: 20px; /* Coins arrondis si vous le souhaitez */
     margin: 20px 0; /* Marge pour espacer les éléments verticalement */
-}
+    margin-left:40px; 
 
+}
 
 .jeux_fond {
     background-image: url('../images/parchemin_sur_tableau.png'); 
@@ -256,6 +250,7 @@ button:hover {
     height: 100vh; 
 
 }
+
 
 
 .jeu_titre {
@@ -289,6 +284,8 @@ button:hover {
     margin-bottom: 20px;  /* Utile pour le format mobile */
     background-color: #333; /* Couleur de fond pour améliorer le contraste */
     border-radius: 20px;
+    margin-left:30px; 
+
 }
 
 .jeu1 .left, .jeu1 .right {
@@ -300,11 +297,10 @@ button:hover {
 .jeu1 .left {
     flex: 2; /* Prend deux fois plus de place que le .right */
     padding: 20px;
-    background-color: black;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75),rgba(255, 5, 5, 0.75));
     color: white;
     border-radius: 20px 0px 0px 20px; /* Arrondit les coins gauches de la carte */
 }
-
 .jeu1 .right {
     flex: 1; /* Prend deux fois moins de place que le .left */
 }
@@ -325,6 +321,8 @@ button:hover {
     margin-bottom: 20px;  /* Utile pour le format mobile */
     border-radius: 20px;  /* Arrondit les coins de la carte */
     background-color: #333; /* Couleur de fond pour améliorer le contraste */
+    margin-left:30px; 
+
 }
 
 .jeu2 .left, .jeu2 .right {
@@ -336,7 +334,7 @@ button:hover {
 .jeu2 .right {
     flex: 2; /* Prend deux fois plus de place que le .right */
     padding: 20px;
-    background-color: black;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75),rgba(255, 5, 5, 0.75));
     color: white;
     border-radius: 0px 20px 20px 0px; /* Arrondit les coins droits de l'image */
 }
@@ -352,50 +350,42 @@ button:hover {
     border-radius: 20px 0px 0px 20px; /* Arrondit les coins droits de l'image */
 }
 
+
 /* Transitions de base */
 .seance_texte, .horaire_texte {
     opacity: 0;
     transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-/* Apparition de gauche à droite */
-.from-left {
     transform: translateX(-100%);
 }
 
-.visible-from-left {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-/* Apparition de droite à gauche */
-.from-right {
-    transform: translateX(100%);
-}
-
+/* Effet d'entrée de droite à gauche pour les séances */
 .visible-from-right {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateX(0); /* Se déplace vers sa position d'origine */
 }
 
-/* Apparition normale */
-.visible {
+
+/* Effet d'entrée de gauche à droite pour les horaires */
+.visible-from-left {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0); /* Se déplace vers sa position d'origine */
 }
 
-/* Masqué */
+
+/* Classe pour cacher les éléments */
 .hidden {
     opacity: 0;
-    transform: translateY(50px);
+    transform: translateX(100%); /* Offscreen à droite */
 }
 
 .seance_fond {
-    background-image: url('../images/tableau_2.png'); 
-    background-size: cover; 
-    background-position: center center; 
-    height: 100vh; 
-    
+    background-image: url('../images/maison.png'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;  /* Assure que la section prend au moins toute la hauteur de la fenêtre du navigateur */
+    width: 100%;        /* Assure que la section prend toute la largeur */
+    height: 100%;
 }
 
 .seances .seance_titre{
@@ -405,20 +395,20 @@ button:hover {
 
 .seances .seance_texte {
     color: white;
-    background-color: black;
+    background: linear-gradient(135deg, #009FFF, #ec2F4B);
     padding: 20px;
     border-radius: 20px;
     margin-bottom: 50px;
 
 }
 
-
 .quisommesnous_fond {
     background-image: url('../images/qui-sommes-nous.png'); 
-    background-size: cover; 
-    background-position: center center; 
-    height: 100vh; 
-
+    background-size: cover;
+    height: 100%;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 .horaires .horaire_titre{
@@ -430,11 +420,10 @@ button:hover {
 
 .horaires .horaire_texte {
     color: white;
-    background-color: black;
+    background: linear-gradient(135deg, #ff0f2f, #2fecd0);
     padding: 20px;
     border-radius: 20px;
 }
-
 
 .Aproposdenous {
     color: white;
@@ -449,15 +438,16 @@ button:hover {
 
 .Aproposdenous .Loukas {
     color: white;
-    background-color: black;
+    background-color: rgba(0, 0, 0, 0.5); /* Couleur de fond semi-transparente */
     padding: 20px;
     border-radius: 20px;
 
 }
 
+
 .Aproposdenous .Thomas {
     color: white;
-    background-color: black;
+    background-color: rgba(0, 0, 0, 0.5); /* Couleur de fond semi-transparente */
     padding: 20px;
     border-radius: 20px;
     margin-top: 100px;
@@ -469,7 +459,7 @@ button:hover {
     color: white;
     padding: 20px;
     margin-top: 100px;
-    background-color:black;
+    background-color:rgba(52, 49, 49, 0.122);
     text-align: left; /* Centre le contenu horizontalement */
 
 

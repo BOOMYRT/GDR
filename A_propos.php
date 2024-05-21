@@ -37,8 +37,9 @@
             </div>
         </div>
     </section>
-    
-    <footer>
+
+</body>
+<footer>
         <div class="footer" id="footer">
             <div class="about_us">
                 <h2>À propos</h2>
@@ -51,6 +52,4 @@
             </div>
         </div>
     </footer>
-
-</body>
 </html>
