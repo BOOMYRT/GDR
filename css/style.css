@@ -493,8 +493,8 @@ button:hover {
 
     padding: 20px;
     margin-top: 250px;
-    margin-left: 250px;
-    margin-right: 250px;
+    margin-left: 500px;
+    margin-right: 500px;
     text-align: center; /*Centre le contenu horizontalement*/
 }
 
@@ -510,8 +510,8 @@ button:hover {
 
     padding: 20px;
     margin-top: 250px;
-    margin-left: 250px;
-    margin-right: 250px;
+    margin-left: 500px;
+    margin-right: 500px;
     text-align: center; /*Centre le contenu horizontalement*/
 
 }
