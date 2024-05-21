@@ -26,12 +26,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if (password_verify($password, $hashed_password)) {
                 // Mot de passe vérifié
                 echo "Vous êtes connecté !";
-                $_SESSION['inscription_success'] = true; // Ajout d'une clé pour indiquer une inscription réussie
-                unset($_SESSION['inscription_failed']);
+                $_SESSION['connexion_success'] = true; // Ajout d'une clé pour indiquer une inscription réussie
+                unset($_SESSION['connexion_fail']);
                 header("Location:./Connexion.php");
                 exit(); // Assure que le script se termine après la redirection
-            } else { $_SESSION['inscription_failed'] = true;
-                unset($_SESSION['inscription_success']);
+            } else { $_SESSION['connexion_fail'] = true;
+                unset($_SESSION['connexion_success']);
                 header("Location:./Connexion.php");
                 exit(); // Assure que le script se termine après la redirection
             }

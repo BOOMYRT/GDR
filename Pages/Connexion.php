@@ -43,8 +43,26 @@ if (isset($_SESSION['success_message'])) {
         <?php include 'header.php'; ?>
     </section>
 
-    <?php
-        if (isset($_SESSION['inscription_success'])){
+        <section class="connexion">
+        <!-- Formulaire de connexion -->
+        <h2>Connexion</h2>
+        <form action="process_connexion.php" method="POST">
+            <label for="email">Email:</label><br>
+            <input type="email" placeholder="Entrez votre e-mail :" id="email" name="email" required><br>
+            <label for="password">Mot de passe:</label><br>
+            <input type="password" placeholder="Entrez mot de passe :"id="password" name="password" required><br>
+            <input type="submit" value="Se connecter" name="ok">
+            <?php if (!empty($error_msg)) : ?>
+                <div class="error-message"><?php echo $error_msg; ?></div>
+            <?php endif; ?>
+            <?php if (!empty($success_msg)) : ?>
+                <div class="success-message"><?php echo $success_msg; ?></div>
+            <?php endif; ?>
+        </form>
+        </section>
+
+        <?php
+        if (isset($_SESSION['connexion_success'])){
             ?>
             <section class="Connexion_Reussie">
                 <!-- Message de confirmation -->
@@ -68,8 +86,8 @@ if (isset($_SESSION['success_message'])) {
         <?php } 
     ?>
 
-    <?php
-        if (isset($_SESSION['inscription_failed'])){
+<?php
+        if (isset($_SESSION['connexion_fail'])){
             ?>
             <section class="Connexion_nonReussie">
                 <!-- Message d'échec' -->
@@ -82,25 +100,6 @@ if (isset($_SESSION['success_message'])) {
         <?php } 
     ?>
 
-
-
-    <section class="connexion">
-        <!-- Formulaire de connexion -->
-        <h2>Connexion</h2>
-        <form action="process_connexion.php" method="POST">
-            <label for="email">Email:</label><br>
-            <input type="email" placeholder="Entrez votre e-mail :" id="email" name="email" required><br>
-            <label for="password">Mot de passe:</label><br>
-            <input type="password" id="password" name="password" required><br>
-            <input type="submit" value="Se connecter" name="ok">
-            <?php if (!empty($error_msg)) : ?>
-                <div class="error-message"><?php echo $error_msg; ?></div>
-            <?php endif; ?>
-            <?php if (!empty($success_msg)) : ?>
-                <div class="success-message"><?php echo $success_msg; ?></div>
-            <?php endif; ?>
-        </form>
-        </section>
 
    
 </body>

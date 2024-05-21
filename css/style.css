@@ -468,22 +468,29 @@ button:hover {
     background-color: black;
     padding: 10px;
     margin-top: 100px;
+    margin-left: 400px ;
+    width: 400px;
     text-align: center; /* Centre le contenu horizontalement */
+    
 }
 
-.connexion {
+.connexion, .Connexion_nonReussie , failed-message { 
     color: white;
     background-color: black;
     padding: 10px;
     margin-top: 100px;
+    margin-left: 400px ;
+    width: 400px;
     text-align: center; /* Centre le contenu horizontalement */
 }
 
-.Inscription_Reussie {
+.inscription-reussie {
     color: white;
     background-color: black;
     padding: 10px;
     margin-top: 100px;
+    margin-left: 100px;
+    margin-right: 100px;
     text-align: center; /* Centre le contenu horizontalement */
 }
 
@@ -492,29 +499,9 @@ button:hover {
     background-color: black;
     padding: 10px;
     margin-top: 100px;
-}
-
-.Connexion_nonReussie {
-    color: white;
-    background-color: black;
-    padding: 10px;
-    margin-top: 100px;
-}
-
-.failed-message {
-    color: white;
-    background-color: black;
-    padding: 10px;
-    margin-top: 100px; 
-}
-
-.status-banner {
-    position: fixed; /* Position fixe pour rester en haut de la page */
-    top: 0; /* En haut de la page */
-    right: 0; /* À droite de la page */
-    background-color: #f0f0f0; /* Couleur de fond */
-    padding: 10px; /* Espacement intérieur */
-    border-bottom-left-radius: 5px; /* Coins arrondis */
+    margin-left: 100px;
+    margin-right: 100px;
+    text-align: center; /* Centre le contenu horizontalement */
 }
 
 .status-message {
