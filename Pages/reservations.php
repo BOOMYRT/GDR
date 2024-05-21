@@ -30,15 +30,16 @@ $conn->close();
     <title>Réservation</title>
     <link rel="stylesheet" href="./../css/style.css">
 </head>
-<body>
+<body class='reservation_fond' >
 
+     
     <section class="header">
         <!-- Inclusion du fichier header.php -->
         <?php include 'header.php'; ?>
     </section>
     
     <div class="main">
-        <form class="form" action="reservation_process.php" method="post">
+        <form class="resevation-form" action="reservation_process.php" method="post">
             <label for="user_id">Email</label>
             <input class="input" type="text" id="user_id" name="user_id" placeholder="Entrez votre email" required>
     

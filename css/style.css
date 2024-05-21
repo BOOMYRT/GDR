@@ -696,33 +696,40 @@ body {
 }
 
 .reservation_fond {
-    background-image: url('../images/inscription.png');
+    background-image: url('./../images/inscription.png');
+    
 }
 
-.reservation-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
+.reservation-form {
+    background-color: rgba(0, 0, 0, 0.6); /* Fond opaque */
+    color: white; /* Couleur du texte */
+    padding: 20px; /* Espacement à l'intérieur du formulaire */
+    border-radius: 10px; /* Coins arrondis */
+    width: 80%; /* Largeur du formulaire */
+    max-width: 500px; /* Largeur maximale */
+    text-align: center; /* Centre le contenu horizontalement */
+    font-size: 1.2em; /* Taille de police moyenne */
+    margin: auto; /* Centre le formulaire horizontalement */
 }
 
-.reservation-table th, .reservation-table td {
-    border: 1px solid #050000;
-    padding: 10px;
-    text-align: center;
+.reservation-form label,.reservation-form input,.reservation-form select,.reservation-form button {
+    margin-bottom: 20px; /* Espacement entre les éléments */
 }
 
-.reservation-table th {
-    background-color: #333;
-    color: #fff;
+.reservation-form button {
+    padding: 10px 20px; /* Espacement autour du texte du bouton */
+    background-color: #333; /* Couleur de fond du bouton */
+    border: none; /* Pas de bordure */
+    border-radius: 5px; /* Coins arrondis */
+    color: white; /* Couleur du texte */
+    cursor: pointer; /* Curseur pointer */
 }
 
-.reservation-table tr:nth-child(even) {
-    background-color: #121010;
+.reservation-form button:hover {
+    background-color: #555; /* Couleur de fond du bouton au survol */
 }
 
-.reservation-table tr:hover {
-    background-color: #0b0b0b;
-}
+
 
 .error-msg {
     color: red;
