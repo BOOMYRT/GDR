@@ -18,11 +18,11 @@
       
     <section class="bodysection">
         <a class="scroll-down" href="#footer">Scroll <i class="fa-solid fa-arrow-down"></i></a>
-        <h1 class="big-title">La Guilde Des Rôlistes</h1>
+        <h1 class="big-title">Le Cellier</h1>
          <div class="jeux_premiere_page">
-            <h1>Le Cellier</h1>
+            <h1></h1>
             <p> Halte là voyageur !
-				Vous semblez être nouveau à la guilde, venez donc faire un tour avec moi ! Quoi ? Vous ne savez pas ce qu’on propose ? Pas d’inquiétude, cette page internet- euh je veux dire JE vais tout vous expliquer. 
+				Vous semblez être nouveau à la guilde, venez donc faire un tour avec moi ! Quoi ? Vous ne savez pas ce qu’on propose ? Pas d’inquiétude, cette page internet- euh je veux dire JE vais tout vous expliquer. Comment ça je ne suis qu'un texte ? Bref.
 				Ici, à la guilde, nous vous proposons deux types d’aventures : les « classiques », qui sont des aventures provenant de livres déjà publiés, tels que les fameux Donjons et Dragons, Chroniques Oubliées, pour ne citer que les plus connues. Ces aventures n’en sont pas moins palpitantes, car elles sont adaptées à tout type de joueurs. Il y en a pour tous, des nouveaux aux anciens, et elles sont pour certaines retravaillées régulièrement pour vous proposer l’expérience la plus immersive possible. 
 				Mais nous vous proposons aussi des aventures dites « originales » : ce sont des aventures créées de toutes pièces par notre Guilde, ainsi, vous pourriez tout autant jouer le rôle d’un charlatant qui se fait passer pour un magicien, ou bien un révolutionnaire dont le but est de faire tomber un maire tyrannique, à travers un système mêlant jeu vidéo et Jeu de Rôle ! Nos membres travaillent d’arrache-pied pour vous proposer des aventures solides, mais aussi différentes de ce que vous avez l’habitude de voir. Alors, n’hésitez pas à regarder ce qu’on propose, je suis sûr que vous trouverez quelque chose qui vous plaira ! 
 				Allons, ne rester pas planté là à lire ce que j’ai à vous dire ; suivez moi-plutôt dans la Guilde ! Prenez votre meilleure chope de bière et votre casse-croûte favori, votre rôle de réel aventurier va bientôt débuter !

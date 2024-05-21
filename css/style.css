@@ -35,6 +35,9 @@ body {
     animation: fadeIn 0.5s ease-in-out;
 }
 
+
+
+
 @media (max-width: 600px) {
     body {
         background-image: url('../images/hero-bg-responsive.jpg'); 
@@ -214,6 +217,9 @@ button:hover {
     background-color: rgba(0, 0, 0, 0.5); /* Couleur de fond semi-transparente pour le contenu */
     padding: 20px;
     border-radius: 20px;
+    
+    text-align: center;
+    font-size: 20px;
 }
 
 
@@ -246,6 +252,12 @@ button:hover {
     right: 20px; /* Ajuste la distance depuis la droite */
 }
 
+.big-title {
+    text-align: center;
+    font-size: 100px;
+    color: black;
+}
+
 .jeux_premiere_page {
     background-color: rgba(0, 0, 0, 0.8); /* Noir avec 80% d'opacité */
     color: white; /* Texte en blanc */
@@ -261,6 +273,7 @@ button:hover {
     background-size: cover; 
     background-position: center center; 
     height: 100vh; 
+    background-repeat: repeat;
 
 }
 
@@ -369,6 +382,8 @@ button:hover {
     opacity: 0;
     transition: opacity 0.6s ease-out, transform 0.6s ease-out;
     transform: translateX(-100%);
+    font-size: 20px;
+    
 }
 
 /* Effet d'entrée de droite à gauche pour les séances */
@@ -392,7 +407,7 @@ button:hover {
 }
 
 .seance_fond {
-    background-image: url('../images/maison.png'); 
+    background-image: url('../images/tableau_2.png'); 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -404,11 +419,13 @@ button:hover {
 .seances .seance_titre{
     font-size: 50px;
     margin-bottom: 50px;
+    text-align: center;
 }
 
 .seances .seance_texte {
     color: white;
     background: linear-gradient(135deg, #009FFF, #ec2F4B);
+    font-size: 20px;
     padding: 20px;
     border-radius: 20px;
     margin-bottom: 50px;
@@ -427,6 +444,8 @@ button:hover {
 .horaires .horaire_titre{
     font-size: 50px;
     margin-bottom: 50px;
+    
+    text-align: center;
 } 
 
 
@@ -436,10 +455,13 @@ button:hover {
     background: linear-gradient(135deg, #ff0f2f, #2fecd0);
     padding: 20px;
     border-radius: 20px;
+    
+    text-align: center;
 }
 
 .Aproposdenous {
     color: white;
+    font-size: 20px;
 }
 
 .Aproposdenous .aproposdenous_titre{
@@ -498,20 +520,34 @@ button:hover {
 }
 .inscription {
     color: white;
-    background-color: black;
-    padding: 10px;
-    margin-top: 100px;
+    background-color: rgba(0, 0, 0, 0.6); /* Noir avec 80% d'opacité */
+    border-radius: 20px;
+
+    padding: 20px;
+    margin-top: 250px;
+    margin-left: 250px;
+    margin-right: 250px;
     text-align: center; /*Centre le contenu horizontalement*/
+}
+
+.inscription_fond {
+    background-image: url('../images/inscription_image.png');
+    
 }
 
 .connexion {
-    color: white;
-    background-color: black;
-    padding: 10px;
-    margin-top: 100px;
+   color: white;
+    background-color: rgba(0, 0, 0, 0.6); /* Noir avec 80% d'opacité */
+    border-radius: 20px;
+
+    padding: 20px;
+    margin-top: 250px;
+    margin-left: 250px;
+    margin-right: 250px;
     text-align: center; /*Centre le contenu horizontalement*/
 
 }
+
 
 .Inscription_Reussie {
     color: white;
@@ -558,7 +594,7 @@ button:hover {
 }
 
 .contact_fond {
-    background-image: url('../images/inscription_image.png'); 
+    background-image: url('../images/Magicien.png'); 
     background-size: cover; 
     background-position: center center; 
     height: 100vh; 

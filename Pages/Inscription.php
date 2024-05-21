@@ -12,7 +12,8 @@ if (session_status() == PHP_SESSION_NONE) {
     <title>Inscription</title>
     <link rel="stylesheet" href="./../css/style.css">
 </head>
-<body>
+
+<body class="inscription_fond">
 
     <section class="top-page">
         <!-- Inclusion du fichier header.php -->
