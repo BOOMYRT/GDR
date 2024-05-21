@@ -510,11 +510,11 @@ button:hover {
 .connexion, .Connexion_nonReussie , failed-message { 
     background-color: rgba(0, 0, 0, 0.6); /* Noir avec 80% d'opacité */
     border-radius: 20px;
-
     padding: 20px;
     margin-top: 250px;
     margin-left: 500px;
     margin-right: 500px;
+    margin-bottom: 100px;
     text-align: center; /*Centre le contenu horizontalement*/
 }
     

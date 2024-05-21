@@ -60,48 +60,6 @@ if (isset($_SESSION['success_message'])) {
             <?php endif; ?>
         </form>
         </section>
-
-        <?php
-        if (isset($_SESSION['connexion_success'])){
-            ?>
-            <section class="Connexion_Reussie">
-                <!-- Message de confirmation -->
-                <h2>Connexion Réussie</h2>
-                <!-- Affichage du message de succès -->
-                <div class="success-message">
-                    Votre Connexion a été réussie !
-                </div>
-            </section>
-            
-                    <!-- Script JavaScript pour afficher le message de succès pendant quelques secondes et rediriger -->
-                <script>
-                        // Afficher le message de succès
-                        document.querySelector('.success-message').style.display = 'block';
-                        // Rediriger après (5) secondes
-                        setTimeout(function() {
-                            window.location.href = "./../index.php";
-                        }, 5000);
-                </script>
-
-        <?php } 
-    ?>
-
-<?php
-        if (isset($_SESSION['connexion_fail'])){
-            ?>
-            <section class="Connexion_nonReussie">
-                <!-- Message d'échec' -->
-                <h2>Connexion Echoué</h2>
-                <!-- Affichage du motif de l'échec -->
-                <div class="failed-message">
-                    Email ou mot de passe incorrect !
-                </div>
-            </section>
-        <?php } 
-    ?>
-
-
-   
 </body>
 </html>
 
