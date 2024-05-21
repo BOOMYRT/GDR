@@ -20,23 +20,27 @@ if (isset($_SESSION['connected']) && $_SESSION['connected'] === true) {
 ?>
 
 <body>
+    <!-- Un élément de navigation qui contient les liens vers différentes sections du site -->
     <div class="navbar">
-        <a class="scroll-down" href="#footer">Scroll <i class="fa-solid fa-arrow-down"></i></a>
-        <img src="images/Logo_sans_fond.png" alt="logo" class="logo">
-            <ul class="nav-list">
-                    <li><a href="./index.html">Accueil</a></li>
-                    <li><a href="./jeux.html">Jeux</a></li>
-                    <li><a href="./seances.html">Séances</a></li>
-                    <li><a href="./A_propos.html">Qui sommes nous ?</a></li>
-                    <li><a href="./Pages/Inscription.php">Inscription</a></li>
-                <?php if ($_SESSION['inscription_success']): ?>
-                    <li><a href="./Pages/deconnexion.php">Déconnexion</a></li>
-                <?php else: ?>
-                    <li><a href="./Pages/connexion.php">Connexion</a></li>
-                <?php endif; ?>
-                    <li><a href="./contact.html">Contacts</a></li>
-            </ul>
-    </div>
+        <!-- Le contenu de l'en-tête, qui contient le logo et le menu de navigation -->
+        <a href="./index.php" class="logo-link">
+        <img src="./images/Logo_sans_fond.png" alt="Logo du site" class="logo">
+        </a>
+                  <ul class="nav-list">
+                        <li><a href="./index.php">Accueil</a></li>
+                        <li><a href="../jeux.php">Jeux</a></li>
+                        <li><a href="../seances.php">Séances</a></li>
+                        <li><a href="./A_propos.php">Qui sommes nous ?</a></li>
+                        <li><a href="./Pages/Inscription.php">Inscription</a></li>
+                        <?php if (isset($_SESSION['inscription_success'])) // on vérifie si al vairiable est définie càd l utilisateur connecté ==> on affiche le bouton déconnexion
+                            {  ?>
+                        <li><a href="./Pages/Deconnexion.php">Déconnexion</a></li>
+                            <?php }else {  ?>
+                        <li><a href="./Pages/connexion.php">Connexion</a></li>
+                            <?php } ?>
+                        <li><a href="./contact.php">Contacts</a></li>
+                    </ul>
+                        </div>
       
 <div class="page_accueil">
     <div class="page_accueil_content">

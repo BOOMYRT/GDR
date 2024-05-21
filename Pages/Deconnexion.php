@@ -3,6 +3,8 @@ session_start(); // Démarre une session
 
 // Déconnexion de l'utilisateur en supprimant la variable de session 'connected'
 unset($_SESSION['connected']);
+unset($_SESSION['inscription_success']);
+
 
 // Redirection vers la page d'accueil
 header("Location: ./../index.php");

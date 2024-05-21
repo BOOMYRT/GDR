@@ -26,10 +26,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if (password_verify($password, $hashed_password)) {
                 // Mot de passe vérifié
                 echo "Vous êtes connecté !";
-                // Redirection vers la page d'accueil après une connexion réussie
-                header("Location:./../index.php");
+                $_SESSION['inscription_success'] = true; // Ajout d'une clé pour indiquer une inscription réussie
+                unset($_SESSION['inscription_failed']);
+                header("Location:./Connexion.php");
                 exit(); // Assure que le script se termine après la redirection
-            } else {
+            } else { $_SESSION['inscription_failed'] = true;
+                unset($_SESSION['inscription_success']);
                 $error_msg = "Email ou mot de passe incorrect !";
             }
         } else {
@@ -38,11 +40,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $stmt->close();
     }
-}
-
-// Affichage du message d'erreur
-if (!empty($error_msg)) {
-    echo "<p>$error_msg</p>";
 }
 
 // Fermeture de la connexion à la base de données
