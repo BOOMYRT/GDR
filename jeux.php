@@ -10,27 +10,11 @@
 </head>
 
 <body class="jeux_fond">
-    <!-- Un élément de navigation qui contient les liens vers différentes sections du site -->
-    <div class="navbar">
-        <!-- Le contenu de l'en-tête, qui contient le logo et le menu de navigation -->
-        <a href="./index.php" class="logo-link">
-        <img src="./images/Logo_sans_fond.png" alt="Logo du site" class="logo">
-        </a>
-                  <ul class="nav-list">
-                        <li><a href="./index.php">Accueil</a></li>
-                        <li><a href="../jeux.php">Jeux</a></li>
-                        <li><a href="../seances.php">Séances</a></li>
-                        <li><a href="./A_propos.php">Qui sommes nous ?</a></li>
-                        <li><a href="./Pages/Inscription.php">Inscription</a></li>
-                        <?php if (isset($_SESSION['inscription_success'])) // on vérifie si al vairiable est définie càd l utilisateur connecté ==> on affiche le bouton déconnexion
-                            {  ?>
-                        <li><a href="./Pages/Deconnexion.php">Déconnexion</a></li>
-                            <?php }else {  ?>
-                        <li><a href="./Pages/connexion.php">Connexion</a></li>
-                            <?php } ?>
-                        <li><a href="./contact.php">Contacts</a></li>
-                    </ul>
-    </div>
+    
+    <section class="navbar">
+        <!-- Inclusion du fichier Navbar.php -->
+        <?php include 'navbar.php'; ?>
+    </section>
       
     <section class="bodysection">
         <a class="scroll-down" href="#footer">Scroll <i class="fa-solid fa-arrow-down"></i></a>
