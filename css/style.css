@@ -12,6 +12,18 @@
 
 }
 
+h1 {
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #ffffff;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+
 body {
     font-family: 'Montserrat', sans-serif;
     color: #fff;
@@ -136,7 +148,6 @@ input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
 
 .page_accueil {
     height: 100vh;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('../images/3097-mur-en-bois-WallFizz.jpg');
     background-size: cover;
     background-position: center;
     display: flex;
@@ -150,6 +161,8 @@ input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
 .page_accueil_content {
     margin-bottom: 20px; /* Marge en bas du contenu */
     text-align: center; /* Centrer horizontalement le contenu */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
+
 
 }
 
@@ -627,5 +640,4 @@ button:hover {
     border-radius: 20px;
     font-weight: 600;
 }
-
 
