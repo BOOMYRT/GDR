@@ -193,6 +193,27 @@ button:hover {
     transform: scale(1.05);  /* Légère augmentation de taille pour un effet de focus */
 }
 
+.button-link {
+    display: inline-block;
+    padding: 15px 30px;
+    font-size: 16px;
+    text-transform: uppercase;
+    border: 2px solid #009688;
+    border-radius: 25px;
+    background-color: transparent;
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.button-link:hover {
+    background-color: #009688;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+
 .deuxieme_fond {
     max-width: 800px; /* Largeur maximale du contenu */
     margin: auto; /* Centrer le contenu horizontalement */
@@ -430,6 +451,7 @@ button:hover {
     padding: 20px;
     border-radius: 20px;    
 }
+
 
 .Aproposdenous {
     color: white;
