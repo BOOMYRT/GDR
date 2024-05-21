@@ -386,7 +386,7 @@ button:hover {
 }
 
 .seance_fond {
-    background-image: url('../images/tableau_2.png'); 
+    background-image: url('../images/maison.png'); 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -499,7 +499,7 @@ button:hover {
 }
 
 .inscription_fond {
-    background-image: url('../images/inscription_image.png');
+    background-image: url('../images/inscription.png');
     
 }
 
@@ -516,6 +516,9 @@ button:hover {
 
 }
 
+.Connexion_fond {
+    background-image: url('../images/Connexion.webp');
+}
 
 .Inscription_Reussie {
     color: white;
