@@ -36,7 +36,7 @@ if (isset($_SESSION['success_message'])) {
         }
     </style>
 </head>
-<body>
+<body class="Connexion_fond">
 
     <section class="top-page">
         <!-- Inclusion du fichier header.php -->

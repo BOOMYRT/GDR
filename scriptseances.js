@@ -17,10 +17,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     el.classList.add('visible-from-left');
                     el.classList.remove('visible-from-right', 'hidden');
                 }
-            } else {
-                el.classList.add('hidden');
-                el.classList.remove('visible-from-left', 'visible-from-right');
-            }
+            } 
         });
     }
     

@@ -18,8 +18,9 @@
     <section class="bodysection" id="accueil">
         <a class="scroll-down" href="#footer">Scroll <i class="fa-solid fa-arrow-down"></i></a>
         <div class="seances" id="seances">
-            <h1 class="seance_titre">Nos Séances</h1>
+            
             <div class="seance_texte from-left">
+            <h1 class="seance_titre">Nos Séances</h1>
                 <p>L’âme d’un aventurier s'est emparée de vous ? Vous
                 souhaitez dès maintenant partir dans des contrées
                 lointaines, affronter monts et merveilles de toutes
@@ -33,8 +34,8 @@
             </div>
 
             <div class="horaires">
-                <h1 class="horaire_titre">Horaires</h1>
                 <div class="horaire_texte from-right">
+                <h1 class="horaire_titre">Horaires</h1>
                 <p>Nous sommes à votre disposition les week-ends et jours fériés aux horaires suivants :</p>
                 <ul>
                     <li>Le matin : de 9h-13h</li>
