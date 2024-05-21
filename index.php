@@ -32,7 +32,7 @@ if (isset($_SESSION['connected']) && $_SESSION['connected'] === true) {
             <p>Explorez le monde du jeu de rôle avec nous.</p>
                 <div class="les_boutons">
                     <button type="button" id="voir-plus">Voir plus</button>
-                    <button type="button" id="se-connecter">Se connecter</button>
+                    <a href="./Pages/connexion.php" class="button-link">Se connecter</a>
                 </div>
         </div>
     </div>

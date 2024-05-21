@@ -2,26 +2,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap');
 
-
-/* Styles supplémentaires pour d'autres éléments */
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box; /* Assure que la bordure et le padding sont inclus dans les dimensions de l'élément */
-    font-family: 'MedievalSharp';  /* définit la police par défaut pour tous les éléments */
+    box-sizing: border-box;/* Assure que la bordure et le padding sont inclus dans les dimensions de l'élément */
+    font-family: 'MedievalSharp';  /* Définir une police par défaut pour tous les éléments */
 }
 
 h1 {
     color: #ffffff;
-    margin-bottom: 20px; /* Marge en bas des titres h1 */
+    font-size: 2rem; /* Définir explicitement la taille de la police pour les titres h1 */
+    margin-bottom: 20px;
 }
 
 p {
     color: #ffffff;
+    font-size: 1rem; /* Définir explicitement la taille de la police pour les paragraphes */
     margin-bottom: 40px;
-    line-height: 1.6; /* Espacement entre les lignes pour une meilleure lisibilité */
+    line-height: 1.6;/* Espacement entre les lignes pour une meilleure lisibilité */
 }
 
+/* Page d'accueil */
 body {
     font-family: 'Montserrat', sans-serif;
     color: #fff;
@@ -29,11 +30,10 @@ body {
     background-size: cover; /* L'image de fond couvre toute la zone */
     background-position: center;
     background-repeat: no-repeat;
-    min-height: 100vh;  /* Assure que le body prend au moins toute la hauteur de la fenêtre du navigateur */
-    animation: fadeIn 0.5s ease-in-out; /* Animation de fondu en entrée */
+    min-height: 100vh; /* Assure que le body prend au moins toute la hauteur de la fenêtre du navigateur */
+    animation: fadeIn 0.5s ease-in-out;
     overflow-x: hidden; /* Empêche le défilement horizontal */
 }
-
 
 
 
@@ -82,6 +82,7 @@ input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
     box-shadow: 0 0 8px rgba(0, 150, 136, 0.5); /* Ajoute une ombre turquoise */
 }
 
+/* Barre de navigation */
 .navbar {
     width: 100%;
     height: 60px; /* Hauteur de la barre de navigation */
@@ -144,6 +145,7 @@ input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
     border-bottom: 3px solid #a363aa; /* Bordure en bas pour les liens actifs */
 }
 
+
 .page_accueil {
     height: 100vh;
     background-size: cover;
@@ -174,6 +176,7 @@ input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
     margin-bottom: 20px; /* Marge en bas des boutons */
 }
 
+/* Bouton 'Voir plus' */
 button {
     padding: 15px 30px;
     font-size: 16px;
@@ -192,8 +195,32 @@ button:hover {
     transform: scale(1.05);  /* Légère augmentation de taille pour un effet de focus */
 }
 
+/* Bouton 'se connecter' */
+
+.button-link {
+    display: inline-block;
+    padding: 15px 30px;
+    font-size: 16px;
+    text-transform: uppercase;
+    border: 2px solid #009688;
+    border-radius: 25px;
+    background-color: transparent;
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.button-link:hover {
+    background-color: #009688;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* 2ème partie de page */
+
 .deuxieme_fond {
-    max-width: 1200px; /* Largeur maximale du contenu */
+    max-width: 800px; /* Largeur maximale du contenu */
     margin: auto; /* Centrer le contenu horizontalement */
     padding: 20px;
     display: flex; /* Utilisation de flexbox */
@@ -203,15 +230,14 @@ button:hover {
     border-radius: 20px;
 }
 
+
 .deuxieme_fond_content {
     width: 100%; /* Prend la largeur complète de son conteneur */
     background-color: rgba(0, 0, 0, 0.5); /* Couleur de fond semi-transparente pour le contenu */
     padding: 20px;
     border-radius: 20px;
-    
-    text-align: center;
-    font-size: 20px;
 }
+
 
 /* Marges pour les écrans très petits (téléphones) */
 @media (max-width: 600px) {
@@ -233,6 +259,7 @@ button:hover {
         margin: 200px; /* Marge de 200px */
     }
 }
+/* Page jeux */
 
 .scroll-down {
     color: white;
@@ -260,7 +287,7 @@ button:hover {
 .jeux_fond {
     background-image: url('../images/parchemin_sur_tableau.png'); 
     background-size: cover; 
-    background-position: center center; 
+    background-position: center; 
     height: 100vh; 
     background-repeat: repeat;
 
@@ -358,6 +385,9 @@ button:hover {
     border-radius: 20px 0px 0px 20px; /* Arrondit les coins droits de l'image */
 }
 
+/* Page séances */
+
+
 /* Transitions de base */
 .seance_texte, .horaire_texte {
     opacity: 0;
@@ -398,17 +428,17 @@ button:hover {
 .seances .seance_titre {
     font-size: 50px;
     margin-bottom: 50px;
-    text-align: center;
 }
 
 .seances .seance_texte {
     color: white;
     background: linear-gradient(135deg, #009FFF, #ec2F4B);
-    font-size: 20px;
     padding: 20px;
     border-radius: 20px;
     margin-bottom: 50px;
 }
+
+/* Page Qui sommes nous ? */
 
 .quisommesnous_fond {
     background-image: url('../images/qui-sommes-nous.png'); 
@@ -419,25 +449,23 @@ button:hover {
     overflow-y: auto; /* Permet le défilement vertical */
 }
 
+
 .horaires .horaire_titre {
     font-size: 50px;
     margin-bottom: 50px;
     
-    text-align: center;
 } 
 
 .horaires .horaire_texte {
     color: white;
     background: linear-gradient(135deg, #ff0f2f, #2fecd0);
     padding: 20px;
-    border-radius: 20px;
-    
-    text-align: center;
+    border-radius: 20px;    
 }
+
 
 .Aproposdenous {
     color: white;
-    font-size: 20px;
 }
 
 .Aproposdenous .aproposdenous_titre {
@@ -461,6 +489,9 @@ button:hover {
     margin-top: 100px;
 }
 
+
+/* Footer */
+
 .footer .about_us {
     color: white;
     padding: 20px;
@@ -478,6 +509,8 @@ button:hover {
 .footer .about_us .contact li {
     list-style-type: none; /* Enlever les puces */
 }
+
+/* Page inscription/connexion ... */
 
 .compte {
     background-image: url('../images/inscription_image.png'); 
@@ -561,6 +594,9 @@ button:hover {
     margin: 0; /* Supprime les marges par défaut */
     font-weight: bold; /* Texte en gras */
 }
+
+
+/* Page contact */
 
 .contact_fond {
     background-image: url('../images/Magicien.png'); 
