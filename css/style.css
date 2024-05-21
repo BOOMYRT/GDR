@@ -528,6 +528,10 @@ button:hover {
     text-align: center; /* Centre le contenu horizontalement */
 }
 
+.inscription-reussie_fond {
+    background-image: url('../images/Connexion.webp');
+}
+
 .Connexion_Reussie {
     color: white;
     background-color: black;
@@ -689,6 +693,10 @@ body {
 .reservation {
     background-color: #050000;
     text-align: center; /* Centre le contenu horizontalement */
+}
+
+.reservation_fond {
+    background-image: url('../images/inscription.png');
 }
 
 .reservation-table {
