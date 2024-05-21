@@ -7,59 +7,58 @@
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-    font-family: 'MedievalSharp';  /* définit la police */
-
+    box-sizing: border-box; /* Assure que la bordure et le padding sont inclus dans les dimensions de l'élément */
+    font-family: 'MedievalSharp';  /* définit la police par défaut pour tous les éléments */
 }
 
 h1 {
     color: #ffffff;
-    margin-bottom: 20px;
+    margin-bottom: 20px; /* Marge en bas des titres h1 */
 }
 
 p {
     color: #ffffff;
     margin-bottom: 40px;
-    line-height: 1.6;
+    line-height: 1.6; /* Espacement entre les lignes pour une meilleure lisibilité */
 }
-
 
 body {
     font-family: 'Montserrat', sans-serif;
     color: #fff;
     background-image: url('../images/hero-bg.jpg');
-    background-size: cover; 
+    background-size: cover; /* L'image de fond couvre toute la zone */
     background-position: center;
     background-repeat: no-repeat;
     min-height: 100vh;  /* Assure que le body prend au moins toute la hauteur de la fenêtre du navigateur */
-    animation: fadeIn 0.5s ease-in-out;
+    animation: fadeIn 0.5s ease-in-out; /* Animation de fondu en entrée */
+    overflow-x: hidden; /* Empêche le défilement horizontal */
 }
 
-@media (max-width: 600px) {
+@media (max-width: 600px) { /* Règles de style pour les écrans de 600px de largeur et moins */
     body {
-        background-image: url('../images/hero-bg-responsive.jpg'); 
+        background-image: url('../images/hero-bg-responsive.jpg'); /* Change l'image de fond pour les petits écrans */
     }
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from { opacity: 0; } /* Départ de l'animation avec une opacité de 0 */
+    to { opacity: 1; } /* Fin de l'animation avec une opacité de 1 */
 }
 
 @keyframes fadeOut {
-    from { opacity: 1; }
-    to { opacity: 0; }
+    from { opacity: 1; } /* Départ de l'animation avec une opacité de 1 */
+    to { opacity: 0; } /* Fin de l'animation avec une opacité de 0 */
 }
 
 .img-effect {
-    width: 100%;
+    width: 100%; /* Assure que l'image prend toute la largeur du conteneur */
     overflow: hidden;  /* Contient les débordements causés par le zoom */
-    transition: transform 0.5s ease, filter 0.5s ease;
+    transition: transform 0.5s ease, filter 0.5s ease; /* Transition pour le zoom et le filtre */
 }
 
 .img-effect img {
-    width: 100%;
-    transition: transform 0.5s ease;
+    width: 100%; /* L'image prend toute la largeur du conteneur */
+    transition: transform 0.5s ease; /* Transition pour le zoom */
 }
 
 .img-effect:hover img {
@@ -70,14 +69,14 @@ body {
 input[type="text"], input[type="email"], textarea {
     width: 100%;
     padding: 8px;
-    border: 2px solid #ccc;
-    border-radius: 5px;
-    transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    border: 2px solid #ccc; /* Bordure grise claire */
+    border-radius: 5px; /* Coins arrondis */
+    transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out; /* Transition pour les bordures et l'ombre */
 }
 
 input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
-    border-color: #009688;
-    box-shadow: 0 0 8px rgba(0, 150, 136, 0.5);
+    border-color: #009688; /* Change la couleur de bordure à turquoise quand l'élément est en focus */
+    box-shadow: 0 0 8px rgba(0, 150, 136, 0.5); /* Ajoute une ombre turquoise */
 }
 
 .navbar {
@@ -93,12 +92,12 @@ input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
     z-index: 1000; /* S'assure que la barre de navigation reste au-dessus des autres éléments de contenu */
 }
 
-@media (max-width:600px) {
-    .navbar{
+@media (max-width: 600px) { /* Règles de style pour les écrans de 600px de largeur et moins */
+    .navbar {
         flex-direction: column; /* Aligne les éléments en colonne */
         height: auto; /* Ajuste la hauteur automatiquement */
         padding: 10px 20px; /* Ajoute du padding pour l'espacement */
-        align-items: left;
+        align-items: flex-start; /* Aligne les éléments à gauche */
     }
 }
 
@@ -112,9 +111,7 @@ input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
 /* Style pour le lien du logo */
 .logo-link {
     display: inline-block; /* Pour que le lien occupe seulement l'espace nécessaire */
-  }
-
-
+}
 
 .nav-list {
     display: flex; /* Flexbox pour la liste pour aligner les éléments en ligne */
@@ -132,7 +129,7 @@ input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
     text-decoration: none;
     padding: 10px 15px;
     display: block; /* Assurez-vous que le padding est appliqué correctement */
-    transition: background-color 0.3s, color 0.3s;
+    transition: background-color 0.3s, color 0.3s; /* Transition pour les couleurs */
 }
 
 .nav-list li a:hover, .nav-list li a:focus {
@@ -141,38 +138,32 @@ input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
 }
 
 .nav-list li a.active {
-    border-bottom: 3px solid #a363aa;
+    border-bottom: 3px solid #a363aa; /* Bordure en bas pour les liens actifs */
 }
-
-
 
 .page_accueil {
     height: 100vh;
     background-size: cover;
     background-position: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    display: flex; /* Utilisation de flexbox */
+    flex-direction: column; /* Aligne les éléments en colonne */
+    justify-content: center; /* Centre les éléments verticalement */
     color: #fff;
 }
-
-
 
 .page_accueil_content {
     margin-bottom: 20px; /* Marge en bas du contenu */
     text-align: center; /* Centrer horizontalement le contenu */
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
-
-
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)); /* Dégradé de fond */
 }
 
 .page_accueil_content h1 {
-    font-size: 3rem;
+    font-size: 3rem; /* Taille de la police pour les titres h1 */
     margin-bottom: 10px; /* Marge en bas du titre */
 }
 
 .page_accueil_content p {
-    font-size: 1.2rem;
+    font-size: 1.2rem; /* Taille de la police pour les paragraphes */
     margin-bottom: 20px; /* Marge en bas du paragraphe */
 }
 
@@ -184,12 +175,12 @@ button {
     padding: 15px 30px;
     font-size: 16px;
     text-transform: uppercase;
-    border: 2px solid #009688;
-    border-radius: 25px;
-    background-color: transparent;
+    border: 2px solid #009688; /* Bordure turquoise */
+    border-radius: 25px; /* Coins arrondis */
+    background-color: transparent; /* Fond transparent */
     color: white;
-    cursor: pointer;
-    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+    cursor: pointer; /* Change le curseur en pointeur */
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease; /* Transition pour les couleurs et la transformation */
 }
 
 button:hover {
@@ -202,9 +193,9 @@ button:hover {
     max-width: 800px; /* Largeur maximale du contenu */
     margin: auto; /* Centrer le contenu horizontalement */
     padding: 20px;
-    display: flex;
+    display: flex; /* Utilisation de flexbox */
     flex-direction: column;
-    justify-content: center; /* Centrer verticalement le contenu dans la section */
+    justify-content: center; /* Centre verticalement le contenu dans la section */
     height: 100vh; /* Assure que la section prend toute la hauteur de la vue */
     border-radius: 20px;
 }
@@ -216,31 +207,30 @@ button:hover {
     border-radius: 20px;
 }
 
-
 /* Marges pour les écrans très petits (téléphones) */
 @media (max-width: 600px) {
     .bodysection {
-        margin: 10px;
+        margin: 10px; /* Marge de 10px */
     }
 }
 
 /* Marges pour les écrans moyens (tablettes) */
 @media (min-width: 601px) and (max-width: 1024px) {
     .bodysection {
-        margin: 60px;
+        margin: 60px; /* Marge de 60px */
     }
 }
 
 /* Marges pour les grands écrans (ordinateurs de bureau) */
 @media (min-width: 1025px) {
     .bodysection {
-        margin: 200px;
+        margin: 200px; /* Marge de 200px */
     }
 }
 
 .scroll-down {
     color: white;
-    text-decoration: none; /* enlève le soulignage sur scroll */
+    text-decoration: none; /* Enlève le soulignage sur le lien scroll */
     position: fixed;
     bottom: 20px;
     right: 20px; /* Ajuste la distance depuis la droite */
@@ -252,8 +242,7 @@ button:hover {
     padding: 20px; /* Padding pour un peu d'espace autour du texte */
     border-radius: 20px; /* Coins arrondis si vous le souhaitez */
     margin: 20px 0; /* Marge pour espacer les éléments verticalement */
-    margin-left:40px; 
-
+    margin-left: 40px; /* Marge à gauche */
 }
 
 .jeux_fond {
@@ -261,10 +250,7 @@ button:hover {
     background-size: cover; 
     background-position: center center; 
     height: 100vh; 
-
 }
-
-
 
 .jeu_titre {
     font-size: 50px;
@@ -272,33 +258,29 @@ button:hover {
 
 /* Ajoute un effet de transition pour tous les éléments de jeu */
 .jeu1, .jeu2 {
-    opacity: 0;
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    opacity: 0; /* Opacité initiale */
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out; /* Transition pour l'opacité et la transformation */
 }
 
 .visible {
-    opacity: 1;
-    transform: translateY(0);
+    opacity: 1; /* Opacité finale */
+    transform: translateY(0); /* Transformation finale */
 }
 
 .hidden {
-    opacity: 0;
+    opacity: 0; /* Opacité cachée */
     transform: translateY(-50px); /* Déplacement vers le haut pour disparition */
 }
 
-
-
-
 .jeu1 {
-    display: flex;
-    flex-wrap: wrap;    /* Utile pour le format mobile */
+    display: flex; /* Utilisation de flexbox */
+    flex-wrap: wrap; /* Utile pour le format mobile */
     justify-content: center;
     align-items: stretch; /* Ajout pour aligner verticalement et étendre */
-    margin-bottom: 20px;  /* Utile pour le format mobile */
+    margin-bottom: 20px; /* Espace entre les éléments */
     background-color: #333; /* Couleur de fond pour améliorer le contraste */
     border-radius: 20px;
-    margin-left:30px; 
-
+    margin-left: 30px; /* Marge à gauche */
 }
 
 .jeu1 .left, .jeu1 .right {
@@ -310,10 +292,11 @@ button:hover {
 .jeu1 .left {
     flex: 2; /* Prend deux fois plus de place que le .right */
     padding: 20px;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75),rgba(255, 5, 5, 0.75));
+    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75), rgba(255, 5, 5, 0.75));
     color: white;
     border-radius: 20px 0px 0px 20px; /* Arrondit les coins gauches de la carte */
 }
+
 .jeu1 .right {
     flex: 1; /* Prend deux fois moins de place que le .left */
 }
@@ -325,17 +308,15 @@ button:hover {
     border-radius: 0px 20px 20px 0px; /* Arrondit les coins droits de l'image */
 }
 
-
 .jeu2 {
-    display: flex;
-    flex-wrap: wrap;    /* Utile pour le format mobile */
+    display: flex; /* Utilisation de flexbox */
+    flex-wrap: wrap; /* Utile pour le format mobile */
     justify-content: center;
     align-items: stretch; /* Ajout pour aligner verticalement et étendre */
-    margin-bottom: 20px;  /* Utile pour le format mobile */
-    border-radius: 20px;  /* Arrondit les coins de la carte */
+    margin-bottom: 20px; /* Espace entre les éléments */
+    border-radius: 20px; /* Arrondit les coins de la carte */
     background-color: #333; /* Couleur de fond pour améliorer le contraste */
-    margin-left:30px; 
-
+    margin-left: 30px; /* Marge à gauche */
 }
 
 .jeu2 .left, .jeu2 .right {
@@ -347,7 +328,7 @@ button:hover {
 .jeu2 .right {
     flex: 2; /* Prend deux fois plus de place que le .right */
     padding: 20px;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75),rgba(255, 5, 5, 0.75));
+    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75), rgba(255, 5, 5, 0.75));
     color: white;
     border-radius: 0px 20px 20px 0px; /* Arrondit les coins droits de l'image */
 }
@@ -363,12 +344,11 @@ button:hover {
     border-radius: 20px 0px 0px 20px; /* Arrondit les coins droits de l'image */
 }
 
-
 /* Transitions de base */
 .seance_texte, .horaire_texte {
     opacity: 0;
     transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-    transform: translateX(-100%);
+    transform: translateX(-100%); /* Déplacement initial vers la gauche */
 }
 
 /* Effet d'entrée de droite à gauche pour les séances */
@@ -377,18 +357,16 @@ button:hover {
     transform: translateX(0); /* Se déplace vers sa position d'origine */
 }
 
-
 /* Effet d'entrée de gauche à droite pour les horaires */
 .visible-from-left {
     opacity: 1;
     transform: translateX(0); /* Se déplace vers sa position d'origine */
 }
 
-
 /* Classe pour cacher les éléments */
 .hidden {
-    opacity: 0;
-    transform: translateX(100%); /* Offscreen à droite */
+    opacity: 0; /* Opacité cachée */
+    transform: translateX(100%); /* Déplacement hors écran à droite */
 }
 
 .seance_fond {
@@ -401,7 +379,7 @@ button:hover {
     height: 100%;
 }
 
-.seances .seance_titre{
+.seances .seance_titre {
     font-size: 50px;
     margin-bottom: 50px;
 }
@@ -412,7 +390,6 @@ button:hover {
     padding: 20px;
     border-radius: 20px;
     margin-bottom: 50px;
-
 }
 
 .quisommesnous_fond {
@@ -420,16 +397,14 @@ button:hover {
     background-size: cover;
     height: 100%;
     width: 100%;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow-x: hidden; /* Empêche le défilement horizontal */
+    overflow-y: auto; /* Permet le défilement vertical */
 }
 
-.horaires .horaire_titre{
+.horaires .horaire_titre {
     font-size: 50px;
     margin-bottom: 50px;
 } 
-
-
 
 .horaires .horaire_texte {
     color: white;
@@ -442,11 +417,10 @@ button:hover {
     color: white;
 }
 
-.Aproposdenous .aproposdenous_titre{
+.Aproposdenous .aproposdenous_titre {
     font-size: 50px;
     margin-bottom: 50px;
     text-align: center;
-
 }
 
 .Aproposdenous .Loukas {
@@ -454,9 +428,7 @@ button:hover {
     background-color: rgba(0, 0, 0, 0.5); /* Couleur de fond semi-transparente */
     padding: 20px;
     border-radius: 20px;
-
 }
-
 
 .Aproposdenous .Thomas {
     color: white;
@@ -464,28 +436,23 @@ button:hover {
     padding: 20px;
     border-radius: 20px;
     margin-top: 100px;
-
 }
-
 
 .footer .about_us {
     color: white;
     padding: 20px;
     margin-top: 100px;
-    background-color:rgba(52, 49, 49, 0.122);
+    background-color: rgba(0, 0, 0, 0.548); /* Couleur de fond légèrement transparente */
     text-align: left; /* Centre le contenu horizontalement */
-
-
 }
 
-.footer .about_us .contact a{
+.footer .about_us .contact a {
     color: white;
-    
     justify-content: center;
     text-decoration: none;
 }
 
-.footer .about_us .contact li{
+.footer .about_us .contact li {
     list-style-type: none; /* Enlever les puces */
 }
 
@@ -494,14 +461,14 @@ button:hover {
     background-size: cover; 
     background-position: center center; 
     height: 100vh; 
-
 }
+
 .inscription {
     color: white;
     background-color: black;
     padding: 10px;
     margin-top: 100px;
-    text-align: center; /*Centre le contenu horizontalement*/
+    text-align: center; /* Centre le contenu horizontalement */
 }
 
 .connexion {
@@ -509,8 +476,7 @@ button:hover {
     background-color: black;
     padding: 10px;
     margin-top: 100px;
-    text-align: center; /*Centre le contenu horizontalement*/
-
+    text-align: center; /* Centre le contenu horizontalement */
 }
 
 .Inscription_Reussie {
@@ -518,7 +484,7 @@ button:hover {
     background-color: black;
     padding: 10px;
     margin-top: 100px;
-    text-align: center; /*Centre le contenu horizontalement*/
+    text-align: center; /* Centre le contenu horizontalement */
 }
 
 .Connexion_Reussie {
@@ -528,15 +494,14 @@ button:hover {
     margin-top: 100px;
 }
 
-
-.Connexion_nonReussie{
+.Connexion_nonReussie {
     color: white;
     background-color: black;
     padding: 10px;
     margin-top: 100px;
 }
 
-.failed-message{
+.failed-message {
     color: white;
     background-color: black;
     padding: 10px;
@@ -558,34 +523,33 @@ button:hover {
 }
 
 .contact_fond {
-    background-image: url('../images/inscription_image.png'); 
+    background-image: url('../images/tableau_2.png'); 
     background-size: cover; 
-    background-position: center center; 
-    height: 100vh; 
-
+    background-position: center ; 
+    height: 100vh; /* Assure que la section prend toute la hauteur de la fenêtre du navigateur */
 }
 
-@media (max-width:600px) {
+@media (max-width: 600px) {
     .contact-fond {
-        background-image: url('../images/inscription_image_responsive.png');
+        background-image: url('../images/inscription_image_responsive.png'); /* Change l'image de fond pour les petits écrans */
     }
 }
 
 .container {
-    margin: 100;
+    margin: 0;
     padding: 0;
-    width: 100%;
-    height: 100vh;
+    width: 100%; /* Prend toute la largeur disponible */
+    height: 100vh; /* Prend toute la hauteur de la fenêtre du navigateur */
     display: flex;
     align-items: center;
-    justify-content: space-evenly;
+    justify-content: space-evenly; /* Espace égal entre les éléments */
 }
 
 .contact-left {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px;
+    gap: 20px; /* Espace entre les éléments */
 }
 
 .contact-left-title {
@@ -606,7 +570,7 @@ button:hover {
 }
 
 .contact-input {
-    width: 100%;
+    width: 100%; /* Prend toute la largeur disponible */
     height: 50px;
     border: none;
     outline: none;
@@ -617,22 +581,22 @@ button:hover {
 }
 
 .contact-input:focus {
-    border: 2px solid #ff994f !important;
+    border: 2px solid #ff994f !important; /* Bordure orange en focus */
 }
 
 .contact-input::placeholder {
-    color: #a9a9a9;
+    color: #a9a9a9; /* Couleur des placeholders */
 }
 
 .contact-left textarea {
     height: 140px;
     padding-top: 15px;
     border-radius: 10px;
-    width: 100%; /* Ensures consistent width */
+    width: 100%; /* Assure une largeur cohérente */
 }
 
 .contact-left button {
-    cursor: pointer;
+    cursor: pointer; /* Change le curseur en pointeur */
     background-color: #a363aa;
     color: white;
     border: none;
@@ -640,4 +604,3 @@ button:hover {
     border-radius: 20px;
     font-weight: 600;
 }
-
