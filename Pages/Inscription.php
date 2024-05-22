@@ -48,4 +48,18 @@ if (session_status() == PHP_SESSION_NONE) {
         </form>
     </section>
 </body>
+
+<footer>
+        <div class="footer" id="footer">
+            <div class="about_us">
+                <h2>À propos</h2>
+                <p>Retrouvez nous sur nos plateformes :</p>
+                <ul class="contact">
+                    <li><a href="https://www.instagram.com/Guilde.Des.Rolistes"><i class="fa-brands fa-instagram"></i> Instagram : @Guilde.Des.Rolistes - Suivez-nous pour des mises à jour régulières.</a></li>
+                    <li><a href="https://www.twitch.tv/Guilde_Des_Rolistes"><i class="fa-brands fa-twitch"></i> Twitch : Guilde_Des_Rolistes - Rejoignez nos diffusions en direct pour du contenu exclusif.</a></li>
+                    <li><a href="https://www.patreon.com/GuildeDesRolistes"><i class="fa-brands fa-patreon"></i> Patreon : GuildeDesRolistes - Soutenez-nous pour un accès privilégié et des avantages exclusifs.</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
 </html>

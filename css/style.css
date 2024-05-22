@@ -554,7 +554,7 @@ button:hover {
     background-color: rgba(0, 0, 0, 0.6); /* Noir avec 80% d'opacité */
     border-radius: 20px;
     padding: 20px;
-    margin-top: 100px;
+    margin-top: 1px;
     margin-left: 500px;
     margin-right: 500px;
     margin-bottom: 100px;
@@ -567,8 +567,8 @@ button:hover {
  }
     
 .inscription-reussie {
+    background-color: rgba(0, 0, 0, 0.6);
     color: white;
-    background-color: black;
     padding: 10px;
     margin-top: 100px;
     margin-left: 100px;
