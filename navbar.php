@@ -1,5 +1,5 @@
 <?php 
-    if (isset($_SESSION['inscription_success'])){
+    if (isset($_SESSION['connexion_success'])){
         ?>
 
             <!-- Un élément de navigation qui contient les liens vers différentes sections du site -->
