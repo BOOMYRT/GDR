@@ -2,11 +2,11 @@
     if (session_status() == PHP_SESSION_NONE) {
         session_start(); // Démarre une session si aucune n'est déjà active
     }
-    // Vérifier si l'utilisateur est connecté
-    $estConnecte = isset($_SESSION['email']); // Assurez-vous que l'email est stocké dans la session lors de la connexion réussie
+    // Vérifie si l'utilisateur est connecté
+    $estConnecte = isset($_SESSION['email']); // Assure que l'email est stocké dans la session lors de la connexion réussie
 
 
-    if (isset($_SESSION['inscription_success'])){
+    if (isset($_SESSION['connexion_success'])){
         ?>
             <header class="header">
                 <!-- Un élément de navigation qui contient les liens vers différentes sections du site -->
@@ -20,7 +20,7 @@
                                 <li><a href="./../jeux.php">Jeux</a></li> <!-- Lien redirection vers la page jeux -->
                                 <li><a href="./../seances.php">Séances</a></li>  <!-- Lien redirection vers la page séances -->
                                 <li><a href="./../A_propos.php">Qui sommes nous ?</a></li> <!-- Lien redirection vers la page Qui sommes nous -->
-                                <?php if (isset($_SESSION['inscription_success'])) // on vérifie si la vairiable est définie, càd si l'utilisateur est connecté
+                                <?php if (isset($_SESSION['connexion_success'])) // on vérifie si la vairiable est définie, càd si l'utilisateur est connecté
                                     {  ?>
                                 <li><a href="./Deconnexion.php">Déconnexion</a></li> <!-- Lien redirection vers la déconnexion donc l'accueil -->
                                 <li><a href="./reservations.php">Réservations</a></li> <!-- Lien redirection vers la page de reservation -->  
@@ -46,7 +46,7 @@
                                         <li><a href="./../seances.php">Séances</a></li>  <!-- Lien redirection vers la page séances -->
                                         <li><a href="./../A_propos.php">Qui sommes nous ?</a></li> <!-- Lien redirection vers la page Qui sommes nous -->
                                         <li><a href="./Inscription.php">Inscription</a></li> <!-- Lien redirection vers la page d'inscription -->
-                                        <?php if (isset($_SESSION['inscription_success'])) // on vérifie si la vairiable est définie, càd si l'utilisateur est connecté
+                                        <?php if (isset($_SESSION['connexion_success'])) // on vérifie si la vairiable est définie, càd si l'utilisateur est connecté
                                             {  ?>
                                         <li><a href="./Deconnexion.php">Déconnexion</a></li> <!-- Lien redirection vers la déconnexion donc l'accueil -->
                                             <?php }else {  ?>

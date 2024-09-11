@@ -13,7 +13,7 @@
                                 <li><a href="./jeux.php">Jeux</a></li> <!-- Lien redirection vers la page jeux -->
                                 <li><a href="./seances.php">Séances</a></li> <!-- Lien redirection vers la page séances -->
                                 <li><a href="./A_propos.php">Qui sommes nous ?</a></li>  <!-- Lien redirection vers la page Qui sommes nous -->
-                                    <?php if (isset($_SESSION['inscription_success'])) // on vérifie si la vairiable est définie, càd si l'utilisateur est connecté
+                                    <?php if (isset($_SESSION['connexion_success'])) // on vérifie si la vairiable est définie, càd si l'utilisateur est connecté
                                     {  ?>
                                 <li><a href="./Pages/Deconnexion.php">Déconnexion</a></li>  <!-- Lien redirection vers la déconnexion donc l'accueil -->
                                 <li><a href="./Pages/reservations.php">Réservations</a></li> <!-- Lien redirection vers la page de reservation -->  
@@ -38,7 +38,7 @@
                                 <li><a href="./seances.php">Séances</a></li> <!-- Lien redirection vers la page séances -->
                                 <li><a href="./A_propos.php">Qui sommes nous ?</a></li>  <!-- Lien redirection vers la page Qui sommes nous -->
                                 <li><a href="./Pages/Inscription.php">Inscription</a></li>  <!-- Lien redirection vers la page d'inscription -->
-                                    <?php if (isset($_SESSION['inscription_success'])) // on vérifie si la vairiable est définie, càd si l'utilisateur est connecté
+                                    <?php if (isset($_SESSION['connexion_success'])) // on vérifie si la vairiable est définie, càd si l'utilisateur est connecté
                                     {  ?>
                                 <li><a href="./Pages/Deconnexion.php">Déconnexion</a></li>  <!-- Lien redirection vers la déconnexion donc l'accueil -->
                                     <?php }else {  ?>
