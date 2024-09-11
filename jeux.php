@@ -39,8 +39,7 @@
                 <p>Le temps est une dimension mystérieuse, qui prend bien des formes et que nombreux sont à théoriser le comportement. Nul ne sait réellement comment il fonction mais en tous cas, une chose est sûre : qui contrôle le temps contrôle tout. Et il est des entités indépendantes qui cherchent à étendre leur contrôle sur le monde via des agents envoyés dans le passé. Incarnez un agent de la police temporelle envoyé dans le passé et empêchez ces agents de mener à bien leurs plans, car qui sait ce qui pourrait arriver ?</p>
             </div>
 
-            <div class="right">
-            <img src="images/au-dela_du_temps.png" alt="">
+            <div class="right"><img src="images/au-dela_du_temps.png" alt="">
             </div>
 
         </div>
@@ -62,6 +61,7 @@
                 <h1>Dans les Backrooms
                 </h1>
                 <p>Vous avez peut-être déjà vu passer sur Internet le concept des "Backrooms", ces salles sans fin à l'ambiance oppressante et remplies d'entité ne semblant respecter aucune loi de la biologie. Peut-être avez-vous déjà eu peur de vous y retrouver enfermé. il est grand temps de confronter vos peurs.</p>
+            
             </div>
 
             <div class="right">
