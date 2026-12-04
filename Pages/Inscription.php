@@ -29,7 +29,7 @@ if (session_status() == PHP_SESSION_NONE) {
         
         // Vérifie si un message d'erreur est présent dans la session
         if(isset($_SESSION['error_message'])) {
-            echo "<p>{$_SESSION['error_message']}</p>";
+            echo "<p>" . htmlspecialchars($_SESSION['error_message'], ENT_QUOTES, 'UTF-8') . "</p>";
             // Supprime le message d'erreur de la session pour qu'il ne s'affiche qu'une fois
             unset($_SESSION['error_message']);
         }

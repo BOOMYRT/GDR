@@ -1,57 +1,63 @@
 <?php
-session_start(); // Démarre une session
+session_start();
 
-include_once "Conn_db.php";
-
-try {
-    // Vérifie si l'adresse e-mail existe déjà dans la base de données
-    $email = $_POST['email'];
-    $query = "SELECT * FROM inscription WHERE email = ?";
-    $stmt = $conn->prepare($query);
-    $stmt->bind_param("s", $email);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    
-    if ($result->num_rows > 0) {
-        // L'adresse e-mail existe déjà, donc définis un message d'erreur dans la session
-        $_SESSION['error_message'] = "ADRESSE MAIL DÉJÀ UTILISÉE !";
-        // Redirige l'utilisateur vers la page d'inscription pour afficher le message d'erreur
-        header("Location: inscription.php");
-        exit(); // S'assurer que le script se termine après la redirection
-    } else {
-        // L'adresse e-mail est unique, donc continue avec le processus d'inscription
-        if(isset($_POST['ok'])){
-            $Nom_complet = $_POST['Nom_complet'];
-            $username = $_POST['username'];
-            $email = $_POST['email'];
-            $password = $_POST['password'];
-
-            // Hacher le mot de passe avant de l'insérer dans la base de données
-            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
-
-            // Préparation de la requête SQL pour l'insertion des données
-            $requete = $conn->prepare("INSERT INTO inscription (Nom_complet, username, email, password) VALUES (?, ?, ?, ?)");
-            $requete->bind_param("ssss", $Nom_complet, $username, $email, $hashed_password);
-            $requete->execute();
-            $requete->close();
-            
-            // Stocker les données dans la session
-            $_SESSION['Nom_complet'] = $Nom_complet;
-            $_SESSION['username'] = $username;
-            $_SESSION['email'] = $email;
-            $_SESSION['inscription_success'] = true; // Ajout d'une clé pour indiquer une inscription réussie
-            $_SESSION['connexion_fail'] = true; // Ajout d'une clé pour indiquer une inscription réussie
-
-
-            // Redirection vers inscription_reussie.php
-            header("Location: inscription_reussie.php");
-            exit(); // Assure que le script se termine après la redirection
-        }
-    }
-} catch (Exception $e) {
-    echo "Erreur : " . $e->getMessage(); // Affiche l'erreur en cas d'exception
+if ($_SERVER["REQUEST_METHOD"] !== "POST"
+    || !isset($_POST["Nom_complet"], $_POST["username"], $_POST["email"], $_POST["password"])
+    || !is_string($_POST["Nom_complet"])
+    || !is_string($_POST["username"])
+    || !is_string($_POST["email"])
+    || !is_string($_POST["password"])) {
+    $_SESSION["error_message"] = "Veuillez remplir tous les champs.";
+    header("Location: Inscription.php");
+    exit();
 }
 
-// Fermeture de la connexion à la base de données
-$conn->close();
+$nomComplet = trim($_POST["Nom_complet"]);
+$username = trim($_POST["username"]);
+$email = trim($_POST["email"]);
+$password = $_POST["password"];
+
+if ($nomComplet === "" || $username === "" || $password === "" || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $_SESSION["error_message"] = "Veuillez saisir des informations valides.";
+    header("Location: Inscription.php");
+    exit();
+}
+
+try {
+    require_once __DIR__ . "/Conn_DB.php";
+
+    $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+    $role = "joueur";
+    $stmt = $conn->prepare(
+        "INSERT INTO comptes (nom_complet, username, email, password_hash, role) VALUES (?, ?, ?, ?, ?)"
+    );
+    $stmt->bind_param("sssss", $nomComplet, $username, $email, $passwordHash, $role);
+    $stmt->execute();
+
+    session_regenerate_id(true);
+    $_SESSION["user_id"] = $conn->insert_id;
+    $_SESSION["nom_complet"] = $nomComplet;
+    $_SESSION["username"] = $username;
+    $_SESSION["email"] = $email;
+    $_SESSION["role"] = $role;
+    $_SESSION["connexion_success"] = true;
+    unset($_SESSION["error_message"]);
+
+    $stmt->close();
+    $conn->close();
+    header("Location: Inscription_reussie.php");
+    exit();
+} catch (mysqli_sql_exception $e) {
+    error_log("Inscription database error: " . $e->getMessage());
+    $_SESSION["error_message"] = $e->getCode() === 1062
+        ? "Cette adresse e-mail ou ce nom d'utilisateur est déjà utilisé."
+        : "L'inscription est momentanément indisponible. Veuillez réessayer.";
+
+    if (isset($conn) && $conn instanceof mysqli) {
+        $conn->close();
+    }
+
+    header("Location: Inscription.php");
+    exit();
+}
 ?>

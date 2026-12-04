@@ -1,23 +1,11 @@
 <?php
-    // Connexion à la base de données
-    $servername = "localhost"; // Adresse du serveur MySQL
-    $username = "root"; // Nom d'utilisateur MySQL
-    $password = ""; // Mot de passe MySQL
-    $dbname = "site_web"; // Nom de la base de données
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-    $conn_success = false; // Variable pour indiquer si la connexion à la base de données a réussi
+$servername = "localhost";
+$username = "root";
+$password = "GDR";
+$dbname = "site_web";
 
-    try {
-        // Créer une connexion en utilisant mysqli
-        $conn = new mysqli($servername, $username, $password, $dbname);
-        // Activer le mode d'exception pour les erreurs
-        mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-        $conn_success = true; // Mettre à true si la connexion réussit
-    } catch(mysqli_sql_exception $e) {
-        echo "Erreur : " . $e->getMessage();
-    }
+$conn = new mysqli($servername, $username, $password, $dbname);
+$conn->set_charset("utf8mb4");
 ?>
-
-
-
-

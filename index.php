@@ -1,12 +1,7 @@
 <?php
 session_start(); // Démarre une session
 
-// Vérifie si l'utilisateur est connecté
-if (isset($_SESSION['connected']) && $_SESSION['connected'] === true) {
-    $estConnecte = true;
-} else {
-    $estConnecte = false;
-}
+$estConnecte = isset($_SESSION['connexion_success']) && $_SESSION['connexion_success'] === true;
 ?>
 
 <!DOCTYPE html>
@@ -31,7 +26,9 @@ if (isset($_SESSION['connected']) && $_SESSION['connected'] === true) {
             <p>Explorez le monde du jeu de rôle avec nous.</p>
                 <div class="les_boutons">
                     <button type="button" id="voir-plus">Voir plus</button>
-                    <a href="./Pages/connexion.php" class="button-link">Se connecter</a>
+                    <?php if (!$estConnecte) : ?>
+                        <a href="./Pages/Connexion.php" class="button-link">Se connecter</a>
+                    <?php endif; ?>
                 </div>
         </div>
     </div>

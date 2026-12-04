@@ -18,7 +18,7 @@
                                 <li><a href="./Pages/Deconnexion.php">Déconnexion</a></li>  <!-- Lien redirection vers la déconnexion donc l'accueil -->
                                 <li><a href="./Pages/reservations.php">Réservations</a></li> <!-- Lien redirection vers la page de reservation -->  
                                     <?php }else {  ?>
-                                <li><a href="./Pages/connexion.php">Connexion</a></li>  <!-- Lien redirection vers la page de connexion -->
+                                <li><a href="./Pages/Connexion.php">Connexion</a></li>  <!-- Lien redirection vers la page de connexion -->
                                     <?php } ?>
                                 <li><a href="./contact.php">Contacts</a></li>  <!-- Lien redirection vers la page de contact -->
                         </ul>
@@ -42,7 +42,7 @@
                                     {  ?>
                                 <li><a href="./Pages/Deconnexion.php">Déconnexion</a></li>  <!-- Lien redirection vers la déconnexion donc l'accueil -->
                                     <?php }else {  ?>
-                                <li><a href="./Pages/connexion.php">Connexion</a></li>  <!-- Lien redirection vers la page de connexion -->
+                                <li><a href="./Pages/Connexion.php">Connexion</a></li>  <!-- Lien redirection vers la page de connexion -->
                                     <?php } ?>
                                 <li><a href="./contact.php">Contacts</a></li>  <!-- Lien redirection vers la page de contact -->
                         </ul>

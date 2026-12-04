@@ -1,11 +1,63 @@
 <?php
-session_start(); // Démarre une session si ce n'est pas déjà fait
+session_start();
 
-// Déclaration et initialisation de la variable $error_msg
+if (isset($_SESSION["connexion_success"]) && $_SESSION["connexion_success"] === true) {
+    header("Location: ./../index.php");
+    exit();
+}
+
 $error_msg = "";
-$success_msg = "";
 
-include_once "Conn_db.php";
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $email = isset($_POST["email"]) && is_string($_POST["email"])
+        ? trim($_POST["email"])
+        : "";
+    $password = isset($_POST["password"]) && is_string($_POST["password"])
+        ? $_POST["password"]
+        : "";
+
+    if ($email === "" || $password === "") {
+        $error_msg = "Veuillez saisir votre adresse e-mail et votre mot de passe.";
+    } else {
+        try {
+            require_once __DIR__ . "/Conn_DB.php";
+
+            $stmt = $conn->prepare(
+                "SELECT id, nom_complet, username, email, password_hash, role FROM comptes WHERE email = ? LIMIT 1"
+            );
+            $stmt->bind_param("s", $email);
+            $stmt->execute();
+            $account = $stmt->get_result()->fetch_assoc();
+
+            if ($account && password_verify($password, $account["password_hash"])) {
+                session_regenerate_id(true);
+                $_SESSION["user_id"] = $account["id"];
+                $_SESSION["nom_complet"] = $account["nom_complet"];
+                $_SESSION["username"] = $account["username"];
+                $_SESSION["email"] = $account["email"];
+                $_SESSION["role"] = $account["role"];
+                $_SESSION["connexion_success"] = true;
+                unset($_SESSION["error_message"]);
+
+                $stmt->close();
+                $conn->close();
+                header("Location: ./../index.php");
+                exit();
+            }
+
+            $error_msg = "Adresse e-mail ou mot de passe incorrect.";
+            $stmt->close();
+            $conn->close();
+        } catch (mysqli_sql_exception $e) {
+            error_log("Login database error: " . $e->getMessage());
+            $error_msg = "La connexion est momentanément indisponible. Veuillez réessayer.";
+
+            if (isset($conn) && $conn instanceof mysqli) {
+                $conn->close();
+            }
+        }
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -20,133 +72,39 @@ include_once "Conn_db.php";
             color: red;
             margin-top: 10px;
         }
-
-        .success-message {
-            color: green;
-            margin-top: 10px;
-        }
     </style>
 </head>
 <body class="Connexion_fond">
-
     <section class="top-page">
-        <!-- Inclusion du fichier header.php -->
-        <?php include 'header.php'; ?>
+        <?php include "header.php"; ?>
     </section>
 
     <section class="connexion">
-        <!-- Formulaire de connexion -->
         <h2>Connexion</h2>
-        <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="POST">
-            <label for="email">Email:</label><br>
+        <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"], ENT_QUOTES, "UTF-8"); ?>" method="POST">
+            <label for="email">Email :</label><br>
             <input type="email" placeholder="Entrez votre e-mail :" id="email" name="email" required><br>
-            <label for="password">Mot de passe:</label><br>
-            <input type="password" placeholder="Entrez mot de passe :" id="password" name="password" required><br>
+            <label for="password">Mot de passe :</label><br>
+            <input type="password" placeholder="Entrez votre mot de passe :" id="password" name="password" required><br>
             <input type="submit" value="Se connecter" name="ok">
-            <?php if (!empty($error_msg)) : ?>
-                <div class="error-message"><?php echo $error_msg; ?></div>
-            <?php endif; ?>
-            <?php if (!empty($success_msg)) : ?>
-                <div class="success-message"><?php echo $success_msg; ?></div>
+            <?php if ($error_msg !== "") : ?>
+                <div class="error-message"><?php echo htmlspecialchars($error_msg, ENT_QUOTES, "UTF-8"); ?></div>
             <?php endif; ?>
         </form>
     </section>
 
-
-
-
-    <?php
-        // Vérifie si un message d'erreur est présent dans la session
-        if (isset($_SESSION['error_message'])) {
-            $error_msg = $_SESSION['error_message'];
-            unset($_SESSION['error_message']); // Supprime le message d'erreur de la session
-        }
-
-        // Vérifie si un message de succès est présent dans la session
-        if (isset($_SESSION['success_message'])) {
-            $success_msg = $_SESSION['success_message'];
-            unset($_SESSION['success_message']); // Supprime le message de succès de la session
-        }
-
-        // Récupération des données du formulaire et Validation des données
-        if ($_SERVER["REQUEST_METHOD"] == "POST") {
-            if (isset($_POST['Email']) && isset($_POST['password'])) {
-                $email = $_POST['Email'];
-                $password = $_POST['password'];
-                
-
-                if ($Email != "" && $password != "") {
-                    $query = "SELECT * FROM inscription WHERE Email = ?";
-                    $stmt = $conn->prepare($query);
-                    $stmt->bind_param("s", $Email);
-                    $stmt->execute();
-                    $result = $stmt->get_result();
-
-                    if ($result->num_rows > 0) {
-                        // Utilisateur trouvé
-                        $user = $result->fetch_assoc();
-                        $hashed_password = $user['password'];
-
-                        // Vérification du mot de passe
-                        if (password_verify($password, $hashed_password)) {
-                            // Mot de passe vérifié
-                            $_SESSION['connexion_success'] = true; // Ajout d'une clé pour indiquer une connexion réussie
-                            ?>
-                            <section class="Connexion_Reussie">
-                                <!-- Message de confirmation -->
-                                <h2>Connexion Réussie</h2>
-                                <!-- Affichage du message de succès -->
-                                <div class="success-message">
-                                    Votre Connexion a été réussie !
-                                </div>
-                            </section>
-                        
-                            <!-- Script JavaScript pour afficher le message de succès pendant quelques secondes et rediriger -->
-                            <script>
-                                // Afficher le message de succès
-                                document.querySelector('.success-message').style.display = 'block';
-                                // Rediriger après (5) secondes
-                                setTimeout(function () {
-                                    window.location.href = "./../index.php";
-                                }, 5000);
-                            </script>
-                                    
-                            <?php
-                            exit(); // Assure que le script se termine après la redirection                
-                        
-                        } else {
-                            $_SESSION['connexion_fail'] = true;
-                            ?>
-                            <section class="Connexion_nonReussie">
-                                <!-- Message d'échec' -->
-                                <h2>Connexion Echouée</h2>
-                                <!-- Affichage du motif de l'échec -->
-                                <div class="failed-message">
-                                    Email ou mot de passe incorrect !
-                                </div>
-                            </section>
-                            <?php
-                            exit(); // Assure que le script se termine après la redirection
-                        }
-                    }
-                    $stmt->close();
-                }
-            }
-        }
-        $conn->close();
-    ?>
-</body>
     <footer>
-            <div class="footer" id="footer">
-                <div class="about_us">
-                    <h2>À propos</h2>
-                    <p>Retrouvez nous sur nos plateformes :</p>
-                    <ul class="contact">
-                        <li><a href="https://www.instagram.com/Guilde.Des.Rolistes"><i class="fa-brands fa-instagram"></i> Instagram : @Guilde.Des.Rolistes - Suivez-nous pour des mises à jour régulières.</a></li>
-                        <li><a href="https://www.twitch.tv/Guilde_Des_Rolistes"><i class="fa-brands fa-twitch"></i> Twitch : Guilde_Des_Rolistes - Rejoignez nos diffusions en direct pour du contenu exclusif.</a></li>
-                        <li><a href="https://www.patreon.com/GuildeDesRolistes"><i class="fa-brands fa-patreon"></i> Patreon : GuildeDesRolistes - Soutenez-nous pour un accès privilégié et des avantages exclusifs.</a></li>
-                    </ul>
-                </div>
+        <div class="footer" id="footer">
+            <div class="about_us">
+                <h2>À propos</h2>
+                <p>Retrouvez nous sur nos plateformes :</p>
+                <ul class="contact">
+                    <li><a href="https://www.instagram.com/Guilde.Des.Rolistes"><i class="fa-brands fa-instagram"></i> Instagram : @Guilde.Des.Rolistes - Suivez-nous pour des mises à jour régulières.</a></li>
+                    <li><a href="https://www.twitch.tv/Guilde_Des_Rolistes"><i class="fa-brands fa-twitch"></i> Twitch : Guilde_Des_Rolistes - Rejoignez nos diffusions en direct pour du contenu exclusif.</a></li>
+                    <li><a href="https://www.patreon.com/GuildeDesRolistes"><i class="fa-brands fa-patreon"></i> Patreon : GuildeDesRolistes - Soutenez-nous pour un accès privilégié et des avantages exclusifs.</a></li>
+                </ul>
             </div>
+        </div>
     </footer>
+</body>
 </html>

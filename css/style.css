@@ -31,6 +31,8 @@ body {
     background-position: center;
     background-repeat: no-repeat;
     min-height: 100vh; /* Assure que le body prend au moins toute la hauteur de la fenêtre du navigateur */
+    display: flex;
+    flex-direction: column;
     animation: fadeIn 0.5s ease-in-out;
     overflow-x: hidden; /* Empêche le défilement horizontal */
 }
@@ -101,7 +103,21 @@ input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
         flex-direction: column; /* Aligne les éléments en colonne */
         height: auto; /* Ajuste la hauteur automatiquement */
         padding: 10px 20px; /* Ajoute du padding pour l'espacement */
-        align-items: flex-start; /* Aligne les éléments à gauche */
+        align-items: center;
+    }
+
+    .nav-list {
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .nav-list li a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        text-align: center;
     }
 }
 
@@ -492,6 +508,10 @@ button:hover {
 
 /* Footer */
 
+footer {
+    margin-top: auto;
+}
+
 .footer .about_us {
     color: white;
     padding: 20px;
@@ -510,6 +530,22 @@ button:hover {
     list-style-type: none; /* Enlever les puces */
 }
 
+@media (max-width: 1024px) {
+    .footer .about_us {
+        margin-top: 32px;
+        padding: 16px;
+    }
+
+    .footer .about_us p {
+        margin-bottom: 16px;
+    }
+
+    .footer .about_us .contact li {
+        margin-bottom: 8px;
+        line-height: 1.4;
+    }
+}
+
 /* Page inscription/connexion ... */
 
 .compte {
@@ -523,12 +559,29 @@ button:hover {
     color: white;
     background-color: rgba(0, 0, 0, 0.6); /* Noir avec 80% d'opacité */
     border-radius: 20px;
-    padding: 20px;
-    margin-top: 100px;
-    margin-left: 500px;
-    margin-right: 500px;
-    margin-bottom: 150px;
+    padding: 16px;
+    margin-top: clamp(24px, 5vh, 48px);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: clamp(16px, 3vh, 32px);
+    width: calc(100% - 32px);
+    max-width: 520px;
     text-align: center; /*Centre le contenu horizontalement*/
+}
+
+.inscription h2 {
+    margin: 0 0 12px;
+}
+
+.inscription > p {
+    margin-bottom: 16px;
+}
+
+.inscription input[type="text"],
+.inscription input[type="email"],
+.inscription input[type="password"] {
+    width: 100%;
+    padding: 6px;
 }
 
 .inscription_fond {
@@ -540,15 +593,22 @@ button:hover {
     background-image: url('../images/Connexion.webp');
 }
 
-.connexion{
+.connexion {
     background-color: rgba(0, 0, 0, 0.6); /* Noir avec 80% d'opacité */
     border-radius: 20px;
     padding: 20px;
     margin-top: 100px;
-    margin-left: 500px;
-    margin-right: 500px;
+    margin-left: auto;
+    margin-right: auto;
     margin-bottom: 100px;
+    width: calc(100% - 32px);
+    max-width: 520px;
     text-align: center; /*Centre le contenu horizontalement*/
+}
+
+.connexion input[type="email"],
+.connexion input[type="password"] {
+    width: 100%;
 }
 .Connexion_nonReussie{
     background-color: rgba(0, 0, 0, 0.6); /* Noir avec 80% d'opacité */
@@ -602,7 +662,8 @@ button:hover {
     background-image: url('../images/Magicien.png'); 
     background-size: cover; 
     background-position: center ; 
-    height: 100vh; /* Assure que la section prend toute la hauteur de la fenêtre du navigateur */
+    min-height: 100vh;
+    height: auto;
 }
 
 @media (max-width: 600px) {
@@ -613,9 +674,11 @@ button:hover {
 
 .container {
     margin: 0;
-    padding: 0;
+    padding: 16px 0;
     width: 100%; /* Prend toute la largeur disponible */
-    height: 100vh; /* Prend toute la hauteur de la fenêtre du navigateur */
+    height: auto;
+    min-height: 0;
+    flex: 1;
     display: flex;
     align-items: center;
     justify-content: space-evenly; /* Espace égal entre les éléments */
@@ -625,48 +688,55 @@ button:hover {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px; /* Espace entre les éléments */
+    gap: 12px;
+    width: calc(100% - 32px);
+    max-width: 500px;
 }
 
 .contact-left-title {
     font-weight: 600;
-    font-size: 40px;
+    font-size: 24px;
     background-color: black;
-    margin-bottom: 5px;
-    padding: 20px;
+    padding: 12px;
     border-radius: 20px;
+}
+
+.contact-left-title h2 {
+    font-size: 1.25rem;
+    margin: 0 0 8px;
 }
 
 .contact-left-title hr {
     border: none;
     width: 120px;
     height: 5px;
+    margin: 0;
     background-color: #a363aa;
     border-radius: 10px;
 }
 
-.contact-input {
+.contact-inputs {
     width: 100%; /* Prend toute la largeur disponible */
-    height: 50px;
+    height: 42px;
     border: none;
     outline: none;
-    padding-left: 25px;
+    padding: 8px 16px;
     font-weight: 500;
     color: #665;
     border-radius: 50px;
 }
 
-.contact-input:focus {
+.contact-inputs:focus {
     border: 2px solid #ff994f !important; /* Bordure orange en focus */
 }
 
-.contact-input::placeholder {
+.contact-inputs::placeholder {
     color: #a9a9a9; /* Couleur des placeholders */
 }
 
 .contact-left textarea {
-    height: 140px;
-    padding-top: 15px;
+    height: 96px;
+    padding: 8px 16px;
     border-radius: 10px;
     width: 100%; /* Assure une largeur cohérente */
 }
@@ -676,7 +746,7 @@ button:hover {
     background-color: #a363aa;
     color: white;
     border: none;
-    padding: 10px 20px;
+    padding: 8px 16px;
     border-radius: 20px;
     font-weight: 600;
 }

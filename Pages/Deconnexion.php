@@ -1,9 +1,8 @@
 <?php
 session_start(); // Démarre une session
 
-// Déconnexion de l'utilisateur en supprimant la variable de session 'connected' et 'connexion_success'
-unset($_SESSION['connected']);
-unset($_SESSION['connexion_success']);
+$_SESSION = [];
+session_destroy();
 
 
 // Redirection vers la page d'accueil
