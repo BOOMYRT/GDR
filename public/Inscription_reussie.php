@@ -1,3 +1,4 @@
+<?php session_start(); // avant tout HTML : la navbar lit la session ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
