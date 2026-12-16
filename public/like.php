@@ -3,7 +3,7 @@
 // Le Cellier : like / unlike d'une création (appelé en JavaScript)
 // Réponse JSON : { ok, like, total } ou { ok: false, message }
 // ---------------------------------------------------------------
-require_once 'db.php'; // ouvre aussi la session
+require_once __DIR__ . '/../dev/db.php'; // ouvre aussi la session
 
 header('Content-Type: application/json; charset=utf-8');
 

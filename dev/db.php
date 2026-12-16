@@ -4,11 +4,14 @@
 // Crée automatiquement gdr.sqlite + les tables + des exemples
 // au premier lancement. Pour repartir de zéro : supprimer gdr.sqlite
 // ---------------------------------------------------------------
-$dbFile = __DIR__ . '/gdr.sqlite';
+// Base stockée hors de public/ (jamais téléchargeable)
+$dossierData = __DIR__ . '/../data';
+if (!is_dir($dossierData)) { mkdir($dossierData, 0775, true); }
+$dbFile = $dossierData . '/gdr.sqlite';
 
 // Version de la structure : à augmenter à chaque changement de tables.
 // Si gdr.sqlite est d'une ancienne version, il est recréé automatiquement.
-const VERSION_SCHEMA = 3;
+const VERSION_SCHEMA = 5;
 
 if (file_exists($dbFile)) {
     $version = (int)(new PDO('sqlite:' . $dbFile))->query('PRAGMA user_version')->fetchColumn();
@@ -26,7 +29,7 @@ try {
 
 if ($premiereFois) {
     $pdo->exec("
-        -- Même structure que la table `comptes` du site (Pages/Connexion.php)
+        -- Même structure que la table `comptes` du site (public/Connexion.php)
         CREATE TABLE comptes (
             id            INTEGER PRIMARY KEY AUTOINCREMENT,
             nom_complet   TEXT NOT NULL,
@@ -82,22 +85,22 @@ if ($premiereFois) {
     $exemples = [
         [1, 'Au-delà du temps', 1, null, 'Chroniques Oubliées Contemporain',
          "Incarnez un agent de la police temporelle envoyé dans le passé pour contrer des entités qui cherchent à réécrire l'histoire. Qui contrôle le temps contrôle tout.",
-         'images/au-dela_du_temps.png', 0, 'publie', '2026-11-02 18:00:00'],
+         '/images/au-dela_du_temps.png', 0, 'publie', '2026-11-02 18:00:00'],
         [2, 'Le Saint-Suaire', 1, null, 'Grandeur Nature',
          "Dans les Alpes savoyardes, l'escorte du Saint-Suaire est tombée dans une embuscade. Un scénario GN pour reprendre l'artéfact aux bandits.",
-         'images/Revard.png', 0, 'publie', '2026-11-10 12:30:00'],
+         '/images/Revard.png', 0, 'publie', '2026-11-10 12:30:00'],
         [1, 'Dans les Backrooms', 1, 'systeme', null,
          "Un système d'horreur léger centré sur la jauge de lucidité, pour explorer des salles sans fin peuplées d'entités impossibles.",
-         'images/Backrooms.png', 0, 'publie', '2026-11-20 21:15:00'],
+         '/images/Backrooms.png', 0, 'publie', '2026-11-20 21:15:00'],
         [3, 'Miryi Academy', 1, 'regles', 'Donjons et Dragons 5e',
          "À Yristil, la magie n'existe pas : les mages sont des charlatans. Vous en faites partie. Préserverez-vous le mensonge ?",
-         'images/Miryi.png', 0, 'publie', '2026-12-01 09:00:00'],
+         '/images/Miryi.png', 0, 'publie', '2026-12-01 09:00:00'],
         [2, 'Prophecya Corporation', 0, 'regles', 'Chroniques Oubliées Contemporain',
          "Règles additionnelles de prophéties : chaque joueur reçoit une vision de son avenir et doit la contourner… ou l'accomplir.",
-         'images/Prophecya.png', 0, 'publie', '2026-12-05 16:45:00'],
+         '/images/Prophecya.png', 0, 'publie', '2026-12-05 16:45:00'],
         [3, 'Streets of Rogues', 0, 'regles', 'Chroniques Oubliées Fantasy',
          "Un module de règles « mi-jeu vidéo mi-JDR » : objectifs de mission, alarmes et fuites chaotiques pour renverser le maire voleur de chips.",
-         'images/Str_of_Rog.png', 0, 'publie', '2026-12-12 20:00:00'],
+         '/images/Str_of_Rog.png', 0, 'publie', '2026-12-12 20:00:00'],
         [1, 'Brouillon non publié', 0, 'regles', 'Donjons et Dragons 5e',
          "Cette création est en attente de modération : elle ne doit pas apparaître sur la page.",
          null, 0, 'en_attente', '2026-12-15 10:00:00'],
@@ -123,7 +126,7 @@ function enLocal(): bool {
     return in_array($_SERVER['SERVER_NAME'] ?? '', ['localhost', '127.0.0.1'], true);
 }
 
-// Id du compte connecté (session créée par Pages/Connexion.php).
+// Id du compte connecté (session créée par public/Connexion.php).
 // En local, on utilise le compte de test n°1 pour pouvoir tout tester sans se connecter.
 function compteConnecte(): ?int {
     if (!empty($_SESSION['user_id'])) { return (int)$_SESSION['user_id']; }

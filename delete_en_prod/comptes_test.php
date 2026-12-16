@@ -1,11 +1,11 @@
 <?php
 // ---------------------------------------------------------------
-// Comptes de test : LOCAL UNIQUEMENT
+// Comptes de test : LOCAL UNIQUEMENT (public/dev/comptes_test.php)
 // Créer des comptes dans la base SQLite et se connecter avec,
-// sans passer par Pages/Inscription.php / Connexion.php (MySQL).
+// sans passer par public/Inscription.php / Connexion.php (MySQL).
 // Sur le serveur en ligne, cette page renvoie une 404.
 // ---------------------------------------------------------------
-require_once 'db.php'; // ouvre aussi la session
+require_once __DIR__ . '/../../dev/db.php'; // ouvre aussi la session
 
 if (!enLocal()) {
     http_response_code(404);
@@ -14,7 +14,7 @@ if (!enLocal()) {
 
 function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 
-// Remplit la session exactement comme Pages/Connexion.php
+// Remplit la session exactement comme public/Connexion.php
 function connecter(array $compte) {
     session_regenerate_id(true);
     $_SESSION['user_id']           = (int)$compte['id'];
@@ -91,18 +91,16 @@ $actuel = compteConnecte();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Comptes de test – local</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body class="jeux_fond">
 
-    <section class="navbar">
-        <?php include 'navbar.php'; ?>
-    </section>
+    <?php include __DIR__ . '/../../include/header.php'; ?>
 
     <section class="bodysection">
-        <a class="cellier-retour" href="jeux.php"><i class="fa-solid fa-arrow-left"></i> Aller au Cellier</a>
+        <a class="cellier-retour" href="/jeux.php"><i class="fa-solid fa-arrow-left"></i> Aller au Cellier</a>
 
         <div class="cellier-depot">
             <h1><i class="fa-solid fa-flask"></i> Comptes de test</h1>

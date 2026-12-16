@@ -2,7 +2,7 @@
 // ---------------------------------------------------------------
 // Le Cellier : dépôt d'une création homebrew
 // ---------------------------------------------------------------
-require_once 'db.php'; // ouvre aussi la session
+require_once __DIR__ . '/../dev/db.php'; // ouvre aussi la session
 
 $enLocal = enLocal();
 $userId  = compteConnecte();
@@ -15,14 +15,15 @@ $types = [
 
 const IMAGE_MAX   = 3 * 1024 * 1024;   // 3 Mo
 const FICHIER_MAX = 20 * 1024 * 1024;  // 20 Mo
-$dossierUpload = 'uploads/homebrews/';
+$dossierUpload = __DIR__ . '/uploads/homebrews/'; // public/uploads/homebrews/ (sur le disque)
+$urlUpload     = '/uploads/homebrews/';           // même dossier, vu depuis le navigateur
 
 jetonCsrf();
 
 function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 
 // Enregistre un fichier envoyé et renvoie son chemin, ou null
-function enregistrerUpload(string $champ, array $typesMime, int $max, string $dossier, array &$erreurs, string $nom): ?string {
+function enregistrerUpload(string $champ, array $typesMime, int $max, string $dossier, string $url, array &$erreurs, string $nom): ?string {
     if (empty($_FILES[$champ]) || $_FILES[$champ]['error'] === UPLOAD_ERR_NO_FILE) { return null; }
     $f = $_FILES[$champ];
     if ($f['error'] !== UPLOAD_ERR_OK) { $erreurs[] = "L'envoi du fichier « $nom » a échoué."; return null; }
@@ -30,9 +31,9 @@ function enregistrerUpload(string $champ, array $typesMime, int $max, string $do
     $mime = (new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']);
     if (!isset($typesMime[$mime])) { $erreurs[] = "Format non accepté pour « $nom »."; return null; }
     if (!is_dir($dossier)) { mkdir($dossier, 0775, true); }
-    $chemin = $dossier . bin2hex(random_bytes(8)) . '.' . $typesMime[$mime];
-    if (!move_uploaded_file($f['tmp_name'], $chemin)) { $erreurs[] = "Impossible d'enregistrer « $nom »."; return null; }
-    return $chemin;
+    $fichier = bin2hex(random_bytes(8)) . '.' . $typesMime[$mime];
+    if (!move_uploaded_file($f['tmp_name'], $dossier . $fichier)) { $erreurs[] = "Impossible d'enregistrer « $nom »."; return null; }
+    return $url . $fichier; // chemin web enregistré en base
 }
 
 $erreurs = [];
@@ -58,8 +59,8 @@ if ($userId && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $image = $fichier = null;
     if (!$erreurs) {
-        $image   = enregistrerUpload('image',   ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'], IMAGE_MAX, $dossierUpload, $erreurs, 'image');
-        $fichier = enregistrerUpload('fichier', ['application/pdf' => 'pdf'], FICHIER_MAX, $dossierUpload, $erreurs, 'document');
+        $image   = enregistrerUpload('image',   ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'], IMAGE_MAX, $dossierUpload, $urlUpload, $erreurs, 'image');
+        $fichier = enregistrerUpload('fichier', ['application/pdf' => 'pdf'], FICHIER_MAX, $dossierUpload, $urlUpload, $erreurs, 'document');
     }
 
     if (!$erreurs) {
@@ -77,7 +78,7 @@ if ($userId && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['csrf'] = bin2hex(random_bytes(16));
     } else {
         // Nettoie les fichiers déjà envoyés si le reste a échoué
-        foreach ([$image, $fichier] as $f) { if ($f && is_file($f)) { unlink($f); } }
+        foreach ([$image, $fichier] as $f) { if ($f && is_file(__DIR__ . $f)) { unlink(__DIR__ . $f); } }
     }
 }
 ?>
@@ -87,35 +88,33 @@ if ($userId && $_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Déposer une création – Le Cellier</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body class="jeux_fond">
 
-    <section class="navbar">
-        <?php include 'navbar.php'; ?>
-    </section>
+    <?php include __DIR__ . '/../include/header.php'; ?>
 
     <section class="bodysection">
-        <a class="cellier-retour" href="jeux.php"><i class="fa-solid fa-arrow-left"></i> Retour au Cellier</a>
+        <a class="cellier-retour" href="/jeux.php"><i class="fa-solid fa-arrow-left"></i> Retour au Cellier</a>
 
         <div class="cellier-depot">
             <h1>Déposer une création</h1>
 
             <?php if (!$userId): ?>
                 <p>Seuls les membres de la Guilde peuvent déposer leurs créations au Cellier.</p>
-                <a class="cellier-btn" href="Pages/Connexion.php">Se connecter</a>
+                <a class="cellier-btn" href="/Connexion.php">Se connecter</a>
 
             <?php elseif ($succes): ?>
                 <div class="cellier-succes">
                     <i class="fa-solid fa-scroll"></i>
                     <?php if ($statut === 'publie'): ?>
                         <p>Votre création a été rangée sur les étagères du Cellier !</p>
-                        <a class="cellier-btn" href="jeux.php?id=<?= $nouvelId ?>">Voir ma création</a>
+                        <a class="cellier-btn" href="/jeux.php?id=<?= $nouvelId ?>">Voir ma création</a>
                     <?php else: ?>
                         <p>Merci, aventurier ! Votre création a bien été reçue. Elle apparaîtra au Cellier dès qu'un membre de la Guilde l'aura relue.</p>
-                        <a class="cellier-btn" href="jeux.php">Retour au Cellier</a>
+                        <a class="cellier-btn" href="/jeux.php">Retour au Cellier</a>
                     <?php endif; ?>
                 </div>
 

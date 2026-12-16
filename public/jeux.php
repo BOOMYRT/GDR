@@ -4,7 +4,7 @@
 // Suppose un fichier db.php qui fournit un objet PDO dans $pdo
 // (voir homebrews.sql pour la table)
 // ---------------------------------------------------------------
-require_once 'db.php';
+require_once __DIR__ . '/../dev/db.php';
 
 $types = [
     'univers' => ['label' => 'Univers',             'icon' => 'fa-earth-europe'],
@@ -20,8 +20,15 @@ $tri    = ($_GET['tri'] ?? '') === 'populaires' ? 'populaires' : 'recents';
 $page   = max(1, (int)($_GET['page'] ?? 1));
 $parPage = 12;
 
-$where  = ["h.statut = 'publie'"];
-$params = [];
+// « Mes créations » : jeux.php?auteur=moi (toutes ses créations, même en attente)
+$mesCreations = ($_GET['auteur'] ?? '') === 'moi' && compteConnecte();
+if ($mesCreations) {
+    $where  = ['h.auteur_id = :moi'];
+    $params = [':moi' => compteConnecte()];
+} else {
+    $where  = ["h.statut = 'publie'"];
+    $params = [];
+}
 if ($type === 'univers')  { $where[] = 'h.univers = 1'; }
 elseif ($type !== '')     { $where[] = 'h.mecanique = :type'; $params[':type'] = $type; }
 if ($jeu  !== '') { $where[] = 'h.jeu_base = :jeu';        $params[':jeu']  = $jeu; }
@@ -106,20 +113,18 @@ if ($detail && $compteId) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $detail ? e($detail['titre']) . ' – Le Cellier' : 'Le Cellier – Créations de la communauté' ?></title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body class="jeux_fond">
 
-    <section class="navbar">
-        <?php include 'navbar.php'; ?>
-    </section>
+    <?php include __DIR__ . '/../include/header.php'; ?>
 
 <?php if (isset($_GET['id'])): ?>
 
     <section class="bodysection">
-        <a class="cellier-retour" href="jeux.php"><i class="fa-solid fa-arrow-left"></i> Retour au Cellier</a>
+        <a class="cellier-retour" href="/jeux.php"><i class="fa-solid fa-arrow-left"></i> Retour au Cellier</a>
         <?php if (!$detail): ?>
             <div class="cellier-vide">
                 <i class="fa-solid fa-ghost"></i>
@@ -168,14 +173,14 @@ if ($detail && $compteId) {
                 document.querySelectorAll('.cellier-like').forEach(function (btn) {
                     btn.addEventListener('click', function () {
                         if (btn.dataset.connecte !== '1') {
-                            window.location.href = 'Pages/Connexion.php';
+                            window.location.href = '/Connexion.php';
                             return;
                         }
                         btn.disabled = true;
                         var donnees = new FormData();
                         donnees.append('id', btn.dataset.id);
                         donnees.append('csrf', btn.dataset.csrf);
-                        fetch('like.php', { method: 'POST', body: donnees })
+                        fetch('/like.php', { method: 'POST', body: donnees })
                             .then(function (r) { return r.json(); })
                             .then(function (rep) {
                                 if (!rep.ok) { alert(rep.message); return; }
@@ -200,12 +205,12 @@ if ($detail && $compteId) {
             <p>Halte là, voyageur ! Bienvenue au Cellier, l'endroit où la Guilde range ses trésors les plus précieux : les créations de ses membres.
             Ici, pas de livres achetés en boutique. Tout ce que vous trouverez sur ces étagères a été forgé par des rôlistes comme vous : des <strong>univers</strong> entiers à explorer, des <strong>règles alternatives</strong> pour pimenter vos jeux favoris, et même des <strong>systèmes complets</strong> nés dans l'arrière-boutique d'une taverne.
             Fouillez les étagères, empruntez ce qui vous plaît pour votre prochaine table… et si vous avez vous-même un grimoire qui prend la poussière, venez donc le déposer ici !</p>
-            <a class="cellier-btn" href="deposer_homebrew.php"><i class="fa-solid fa-feather-pointed"></i> Déposer ma création</a>
+            <a class="cellier-btn" href="/deposer_homebrew.php"><i class="fa-solid fa-feather-pointed"></i> Déposer ma création</a>
         </div>
     </section>
 
     <section class="bodysection" id="creations">
-        <h1 class="jeu_titre">Les étagères du Cellier</h1>
+        <h1 class="jeu_titre"><?= $mesCreations ? 'Mes créations' : 'Les étagères du Cellier' ?></h1>
 
         <!-- Filtres -->
         <form class="cellier-filtres" method="get" action="#creations">
@@ -242,14 +247,14 @@ if ($detail && $compteId) {
             <div class="cellier-vide">
                 <i class="fa-solid fa-box-open"></i>
                 <p>Les étagères sont vides par ici… Soyez le premier à y déposer une création !</p>
-                <a class="cellier-btn" href="deposer_homebrew.php">Déposer ma création</a>
+                <a class="cellier-btn" href="/deposer_homebrew.php">Déposer ma création</a>
             </div>
         <?php else: ?>
             <p class="cellier-compte"><?= $total ?> création<?= $total > 1 ? 's' : '' ?> trouvée<?= $total > 1 ? 's' : '' ?></p>
             <div class="cellier-grille">
                 <?php foreach ($creations as $c): ?>
                     <a class="cellier-carte" href="?id=<?= (int)$c['id'] ?>">
-                        <div class="cellier-image" style="background-image:url('<?= e($c['image'] ?: 'images/homebrew_defaut.png') ?>')">
+                        <div class="cellier-image" style="background-image:url('<?= e($c['image'] ?: '/images/homebrew_defaut.png') ?>')">
                             <div class="cellier-badges"><?= badges($c, $types) ?></div>
                         </div>
                         <div class="cellier-contenu">

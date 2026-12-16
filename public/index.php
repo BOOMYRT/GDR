@@ -17,7 +17,7 @@ $estConnecte = isset($_SESSION['connexion_success']) && $_SESSION['connexion_suc
     
     <section class="navbar">
         <!-- Inclusion du fichier Navbar.php -->
-        <?php include 'navbar.php'; ?>
+        <?php include '../include/navbar.php'; ?>
     </section>
         
     <div class="page_accueil">
