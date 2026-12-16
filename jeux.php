@@ -1,180 +1,224 @@
+<?php
+// ---------------------------------------------------------------
+// Le Cellier : vitrine des créations homebrew de la communauté
+// Suppose un fichier db.php qui fournit un objet PDO dans $pdo
+// (voir homebrews.sql pour la table)
+// ---------------------------------------------------------------
+require_once 'db.php';
+
+$types = [
+    'univers' => ['label' => 'Univers',             'icon' => 'fa-earth-europe'],
+    'regles'  => ['label' => 'Règles alternatives', 'icon' => 'fa-scroll'],
+    'systeme' => ['label' => 'Système complet',     'icon' => 'fa-dice-d20'],
+];
+
+// Filtres (GET)
+$type   = isset($_GET['type'], $types[$_GET['type']]) ? $_GET['type'] : '';
+$jeu    = trim($_GET['jeu'] ?? '');
+$q      = trim($_GET['q'] ?? '');
+$tri    = ($_GET['tri'] ?? '') === 'populaires' ? 'populaires' : 'recents';
+$page   = max(1, (int)($_GET['page'] ?? 1));
+$parPage = 12;
+
+$where  = ["h.statut = 'publie'"];
+$params = [];
+if ($type !== '') { $where[] = 'h.type = :type';           $params[':type'] = $type; }
+if ($jeu  !== '') { $where[] = 'h.jeu_base = :jeu';        $params[':jeu']  = $jeu; }
+if ($q    !== '') { $where[] = '(h.titre LIKE :q OR h.resume LIKE :q)'; $params[':q'] = "%$q%"; }
+$whereSql = 'WHERE ' . implode(' AND ', $where);
+$orderSql = $tri === 'populaires' ? 'h.likes DESC, h.created_at DESC' : 'h.created_at DESC';
+
+// Total pour la pagination
+$stmt = $pdo->prepare("SELECT COUNT(*) FROM homebrews h $whereSql");
+$stmt->execute($params);
+$total = (int)$stmt->fetchColumn();
+$nbPages = max(1, (int)ceil($total / $parPage));
+$offset = ($page - 1) * $parPage;
+
+// Créations
+$stmt = $pdo->prepare("
+    SELECT h.id, h.titre, h.type, h.jeu_base, h.resume, h.image, h.likes, h.created_at,
+           u.pseudo AS auteur
+    FROM homebrews h
+    JOIN utilisateurs u ON u.id = h.auteur_id
+    $whereSql
+    ORDER BY $orderSql
+    LIMIT $parPage OFFSET $offset
+");
+$stmt->execute($params);
+$creations = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Liste des jeux de base pour le filtre
+$jeuxBase = $pdo->query("
+    SELECT DISTINCT jeu_base FROM homebrews
+    WHERE statut = 'publie' AND jeu_base IS NOT NULL AND jeu_base <> ''
+    ORDER BY jeu_base
+")->fetchAll(PDO::FETCH_COLUMN);
+
+function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
+function lienFiltre(array $changes) {
+    $p = array_merge($_GET, $changes);
+    $p = array_filter($p, fn($v) => $v !== '' && $v !== null);
+    return '?' . http_build_query($p);
+}
+
+// Fiche détaillée : jeux.php?id=X
+$detail = null;
+if (isset($_GET['id'])) {
+    $stmt = $pdo->prepare("
+        SELECT h.*, u.pseudo AS auteur
+        FROM homebrews h
+        JOIN utilisateurs u ON u.id = h.auteur_id
+        WHERE h.id = :id AND h.statut = 'publie'
+    ");
+    $stmt->execute([':id' => (int)$_GET['id']]);
+    $detail = $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+    if (!$detail) { http_response_code(404); }
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jeux</title>
-    <script src="scriptjeux.js"></script>
+    <title><?= $detail ? e($detail['titre']) . ' – Le Cellier' : 'Le Cellier – Créations de la communauté' ?></title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body class="jeux_fond">
-    
+
     <section class="navbar">
-        <!-- Inclusion du fichier Navbar.php -->
         <?php include 'navbar.php'; ?>
     </section>
-      
+
+<?php if (isset($_GET['id'])): ?>
+
     <section class="bodysection">
-        <a class="scroll-down" href="#footer">Scroll <i class="fa-solid fa-arrow-down"></i></a>
+        <a class="cellier-retour" href="jeux.php"><i class="fa-solid fa-arrow-left"></i> Retour au Cellier</a>
+        <?php if (!$detail): ?>
+            <div class="cellier-vide">
+                <i class="fa-solid fa-ghost"></i>
+                <p>Cette création n'existe pas ou n'a pas encore été publiée.</p>
+            </div>
+        <?php else: $t = $types[$detail['type']] ?? $types['univers']; ?>
+            <article class="cellier-fiche">
+                <?php if ($detail['image']): ?>
+                    <div class="cellier-fiche-image" style="background-image:url('<?= e($detail['image']) ?>')"></div>
+                <?php endif; ?>
+                <div class="cellier-fiche-contenu">
+                    <span class="cellier-badge badge-<?= e($detail['type']) ?>">
+                        <i class="fa-solid <?= $t['icon'] ?>"></i> <?= e($t['label']) ?>
+                    </span>
+                    <h1><?= e($detail['titre']) ?></h1>
+                    <div class="cellier-meta">
+                        <span><i class="fa-solid fa-user-pen"></i> <?= e($detail['auteur']) ?></span>
+                        <?php if ($detail['jeu_base']): ?><span><i class="fa-solid fa-book"></i> Pour <?= e($detail['jeu_base']) ?></span><?php endif; ?>
+                        <span><i class="fa-solid fa-calendar"></i> <?= e(date('d/m/Y', strtotime($detail['created_at']))) ?></span>
+                        <span><i class="fa-solid fa-heart"></i> <?= (int)$detail['likes'] ?></span>
+                    </div>
+                    <p class="cellier-fiche-resume"><?= nl2br(e($detail['resume'])) ?></p>
+                    <?php if (!empty($detail['contenu'])): ?>
+                        <div class="cellier-fiche-texte"><?= nl2br(e($detail['contenu'])) ?></div>
+                    <?php endif; ?>
+                    <?php if (!empty($detail['fichier'])): ?>
+                        <a class="cellier-btn" href="<?= e($detail['fichier']) ?>" download><i class="fa-solid fa-download"></i> Télécharger</a>
+                    <?php endif; ?>
+                </div>
+            </article>
+        <?php endif; ?>
+    </section>
+
+<?php else: ?>
+
+    <section class="bodysection">
+        <a class="scroll-down" href="#creations">Scroll <i class="fa-solid fa-arrow-down"></i></a>
         <h1 class="big-title">Le Cellier</h1>
-         <div class="jeux_premiere_page">
-            <h1></h1>
-            <p> Halte là voyageur !
-				Vous semblez être nouveau à la guilde, venez donc faire un tour avec moi ! Quoi ? Vous ne savez pas ce qu’on propose ? Pas d’inquiétude, cette page internet- euh je veux dire JE vais tout vous expliquer. Comment ça je ne suis qu'un texte ? Bref.
-				Ici, à la guilde, nous vous proposons deux types d’aventures : les « classiques », qui sont des aventures provenant de livres déjà publiés, tels que les fameux Donjons et Dragons, Chroniques Oubliées, pour ne citer que les plus connues. Ces aventures n’en sont pas moins palpitantes, car elles sont adaptées à tout type de joueurs. Il y en a pour tous, des nouveaux aux anciens, et elles sont pour certaines retravaillées régulièrement pour vous proposer l’expérience la plus immersive possible. 
-				Mais nous vous proposons aussi des aventures dites « originales » : ce sont des aventures créées de toutes pièces par notre Guilde, ainsi, vous pourriez tout autant jouer le rôle d’un charlatant qui se fait passer pour un magicien, ou bien un révolutionnaire dont le but est de faire tomber un maire tyrannique, à travers un système mêlant jeu vidéo et Jeu de Rôle ! Nos membres travaillent d’arrache-pied pour vous proposer des aventures solides, mais aussi différentes de ce que vous avez l’habitude de voir. Alors, n’hésitez pas à regarder ce qu’on propose, je suis sûr que vous trouverez quelque chose qui vous plaira ! 
-				Allons, ne rester pas planté là à lire ce que j’ai à vous dire ; suivez moi-plutôt dans la Guilde ! Prenez votre meilleure chope de bière et votre casse-croûte favori, votre rôle de réel aventurier va bientôt débuter !
-            </p>
+        <div class="jeux_premiere_page">
+            <p>Halte là, voyageur ! Bienvenue au Cellier, l'endroit où la Guilde range ses trésors les plus précieux : les créations de ses membres.
+            Ici, pas de livres achetés en boutique. Tout ce que vous trouverez sur ces étagères a été forgé par des rôlistes comme vous : des <strong>univers</strong> entiers à explorer, des <strong>règles alternatives</strong> pour pimenter vos jeux favoris, et même des <strong>systèmes complets</strong> nés dans l'arrière-boutique d'une taverne.
+            Fouillez les étagères, empruntez ce qui vous plaît pour votre prochaine table… et si vous avez vous-même un grimoire qui prend la poussière, venez donc le déposer ici !</p>
+            <a class="cellier-btn" href="deposer_homebrew.php"><i class="fa-solid fa-feather-pointed"></i> Déposer ma création</a>
         </div>
     </section>
 
+    <section class="bodysection" id="creations">
+        <h1 class="jeu_titre">Les étagères du Cellier</h1>
 
-    <section class="bodysection">
-        <h1 class="jeu_titre">Nos jeux</h1>
-        <div class="jeu1">
-            <div class="left">
-                <h1>Au-delà du temps</h1>
-                <p>Le temps est une dimension mystérieuse, qui prend bien des formes et que nombreux sont à théoriser le comportement. Nul ne sait réellement comment il fonction mais en tous cas, une chose est sûre : qui contrôle le temps contrôle tout. Et il est des entités indépendantes qui cherchent à étendre leur contrôle sur le monde via des agents envoyés dans le passé. Incarnez un agent de la police temporelle envoyé dans le passé et empêchez ces agents de mener à bien leurs plans, car qui sait ce qui pourrait arriver ?</p>
+        <!-- Filtres -->
+        <form class="cellier-filtres" method="get" action="#creations">
+            <div class="cellier-types">
+                <a href="<?= e(lienFiltre(['type' => '', 'page' => ''])) ?>#creations"
+                   class="<?= $type === '' ? 'actif' : '' ?>">Tout</a>
+                <?php foreach ($types as $cle => $t): ?>
+                    <a href="<?= e(lienFiltre(['type' => $cle, 'page' => ''])) ?>#creations"
+                       class="<?= $type === $cle ? 'actif' : '' ?>">
+                        <i class="fa-solid <?= $t['icon'] ?>"></i> <?= e($t['label']) ?>
+                    </a>
+                <?php endforeach; ?>
             </div>
 
-            <div class="right"><img src="images/au-dela_du_temps.png" alt="">
+            <div class="cellier-recherche">
+                <?php if ($type !== ''): ?><input type="hidden" name="type" value="<?= e($type) ?>"><?php endif; ?>
+                <input type="search" name="q" placeholder="Rechercher une création…" value="<?= e($q) ?>">
+                <select name="jeu">
+                    <option value="">Tous les jeux</option>
+                    <?php foreach ($jeuxBase as $j): ?>
+                        <option value="<?= e($j) ?>" <?= $jeu === $j ? 'selected' : '' ?>><?= e($j) ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <select name="tri">
+                    <option value="recents" <?= $tri === 'recents' ? 'selected' : '' ?>>Plus récents</option>
+                    <option value="populaires" <?= $tri === 'populaires' ? 'selected' : '' ?>>Plus appréciés</option>
+                </select>
+                <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </form>
+
+        <!-- Grille -->
+        <?php if (empty($creations)): ?>
+            <div class="cellier-vide">
+                <i class="fa-solid fa-box-open"></i>
+                <p>Les étagères sont vides par ici… Soyez le premier à y déposer une création !</p>
+                <a class="cellier-btn" href="deposer_homebrew.php">Déposer ma création</a>
+            </div>
+        <?php else: ?>
+            <p class="cellier-compte"><?= $total ?> création<?= $total > 1 ? 's' : '' ?> trouvée<?= $total > 1 ? 's' : '' ?></p>
+            <div class="cellier-grille">
+                <?php foreach ($creations as $c): $t = $types[$c['type']] ?? $types['univers']; ?>
+                    <a class="cellier-carte" href="?id=<?= (int)$c['id'] ?>">
+                        <div class="cellier-image" style="background-image:url('<?= e($c['image'] ?: 'images/homebrew_defaut.png') ?>')">
+                            <span class="cellier-badge badge-<?= e($c['type']) ?>">
+                                <i class="fa-solid <?= $t['icon'] ?>"></i> <?= e($t['label']) ?>
+                            </span>
+                        </div>
+                        <div class="cellier-contenu">
+                            <h2><?= e($c['titre']) ?></h2>
+                            <?php if ($c['jeu_base']): ?>
+                                <span class="cellier-jeu">Pour <?= e($c['jeu_base']) ?></span>
+                            <?php endif; ?>
+                            <p><?= e(mb_strimwidth($c['resume'], 0, 180, '…')) ?></p>
+                            <div class="cellier-meta">
+                                <span><i class="fa-solid fa-user-pen"></i> <?= e($c['auteur']) ?></span>
+                                <span><i class="fa-solid fa-heart"></i> <?= (int)$c['likes'] ?></span>
+                            </div>
+                        </div>
+                    </a>
+                <?php endforeach; ?>
             </div>
 
-        </div>
-
-        <div class="jeu2">
-            <div class="left">
-            <img src="images/Revard.png" alt="">
-            </div>
-
-            <div class="right">
-                <h1>Le Saint-Suaire (Grandeur Nature)
-                </h1>
-                <p>C'est ici, dans les Alpes savoyardes, qu'est historiquement passé le Saint-Suaire, le drap sacré qui aurait supposément vêtu le Christ à sa naissance. Hélas l'escorte, réduite pour plus de discrétion, est tombée dans une embuscade de bandits. Saurez-vous délivrer cet artéfact sacré des mains de ces malfrats ?</p>
-            </div>
-        </div>
-
-        <div class="jeu1">
-            <div class="left">
-                <h1>Dans les Backrooms
-                </h1>
-                <p>Vous avez peut-être déjà vu passer sur Internet le concept des "Backrooms", ces salles sans fin à l'ambiance oppressante et remplies d'entité ne semblant respecter aucune loi de la biologie. Peut-être avez-vous déjà eu peur de vous y retrouver enfermé. il est grand temps de confronter vos peurs.</p>
-            
-            </div>
-
-            <div class="right">
-            <img src="images/Backrooms.png" alt="">
-            </div>
-        </div>
-
-		<div class="jeu1">
-            <div class="left">
-                <h1>Miryi Academy
-                </h1>
-                <p>Dans le monde lumineux d'Yristil, la magie est partout, et ceux qui la maîtrisent sont des mages craints et respectés. Sauf qu'en réalité, la magie n'existe pas, et ces fameux "mages" ne sont que des charlatans. Et vous en faites partie ! Saurez-vous préserver le mystère et les secrets qui englobent la magie, ou serez-vous la pierre qui fera chuter l'édifice du mensonge ?</p>
-            </div>
-
-            <div class="right">
-            <img src="images/Miryi.png" alt="">
-            </div>
-        </div>
-
-        <div class="jeu2">
-            <div class="left">
-            <img src="images/Prophecya.png" alt="">
-            </div>
-
-            <div class="right">
-                <h1>Prophecya Corporation
-                </h1>
-                <p> La magie est apparue dans notre monde en l'an 2024 sous la forme de prophéties touchant du plus grand des dirigeant au plus modeste des citoyens. Elles sont partout et nul n'est à l'abri d'une prévision. C'est dans ce climat qu'intervient la Prophecya Corporation, qui propose à ses clients de neutraliser les prophéties négatives. Saurez-vous venir à bout des problèmes que vous pose un avenir connu ?</p>
-            </div>
-        </div>
-
-        <div class="jeu1">
-            <div class="left">
-                <h1>Streets of Rogues
-                </h1>
-                <p>Inspiré du jeu vidéo du même nom, Streets of Rogue vous plongera dans une ville sombre et comique, dans lequel le maire a prit le pouvoir et réquisitionné toutes les bières et les paquets de chips de la ville sans prétexte précis. Vous êtes la résistance, il vous faut l'arrêter !</p>
-            </div>
-
-            <div class="right">
-            <img src="images/Str_of_Rog.png" alt="">
-            </div>
-        </div>
-
-		<div class="seances" id="seances">
-            <h1 class="seance_titre">Autres Jeux</h1>
-
-
-        <div class="jeu2">
-            <div class="left">
-            <img src="images/Dark_Souls.png" alt="">
-            </div>
-
-            <div class="right">
-                <h1>Dark Souls
-                </h1>
-                <p>Le grand, l'unique, la saga légendaire. Évoluez dans un monde dévasté par la déchéance des Seigneur des cendres. Saurez-vous, avec vos alliés, vaincre les ennemis colossaux qui se dressent en travers de votre route, jeune Morteflamme ?</p>
-            </div>
-        </div>
-
-        <div class="jeu1">
-            <div class="left">
-                <h1>Aube Zéro
-                </h1>
-                <p>Dans un futur lointain, l'humanité est retourné à l'âge de pierre, formant des tribus qui tentent de survivre dans un monde dominé par les machines, d'immenses créatures de métal.</p>
-            </div>
-
-            <div class="right">
-            <img src="images/Horizon_Zero_Dawn.png" alt="">
-            </div>
-        </div>
-
-
-        <div class="jeu2">
-            <div class="left">
-            <img src="images/COF.png" alt="">
-            </div>
-
-            <div class="right">
-                <h1>Chroniques Oubliées Fantasy
-
-
-                </h1>
-                <p>Simple, efficace, facile à prendre en main, il n'y a rien de tel que Chroniques Oubliées Fantasy pour apprendre le jeu de rôle. Choisissez parmi les classes et les peuples disponibles pour créer un personnage unique et lancez-vous à l'aventure avec vos amis !</p>
-            </div>
-        </div>
-
-        <div class="jeu1">
-            <div class="left">
-                <h1>Chroniques oubliées Contemporain
-
-                </h1>
-                <p>Avec un système similaire à COF mais adapté au genre moderne, jetez-vous dans un monde contemporain, ancien, futuriste ou même Cyberpunk. Soyez un sorcier, un enquêteur, un espion, un survivant d'apocalypse zombie, un vampire ou un loup-garou, ou même un mutant, un super-héros ou encore un super-vilain !</p>
-            </div>
-
-            <div class="right">
-            <img src="images/COC.png" alt="">
-            </div>
-        </div>
-
-        <div class="jeu2">
-            <div class="left">
-            <img src="images/DnD.png" alt="">
-            </div>
-
-            <div class="right">
-                <h1>Donjons et Dragons
-                </h1>
-                <p>40 ans de développement, de recherches et de tests ont aboutis à la sortie de la 5e version de DnD, la référence ultime du jeu de rôle. Avec un système de jeu travaillé, du contenu presque illimité et une communauté dont l'imagination est sans borne, l'univers des possibilités devient juste infini.</p>
-            </div>
-		</div>
-
+            <?php if ($nbPages > 1): ?>
+                <nav class="cellier-pagination">
+                    <?php for ($i = 1; $i <= $nbPages; $i++): ?>
+                        <a href="<?= e(lienFiltre(['page' => $i])) ?>#creations" class="<?= $i === $page ? 'actif' : '' ?>"><?= $i ?></a>
+                    <?php endfor; ?>
+                </nav>
+            <?php endif; ?>
+        <?php endif; ?>
     </section>
-    
+
+<?php endif; ?>
+
     <footer>
         <div class="footer" id="footer">
             <div class="about_us">
@@ -188,7 +232,6 @@
             </div>
         </div>
     </footer>
-
 
 </body>
 </html>
