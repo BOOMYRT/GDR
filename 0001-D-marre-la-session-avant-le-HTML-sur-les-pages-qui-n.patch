@@ -1,0 +1,55 @@
+From b9147885fa2138ddc60390ec819372cfcb0de226 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 17:01:03 +0100
+Subject: [PATCH] =?UTF-8?q?D=C3=A9marre=20la=20session=20avant=20le=20HTML?=
+ =?UTF-8?q?=20sur=20les=20pages=20qui=20ne=20le=20faisaient=20pas?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ public/A_propos.php            | 1 +
+ public/Inscription_reussie.php | 1 +
+ public/contact.php             | 1 +
+ public/seances.php             | 1 +
+ 4 files changed, 4 insertions(+)
+
+diff --git a/public/A_propos.php b/public/A_propos.php
+index 31cc7e8..519864c 100644
+--- a/public/A_propos.php
++++ b/public/A_propos.php
+@@ -1,3 +1,4 @@
++<?php session_start(); // avant tout HTML : la navbar lit la session ?>
+ <!DOCTYPE html>
+ <html lang="fr">
+ <head>
+diff --git a/public/Inscription_reussie.php b/public/Inscription_reussie.php
+index 4d9edd9..2dbe16d 100644
+--- a/public/Inscription_reussie.php
++++ b/public/Inscription_reussie.php
+@@ -1,3 +1,4 @@
++<?php session_start(); // avant tout HTML : la navbar lit la session ?>
+ <!DOCTYPE html>
+ <html lang="fr">
+ <head>
+diff --git a/public/contact.php b/public/contact.php
+index ba499fa..beeb227 100644
+--- a/public/contact.php
++++ b/public/contact.php
+@@ -1,3 +1,4 @@
++<?php session_start(); // avant tout HTML : la navbar lit la session ?>
+ <!DOCTYPE html>
+ <html lang="fr">
+ <head>
+diff --git a/public/seances.php b/public/seances.php
+index 4f06d75..c91d2ca 100644
+--- a/public/seances.php
++++ b/public/seances.php
+@@ -1,3 +1,4 @@
++<?php session_start(); // avant tout HTML : la navbar lit la session ?>
+ <!DOCTYPE html>
+ <html lang="fr">
+ <head>
+-- 
+2.43.0
+
