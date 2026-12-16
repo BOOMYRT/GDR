@@ -1,0 +1,1222 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;/* Assure que la bordure et le padding sont inclus dans les dimensions de l'élément */
+    font-family: 'MedievalSharp';  /* Définir une police par défaut pour tous les éléments */
+}
+
+h1 {
+    color: #ffffff;
+    font-size: 2rem; /* Définir explicitement la taille de la police pour les titres h1 */
+    margin-bottom: 20px;
+}
+
+p {
+    color: #ffffff;
+    font-size: 1rem; /* Définir explicitement la taille de la police pour les paragraphes */
+    margin-bottom: 40px;
+    line-height: 1.6;/* Espacement entre les lignes pour une meilleure lisibilité */
+}
+
+/* Page d'accueil */
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: #fff;
+    background-image: url('../images/hero-bg.jpg');
+    background-size: cover; /* L'image de fond couvre toute la zone */
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh; /* Assure que le body prend au moins toute la hauteur de la fenêtre du navigateur */
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.5s ease-in-out;
+    overflow-x: hidden; /* Empêche le défilement horizontal */
+}
+
+
+
+@media (max-width: 600px) {
+    body {
+        background-image: url('../images/hero-bg-responsive.jpg'); /* Change l'image de fond pour les petits écrans */
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; } /* Départ de l'animation avec une opacité de 0 */
+    to { opacity: 1; } /* Fin de l'animation avec une opacité de 1 */
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; } /* Départ de l'animation avec une opacité de 1 */
+    to { opacity: 0; } /* Fin de l'animation avec une opacité de 0 */
+}
+
+.img-effect {
+    width: 100%; /* Assure que l'image prend toute la largeur du conteneur */
+    overflow: hidden;  /* Contient les débordements causés par le zoom */
+    transition: transform 0.5s ease, filter 0.5s ease; /* Transition pour le zoom et le filtre */
+}
+
+.img-effect img {
+    width: 100%; /* L'image prend toute la largeur du conteneur */
+    transition: transform 0.5s ease; /* Transition pour le zoom */
+}
+
+.img-effect:hover img {
+    transform: scale(1.1);  /* Effet de zoom */
+    filter: brightness(80%); /* Assombrit légèrement l'image pour mettre en évidence */
+}
+
+input[type="text"], input[type="email"], textarea {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid #ccc; /* Bordure grise claire */
+    border-radius: 5px; /* Coins arrondis */
+    transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out; /* Transition pour les bordures et l'ombre */
+}
+
+input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+    border-color: #009688; /* Change la couleur de bordure à turquoise quand l'élément est en focus */
+    box-shadow: 0 0 8px rgba(0, 150, 136, 0.5); /* Ajoute une ombre turquoise */
+}
+
+/* Barre de navigation */
+.navbar {
+    width: 100%;
+    height: 60px; /* Hauteur de la barre de navigation */
+    background-color: black; /* Couleur de fond pour la barre de navigation */
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    justify-content: flex-start; /* Alignement à gauche */
+    position: sticky; /* Rend la barre de navigation "sticky" */
+    top: 0; /* Fixe la barre de navigation en haut de la fenêtre du navigateur */
+    z-index: 1000; /* S'assure que la barre de navigation reste au-dessus des autres éléments de contenu */
+}
+
+@media (max-width: 600px) { /* Règles de style pour les écrans de 600px de largeur et moins */
+    .navbar {
+        flex-direction: column; /* Aligne les éléments en colonne */
+        height: auto; /* Ajuste la hauteur automatiquement */
+        padding: 10px 20px; /* Ajoute du padding pour l'espacement */
+        align-items: center;
+    }
+
+    .nav-list {
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .nav-list li a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        text-align: center;
+    }
+}
+
+.logo {
+    max-width: 100%; /* Limite la largeur maximale du logo */
+    max-height: 100%; /* Limite la hauteur maximale du logo */
+    height: 40px; /* Ajustez la hauteur selon votre besoin */
+    width: auto;  /* Maintient le ratio de l'image */
+}
+
+/* Style pour le lien du logo */
+.logo-link {
+    display: inline-block; /* Pour que le lien occupe seulement l'espace nécessaire */
+}
+
+.nav-list {
+    display: flex; /* Flexbox pour la liste pour aligner les éléments en ligne */
+    list-style: none; /* Supprime les puces de liste */
+    margin: 0; /* Enlève la marge par défaut de la liste */
+    padding: 0; /* Enlève le padding par défaut de la liste */
+}
+
+.nav-list li {
+    margin-right: 20px; /* Ajoute un espace entre les éléments de la liste */
+}
+
+.nav-list li a {
+    color: #ede6e6;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block; /* Assurez-vous que le padding est appliqué correctement */
+    transition: background-color 0.3s, color 0.3s; /* Transition pour les couleurs */
+}
+
+.nav-list li a:hover, .nav-list li a:focus {
+    background-color: #412444;
+    color: white;
+}
+
+.nav-list li a.active {
+    border-bottom: 3px solid #a363aa; /* Bordure en bas pour les liens actifs */
+}
+
+
+.page_accueil {
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    display: flex; /* Utilisation de flexbox */
+    flex-direction: column; /* Aligne les éléments en colonne */
+    justify-content: center; /* Centre les éléments verticalement */
+    color: #fff;
+}
+
+.page_accueil_content {
+    margin-bottom: 20px; /* Marge en bas du contenu */
+    text-align: center; /* Centrer horizontalement le contenu */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)); /* Dégradé de fond */
+}
+
+.page_accueil_content h1 {
+    font-size: 3rem; /* Taille de la police pour les titres h1 */
+    margin-bottom: 10px; /* Marge en bas du titre */
+}
+
+.page_accueil_content p {
+    font-size: 1.2rem; /* Taille de la police pour les paragraphes */
+    margin-bottom: 20px; /* Marge en bas du paragraphe */
+}
+
+.les_boutons {
+    margin-bottom: 20px; /* Marge en bas des boutons */
+}
+
+/* Bouton 'Voir plus' */
+button {
+    padding: 15px 30px;
+    font-size: 16px;
+    text-transform: uppercase;
+    border: 2px solid #009688; /* Bordure turquoise */
+    border-radius: 25px; /* Coins arrondis */
+    background-color: transparent; /* Fond transparent */
+    color: white;
+    cursor: pointer; /* Change le curseur en pointeur */
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease; /* Transition pour les couleurs et la transformation */
+}
+
+button:hover {
+    background-color: #009688;
+    color: #fff;
+    transform: scale(1.05);  /* Légère augmentation de taille pour un effet de focus */
+}
+
+/* Bouton 'se connecter' */
+
+.button-link {
+    display: inline-block;
+    padding: 15px 30px;
+    font-size: 16px;
+    text-transform: uppercase;
+    border: 2px solid #009688;
+    border-radius: 25px;
+    background-color: transparent;
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.button-link:hover {
+    background-color: #009688;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* 2ème partie de page */
+
+.deuxieme_fond {
+    max-width: 800px; /* Largeur maximale du contenu */
+    margin: auto; /* Centrer le contenu horizontalement */
+    padding: 20px;
+    display: flex; /* Utilisation de flexbox */
+    flex-direction: column;
+    justify-content: center; /* Centre verticalement le contenu dans la section */
+    height: 100vh; /* Assure que la section prend toute la hauteur de la vue */
+    border-radius: 20px;
+}
+
+
+.deuxieme_fond_content {
+    width: 100%; /* Prend la largeur complète de son conteneur */
+    background-color: rgba(0, 0, 0, 0.5); /* Couleur de fond semi-transparente pour le contenu */
+    padding: 20px;
+    border-radius: 20px;
+}
+
+
+/* Marges pour les écrans très petits (téléphones) */
+@media (max-width: 600px) {
+    .bodysection {
+        margin: 10px; /* Marge de 10px */
+    }
+}
+
+/* Marges pour les écrans moyens (tablettes) */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .bodysection {
+        margin: 60px; /* Marge de 60px */
+    }
+}
+
+/* Marges pour les grands écrans (ordinateurs de bureau) */
+@media (min-width: 1025px) {
+    .bodysection {
+        margin: 200px; /* Marge de 200px */
+    }
+}
+/* Page jeux */
+
+.scroll-down {
+    color: white;
+    text-decoration: none; /* Enlève le soulignage sur le lien scroll */
+    position: fixed;
+    bottom: 20px;
+    right: 20px; /* Ajuste la distance depuis la droite */
+}
+
+.big-title {
+    text-align: center;
+    font-size: 100px;
+    color: black;
+}
+
+.jeux_premiere_page {
+    background-color: rgba(0, 0, 0, 0.8); /* Noir avec 80% d'opacité */
+    color: white; /* Texte en blanc */
+    padding: 20px; /* Padding pour un peu d'espace autour du texte */
+    border-radius: 20px; /* Coins arrondis si vous le souhaitez */
+    margin: 20px 0; /* Marge pour espacer les éléments verticalement */
+    margin-left: 40px; /* Marge à gauche */
+}
+
+.jeux_fond {
+    background-image: url('../images/parchemin_sur_tableau.png'); 
+    background-size: cover; 
+    background-position: center; 
+    min-height: 100vh; 
+    background-repeat: repeat;
+    background-attachment: fixed;
+
+}
+
+.jeu_titre {
+    font-size: 50px;
+}
+
+/* Ajoute un effet de transition pour tous les éléments de jeu */
+.jeu1, .jeu2 {
+    opacity: 0; /* Opacité initiale */
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out; /* Transition pour l'opacité et la transformation */
+}
+
+.visible {
+    opacity: 1; /* Opacité finale */
+    transform: translateY(0); /* Transformation finale */
+}
+
+.hidden {
+    opacity: 0; /* Opacité cachée */
+    transform: translateY(-50px); /* Déplacement vers le haut pour disparition */
+}
+
+.jeu1 {
+    display: flex; /* Utilisation de flexbox */
+    flex-wrap: wrap; /* Utile pour le format mobile */
+    justify-content: center;
+    align-items: stretch; /* Ajout pour aligner verticalement et étendre */
+    margin-bottom: 20px; /* Espace entre les éléments */
+    background-color: #333; /* Couleur de fond pour améliorer le contraste */
+    border-radius: 20px;
+    margin-left: 30px; /* Marge à gauche */
+}
+
+.jeu1 .left, .jeu1 .right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centrage du contenu */
+}
+
+.jeu1 .left {
+    flex: 2; /* Prend deux fois plus de place que le .right */
+    padding: 20px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75), rgba(255, 5, 5, 0.75));
+    color: white;
+    border-radius: 20px 0px 0px 20px; /* Arrondit les coins gauches de la carte */
+}
+
+.jeu1 .right {
+    flex: 1; /* Prend deux fois moins de place que le .left */
+}
+
+.jeu1 .right img {
+    width: 100%; /* Largeur complète du conteneur */
+    height: auto; /* Hauteur auto pour maintenir le ratio */
+    object-fit: cover; /* Couvre la zone de contenu sans distorsion */
+    border-radius: 0px 20px 20px 0px; /* Arrondit les coins droits de l'image */
+}
+
+.jeu2 {
+    display: flex; /* Utilisation de flexbox */
+    flex-wrap: wrap; /* Utile pour le format mobile */
+    justify-content: center;
+    align-items: stretch; /* Ajout pour aligner verticalement et étendre */
+    margin-bottom: 20px; /* Espace entre les éléments */
+    border-radius: 20px; /* Arrondit les coins de la carte */
+    background-color: #333; /* Couleur de fond pour améliorer le contraste */
+    margin-left: 30px; /* Marge à gauche */
+}
+
+.jeu2 .left, .jeu2 .right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centrage du contenu */
+}
+
+.jeu2 .right {
+    flex: 2; /* Prend deux fois plus de place que le .right */
+    padding: 20px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75), rgba(255, 5, 5, 0.75));
+    color: white;
+    border-radius: 0px 20px 20px 0px; /* Arrondit les coins droits de l'image */
+}
+
+.jeu2 .left {
+    flex: 1; /* Même flexion que le .left pour équilibre */
+}
+
+.jeu2 .left img {
+    width: 100%; /* Largeur complète du conteneur */
+    height: auto; /* Hauteur auto pour maintenir le ratio */
+    object-fit: cover; /* Couvre la zone de contenu sans distorsion */
+    border-radius: 20px 0px 0px 20px; /* Arrondit les coins droits de l'image */
+}
+
+/* Le Cellier : vitrine homebrew (page jeux) */
+
+.cellier-btn {
+    display: inline-block;
+    padding: 12px 26px;
+    font-size: 16px;
+    text-transform: uppercase;
+    border: 2px solid #a363aa;
+    border-radius: 25px;
+    background-color: #a363aa;
+    color: white;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.cellier-btn:hover {
+    background-color: #412444;
+    transform: scale(1.05);
+}
+
+.cellier-filtres {
+    background-color: rgba(0, 0, 0, 0.8);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 0 0 30px 30px;
+}
+
+.cellier-types {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.cellier-types a {
+    color: #ede6e6;
+    text-decoration: none;
+    padding: 8px 16px;
+    border: 2px solid #a363aa;
+    border-radius: 25px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.cellier-types a:hover {
+    background-color: #412444;
+}
+
+.cellier-types a.actif {
+    background-color: #a363aa;
+    color: white;
+}
+
+.cellier-recherche {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.cellier-recherche input[type="search"],
+.cellier-recherche select {
+    padding: 8px 16px;
+    border: 2px solid #ccc;
+    border-radius: 25px;
+    font-size: 1rem;
+    background-color: #fff;
+    color: #333;
+    transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.cellier-recherche input[type="search"] {
+    flex: 1 1 260px;
+    max-width: 420px;
+}
+
+.cellier-recherche input[type="search"]:focus,
+.cellier-recherche select:focus {
+    outline: none;
+    border-color: #a363aa;
+    box-shadow: 0 0 8px rgba(163, 99, 170, 0.5);
+}
+
+.cellier-recherche button {
+    padding: 8px 18px; /* Plus compact que le bouton global */
+}
+
+.cellier-compte {
+    text-align: center;
+    color: black;
+    font-weight: bold;
+    margin: 0 0 20px 30px;
+}
+
+.cellier-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    margin-left: 30px;
+}
+
+.cellier-carte {
+    display: flex;
+    flex-direction: column;
+    background-color: #333;
+    border-radius: 20px;
+    overflow: hidden;
+    color: white;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cellier-carte:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+.cellier-image {
+    position: relative;
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+    transition: filter 0.5s ease;
+}
+
+.cellier-carte:hover .cellier-image {
+    filter: brightness(80%);
+}
+
+.cellier-badges {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cellier-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: white;
+}
+
+.badge-univers { background-color: #009688; }
+.badge-regles  { background-color: #a363aa; }
+.badge-systeme { background-color: #c0392b; }
+
+.cellier-contenu {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75), rgba(255, 5, 5, 0.75)); /* Même dégradé que les anciennes cartes jeux */
+}
+
+.cellier-contenu h2 {
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+}
+
+.cellier-jeu {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #ede6e6;
+    margin-bottom: 12px;
+}
+
+.cellier-contenu p {
+    flex: 1;
+    margin-bottom: 16px;
+}
+
+.cellier-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: #ede6e6;
+}
+
+.cellier-vide {
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.8);
+    border-radius: 20px;
+    padding: 40px 20px;
+    margin-left: 30px;
+}
+
+.cellier-vide i {
+    font-size: 3rem;
+    color: #a363aa;
+    margin-bottom: 16px;
+}
+
+.cellier-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.cellier-pagination a {
+    color: white;
+    background-color: rgba(0, 0, 0, 0.8);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: background-color 0.3s;
+}
+
+.cellier-pagination a:hover { background-color: #412444; }
+.cellier-pagination a.actif { background-color: #a363aa; }
+
+@media (max-width: 600px) {
+    .big-title { font-size: 56px; }
+    .jeux_premiere_page,
+    .cellier-filtres,
+    .cellier-compte,
+    .cellier-grille,
+    .cellier-vide { margin-left: 0; }
+}
+
+/* Le Cellier : fiche détaillée (jeux.php?id=X) */
+
+.cellier-retour {
+    display: inline-block;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.8);
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    margin: 0 0 20px 30px;
+    transition: background-color 0.3s;
+}
+
+.cellier-retour:hover { background-color: #412444; }
+
+.cellier-fiche {
+    background-color: #333;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-left: 30px;
+}
+
+.cellier-fiche-image {
+    height: 320px;
+    background-size: cover;
+    background-position: center;
+}
+
+.cellier-fiche-contenu {
+    padding: 30px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75), rgba(255, 5, 5, 0.75));
+}
+
+.cellier-fiche-contenu .cellier-badges { position: static; margin-bottom: 12px; }
+.cellier-fiche-contenu h1 { font-size: 2.5rem; }
+.cellier-fiche-contenu .cellier-meta { flex-wrap: wrap; justify-content: flex-start; gap: 20px; margin-bottom: 24px; }
+.cellier-like {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    margin-bottom: 24px;
+    border-color: #a363aa;
+    text-transform: none;
+}
+
+.cellier-like i { color: #ff6b81; }
+
+.cellier-like.actif {
+    background-color: #a363aa;
+}
+
+.cellier-like.actif i { color: white; }
+
+.cellier-like:hover { background-color: #412444; }
+.cellier-like.actif:hover { background-color: #a363aa; }
+
+.cellier-like:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.cellier-fiche-resume { font-size: 1.15rem; font-style: italic; }
+.cellier-fiche-texte { color: white; line-height: 1.6; margin-bottom: 30px; }
+
+@media (max-width: 600px) {
+    .cellier-retour, .cellier-fiche { margin-left: 0; }
+    .cellier-fiche-image { height: 200px; }
+    .cellier-fiche-contenu h1 { font-size: 1.8rem; }
+}
+
+/* Le Cellier : formulaire de dépôt */
+
+.cellier-depot {
+    background-color: rgba(0, 0, 0, 0.8);
+    border-radius: 20px;
+    padding: 30px;
+    margin-left: 30px;
+    max-width: 800px;
+}
+
+.cellier-depot h1 { font-size: 2.5rem; }
+
+.cellier-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cellier-form label,
+.cellier-form legend {
+    color: white;
+    margin-top: 12px;
+}
+
+.cellier-form small { color: #bbb; }
+
+.cellier-form fieldset { border: none; }
+
+.cellier-form textarea { resize: vertical; font-size: 1rem; }
+
+.cellier-form input[type="file"] { color: white; }
+
+.cellier-form button {
+    align-self: center;
+    margin-top: 24px;
+    border-color: #a363aa;
+}
+
+.cellier-form button:hover { background-color: #a363aa; }
+
+.cellier-choix-type {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.cellier-choix-type input { display: none; }
+
+.cellier-choix-type span {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 2px solid #a363aa;
+    border-radius: 25px;
+    color: #ede6e6;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.cellier-choix-type span:hover { background-color: #412444; }
+.cellier-choix-type input:checked + span { background-color: #a363aa; color: white; }
+
+.cellier-erreurs {
+    background-color: rgba(192, 57, 43, 0.3);
+    border: 2px solid #c0392b;
+    border-radius: 10px;
+    padding: 12px 12px 12px 32px;
+    color: white;
+    margin-bottom: 16px;
+}
+
+.cellier-info {
+    color: #009688;
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+}
+
+.cellier-succes { text-align: center; padding: 20px 0; }
+.cellier-succes i { font-size: 3rem; color: #a363aa; margin-bottom: 16px; }
+
+@media (max-width: 600px) {
+    .cellier-depot { margin-left: 0; padding: 20px; }
+}
+
+/* Comptes de test (local uniquement) */
+
+.cellier-depot h2 { margin: 30px 0 12px; }
+
+.cellier-ok {
+    color: white;
+    background-color: rgba(0, 150, 136, 0.3);
+    border: 2px solid #009688;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.comptes-test {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+}
+
+.comptes-test th,
+.comptes-test td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #555;
+}
+
+.comptes-test small { color: #bbb; }
+.comptes-test tr.actuel { background-color: rgba(163, 99, 170, 0.3); }
+.comptes-test button { padding: 6px 14px; font-size: 13px; }
+
+/* Page séances */
+
+
+/* Transitions de base */
+.seance_texte, .horaire_texte {
+    opacity: 0;
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    transform: translateX(-100%);
+    font-size: 20px;
+    
+}
+
+/* Effet d'entrée de droite à gauche pour les séances */
+.visible-from-right {
+    opacity: 1;
+    transform: translateX(0); /* Se déplace vers sa position d'origine */
+}
+
+/* Effet d'entrée de gauche à droite pour les horaires */
+.visible-from-left {
+    opacity: 1;
+    transform: translateX(0); /* Se déplace vers sa position d'origine */
+}
+
+/* Classe pour cacher les éléments */
+.hidden {
+    opacity: 0; /* Opacité cachée */
+    transform: translateX(100%); /* Déplacement hors écran à droite */
+}
+
+.seance_fond {
+    background-image: url('../images/maison.png'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;  /* Assure que la section prend au moins toute la hauteur de la fenêtre du navigateur */
+    width: 100%;        /* Assure que la section prend toute la largeur */
+    height: 100%;
+}
+
+.seances .seance_titre {
+    font-size: 50px;
+    margin-bottom: 50px;
+}
+
+.seances .seance_texte {
+    color: white;
+    background: linear-gradient(135deg, #009FFF, #ec2F4B);
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 50px;
+}
+
+/* Page Qui sommes nous ? */
+
+.quisommesnous_fond {
+    background-image: url('../images/qui-sommes-nous.png'); 
+    background-size: cover;
+    height: 100%;
+    width: 100%;
+    overflow-x: hidden; /* Empêche le défilement horizontal */
+    overflow-y: auto; /* Permet le défilement vertical */
+}
+
+
+.horaires .horaire_titre {
+    font-size: 50px;
+    margin-bottom: 50px;
+    
+} 
+
+.horaires .horaire_texte {
+    color: white;
+    background: linear-gradient(135deg, #ff0f2f, #2fecd0);
+    padding: 20px;
+    border-radius: 20px;    
+}
+
+
+.Aproposdenous {
+    color: white;
+}
+
+.Aproposdenous .aproposdenous_titre {
+    font-size: 50px;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.Aproposdenous .Loukas {
+    color: white;
+    background-color: rgba(0, 0, 0, 0.5); /* Couleur de fond semi-transparente */
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.Aproposdenous .Thomas {
+    color: white;
+    background-color: rgba(0, 0, 0, 0.5); /* Couleur de fond semi-transparente */
+    padding: 20px;
+    border-radius: 20px;
+    margin-top: 100px;
+}
+
+
+/* Footer */
+
+footer {
+    margin-top: auto;
+}
+
+.footer .about_us {
+    color: white;
+    padding: 20px;
+    margin-top: 100px;
+    background-color: rgba(0, 0, 0, 0.548); /* Couleur de fond légèrement transparente */
+    text-align: left; /* Centre le contenu horizontalement */
+}
+
+.footer .about_us .contact a {
+    color: white;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.footer .about_us .contact li {
+    list-style-type: none; /* Enlever les puces */
+}
+
+@media (max-width: 1024px) {
+    .footer .about_us {
+        margin-top: 32px;
+        padding: 16px;
+    }
+
+    .footer .about_us p {
+        margin-bottom: 16px;
+    }
+
+    .footer .about_us .contact li {
+        margin-bottom: 8px;
+        line-height: 1.4;
+    }
+}
+
+/* Page inscription/connexion ... */
+
+.compte {
+    background-image: url('../images/inscription_image.png'); 
+    background-size: cover; 
+    background-position: center center; 
+    height: 100vh; 
+}
+
+.inscription {
+    color: white;
+    background-color: rgba(0, 0, 0, 0.6); /* Noir avec 80% d'opacité */
+    border-radius: 20px;
+    padding: 16px;
+    margin-top: clamp(24px, 5vh, 48px);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: clamp(16px, 3vh, 32px);
+    width: calc(100% - 32px);
+    max-width: 520px;
+    text-align: center; /*Centre le contenu horizontalement*/
+}
+
+.inscription h2 {
+    margin: 0 0 12px;
+}
+
+.inscription > p {
+    margin-bottom: 16px;
+}
+
+.inscription input[type="text"],
+.inscription input[type="email"],
+.inscription input[type="password"] {
+    width: 100%;
+    padding: 6px;
+}
+
+.inscription_fond {
+    background-image: url('../images/inscription.png');
+
+}
+
+.Connexion_fond {
+    background-image: url('../images/Connexion.webp');
+}
+
+.connexion {
+    background-color: rgba(0, 0, 0, 0.6); /* Noir avec 80% d'opacité */
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 100px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 100px;
+    width: calc(100% - 32px);
+    max-width: 520px;
+    text-align: center; /*Centre le contenu horizontalement*/
+}
+
+.connexion input[type="email"],
+.connexion input[type="password"] {
+    width: 100%;
+}
+.Connexion_nonReussie{
+    background-color: rgba(0, 0, 0, 0.6); /* Noir avec 80% d'opacité */
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 1px;
+    margin-left: 500px;
+    margin-right: 500px;
+    margin-bottom: 100px;
+    text-align: center; /*Centre le contenu horizontalement*/
+} 
+ .failed-message{ 
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center; /*Centre le contenu horizontalement*/
+ }
+    
+.inscription-reussie {
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 10px;
+    margin-top: 100px;
+    margin-left: 100px;
+    margin-right: 100px;
+    text-align: center; /* Centre le contenu horizontalement */
+}
+
+.inscription-reussie_fond {
+    background-image: url('../images/Connexion.webp');
+}
+
+.Connexion_Reussie {
+    color: white;
+    background-color: black;
+    padding: 10px;
+    margin-top: 100px;
+    margin-left: 100px;
+    margin-right: 100px;
+    text-align: center; /* Centre le contenu horizontalement */
+}
+
+.status-message {
+    margin: 0; /* Supprime les marges par défaut */
+    font-weight: bold; /* Texte en gras */
+}
+
+
+/* Page contact */
+
+.contact_fond {
+    background-image: url('../images/Magicien.png'); 
+    background-size: cover; 
+    background-position: center ; 
+    min-height: 100vh;
+    height: auto;
+}
+
+@media (max-width: 600px) {
+    .contact-fond {
+        background-image: url('../images/inscription_image_responsive.png'); /* Change l'image de fond pour les petits écrans */
+    }
+}
+
+.container {
+    margin: 0;
+    padding: 16px 0;
+    width: 100%; /* Prend toute la largeur disponible */
+    height: auto;
+    min-height: 0;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly; /* Espace égal entre les éléments */
+}
+
+.contact-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    width: calc(100% - 32px);
+    max-width: 500px;
+}
+
+.contact-left-title {
+    font-weight: 600;
+    font-size: 24px;
+    background-color: black;
+    padding: 12px;
+    border-radius: 20px;
+}
+
+.contact-left-title h2 {
+    font-size: 1.25rem;
+    margin: 0 0 8px;
+}
+
+.contact-left-title hr {
+    border: none;
+    width: 120px;
+    height: 5px;
+    margin: 0;
+    background-color: #a363aa;
+    border-radius: 10px;
+}
+
+.contact-inputs {
+    width: 100%; /* Prend toute la largeur disponible */
+    height: 42px;
+    border: none;
+    outline: none;
+    padding: 8px 16px;
+    font-weight: 500;
+    color: #665;
+    border-radius: 50px;
+}
+
+.contact-inputs:focus {
+    border: 2px solid #ff994f !important; /* Bordure orange en focus */
+}
+
+.contact-inputs::placeholder {
+    color: #a9a9a9; /* Couleur des placeholders */
+}
+
+.contact-left textarea {
+    height: 96px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    width: 100%; /* Assure une largeur cohérente */
+}
+
+.contact-left button {
+    cursor: pointer; /* Change le curseur en pointeur */
+    background-color: #a363aa;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+
+.main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: #240046;
+    max-height: 420px;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 7px 7px 10px 3px #24004628;
+    width: 100%;
+    max-width: 500px;
+    margin: 50px auto;
+}
+
+.reservation_fond{
+    background-image: url('../images/inscription.png');
+    
+}
+.reservation-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Utilise toute la hauteur de la fenêtre */
+    flex-direction: column; /* Aligne le contenu verticalement */
+}
+
+.reservation-form {
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 500px;
+    text-align: center;
+    font-size: 1.2em;
+    margin-top: 20px; /* Espacement par rapport au header */
+    margin-left: 100px;
+    margin-right: 100px;
+    text-align: center; /*Centre le contenu horizontalement*/
+
+
+}
+
+.reservation-form label,
+.reservation-form input,
+.reservation-form select,
+.reservation-form button {
+    margin-bottom: 10px;
+}
+
+.error-msg {
+    color: red;
+    text-align: center;
+}
+
+.success-msg {
+    color: green;
+    text-align: center;
+}

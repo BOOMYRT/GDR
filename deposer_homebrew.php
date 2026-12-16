@@ -2,27 +2,22 @@
 // ---------------------------------------------------------------
 // Le Cellier : dépôt d'une création homebrew
 // ---------------------------------------------------------------
-session_start();
-require_once 'db.php';
+require_once 'db.php'; // ouvre aussi la session
 
-// Mode développement : en local, on peut tester sans être connecté
-$enLocal = in_array($_SERVER['SERVER_NAME'] ?? '', ['localhost', '127.0.0.1'], true);
-
-// À adapter au nom de la variable de session utilisée par Connexion.php
-$userId = $_SESSION['user_id'] ?? null;
-if (!$userId && $enLocal) { $userId = 1; } // utilisateur de test
+$enLocal = enLocal();
+$userId  = compteConnecte();
 
 $types = [
     'univers' => 'Univers',
-    'regles'  => 'Règles alternatives',
     'systeme' => 'Système complet',
+    'regles'  => 'Règles alternatives',
 ];
 
 const IMAGE_MAX   = 3 * 1024 * 1024;   // 3 Mo
 const FICHIER_MAX = 20 * 1024 * 1024;  // 20 Mo
 $dossierUpload = 'uploads/homebrews/';
 
-if (empty($_SESSION['csrf'])) { $_SESSION['csrf'] = bin2hex(random_bytes(16)); }
+jetonCsrf();
 
 function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 
@@ -42,17 +37,22 @@ function enregistrerUpload(string $champ, array $typesMime, int $max, string $do
 
 $erreurs = [];
 $succes  = false;
-$v = ['titre' => '', 'type' => '', 'jeu_base' => '', 'resume' => '', 'contenu' => ''];
+$v = ['titre' => '', 'jeu_base' => '', 'resume' => '', 'contenu' => ''];
+$cats = []; // catégories cochées
 
 if ($userId && $_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!hash_equals($_SESSION['csrf'], $_POST['csrf'] ?? '')) {
         $erreurs[] = 'Session expirée, merci de réessayer.';
     }
     foreach ($v as $k => $_) { $v[$k] = trim($_POST[$k] ?? ''); }
+    $cats = array_values(array_intersect(array_keys($types), (array)($_POST['categories'] ?? [])));
+    $univers   = in_array('univers', $cats, true) ? 1 : 0;
+    $mecanique = in_array('systeme', $cats, true) ? 'systeme' : (in_array('regles', $cats, true) ? 'regles' : null);
 
     if (mb_strlen($v['titre']) < 3 || mb_strlen($v['titre']) > 150) { $erreurs[] = 'Le titre doit faire entre 3 et 150 caractères.'; }
-    if (!isset($types[$v['type']]))                                    { $erreurs[] = 'Choisissez une catégorie.'; }
-    if ($v['type'] === 'regles' && $v['jeu_base'] === '')              { $erreurs[] = 'Indiquez le jeu concerné par vos règles alternatives.'; }
+    if (!$cats)                                                        { $erreurs[] = 'Choisissez au moins une catégorie.'; }
+    if (in_array('systeme', $cats, true) && in_array('regles', $cats, true)) { $erreurs[] = 'Une création ne peut pas être à la fois un système complet et des règles alternatives.'; }
+    if ($mecanique === 'regles' && $v['jeu_base'] === '')              { $erreurs[] = 'Indiquez le jeu concerné par vos règles alternatives.'; }
     if (mb_strlen($v['resume']) < 20 || mb_strlen($v['resume']) > 500) { $erreurs[] = 'Le résumé doit faire entre 20 et 500 caractères.'; }
     if (mb_strlen($v['jeu_base']) > 100)                               { $erreurs[] = 'Le nom du jeu est trop long.'; }
 
@@ -66,10 +66,10 @@ if ($userId && $_SERVER['REQUEST_METHOD'] === 'POST') {
         // En local, publication directe pour voir le résultat ; en ligne, passage par la modération
         $statut = $enLocal ? 'publie' : 'en_attente';
         $stmt = $pdo->prepare('INSERT INTO homebrews
-            (auteur_id, titre, type, jeu_base, resume, contenu, image, fichier, statut)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+            (auteur_id, titre, univers, mecanique, jeu_base, resume, contenu, image, fichier, statut)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
         $stmt->execute([
-            $userId, $v['titre'], $v['type'], $v['jeu_base'] ?: null,
+            $userId, $v['titre'], $univers, $mecanique, $v['jeu_base'] ?: null,
             $v['resume'], $v['contenu'] ?: null, $image, $fichier, $statut,
         ]);
         $nouvelId = (int)$pdo->lastInsertId();
@@ -139,11 +139,11 @@ if ($userId && $_SERVER['REQUEST_METHOD'] === 'POST') {
                     <input type="text" id="titre" name="titre" maxlength="150" required value="<?= e($v['titre']) ?>">
 
                     <fieldset>
-                        <legend>Catégorie *</legend>
+                        <legend>Catégories * <small>(un univers peut aussi être un système complet ou des règles alternatives)</small></legend>
                         <div class="cellier-choix-type">
                             <?php foreach ($types as $cle => $label): ?>
                                 <label>
-                                    <input type="radio" name="type" value="<?= $cle ?>" required <?= $v['type'] === $cle ? 'checked' : '' ?>>
+                                    <input type="checkbox" name="categories[]" value="<?= $cle ?>" <?= in_array($cle, $cats, true) ? 'checked' : '' ?>>
                                     <span><?= e($label) ?></span>
                                 </label>
                             <?php endforeach; ?>
@@ -167,6 +167,16 @@ if ($userId && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <button type="submit"><i class="fa-solid fa-feather-pointed"></i> Déposer au Cellier</button>
                 </form>
+                <script>
+                    // Système complet et Règles alternatives s'excluent : cocher l'un décoche l'autre
+                    document.querySelectorAll('input[name="categories[]"]').forEach(function (cb) {
+                        cb.addEventListener('change', function () {
+                            if (!cb.checked || cb.value === 'univers') return;
+                            var autre = cb.value === 'systeme' ? 'regles' : 'systeme';
+                            document.querySelector('input[name="categories[]"][value="' + autre + '"]').checked = false;
+                        });
+                    });
+                </script>
             <?php endif; ?>
         </div>
     </section>

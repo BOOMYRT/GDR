@@ -8,8 +8,8 @@ require_once 'db.php';
 
 $types = [
     'univers' => ['label' => 'Univers',             'icon' => 'fa-earth-europe'],
-    'regles'  => ['label' => 'Règles alternatives', 'icon' => 'fa-scroll'],
     'systeme' => ['label' => 'Système complet',     'icon' => 'fa-dice-d20'],
+    'regles'  => ['label' => 'Règles alternatives', 'icon' => 'fa-scroll'],
 ];
 
 // Filtres (GET)
@@ -22,7 +22,8 @@ $parPage = 12;
 
 $where  = ["h.statut = 'publie'"];
 $params = [];
-if ($type !== '') { $where[] = 'h.type = :type';           $params[':type'] = $type; }
+if ($type === 'univers')  { $where[] = 'h.univers = 1'; }
+elseif ($type !== '')     { $where[] = 'h.mecanique = :type'; $params[':type'] = $type; }
 if ($jeu  !== '') { $where[] = 'h.jeu_base = :jeu';        $params[':jeu']  = $jeu; }
 if ($q    !== '') { $where[] = '(h.titre LIKE :q OR h.resume LIKE :q)'; $params[':q'] = "%$q%"; }
 $whereSql = 'WHERE ' . implode(' AND ', $where);
@@ -37,10 +38,10 @@ $offset = ($page - 1) * $parPage;
 
 // Créations
 $stmt = $pdo->prepare("
-    SELECT h.id, h.titre, h.type, h.jeu_base, h.resume, h.image, h.likes, h.created_at,
-           u.pseudo AS auteur
+    SELECT h.id, h.titre, h.univers, h.mecanique, h.jeu_base, h.resume, h.image, h.likes, h.created_at,
+           u.username AS auteur
     FROM homebrews h
-    JOIN utilisateurs u ON u.id = h.auteur_id
+    JOIN comptes u ON u.id = h.auteur_id
     $whereSql
     ORDER BY $orderSql
     LIMIT $parPage OFFSET $offset
@@ -56,6 +57,20 @@ $jeuxBase = $pdo->query("
 ")->fetchAll(PDO::FETCH_COLUMN);
 
 function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
+// Catégories d'une création, dans l'ordre d'affichage
+function categories(array $c): array {
+    $cats = [];
+    if (!empty($c['univers'])) { $cats[] = 'univers'; }
+    if (!empty($c['mecanique'])) { $cats[] = $c['mecanique']; }
+    return $cats;
+}
+function badges(array $c, array $types): string {
+    $html = '';
+    foreach (categories($c) as $cle) {
+        $html .= '<span class="cellier-badge badge-' . $cle . '"><i class="fa-solid ' . $types[$cle]['icon'] . '"></i> ' . e($types[$cle]['label']) . '</span>';
+    }
+    return $html;
+}
 function lienFiltre(array $changes) {
     $p = array_merge($_GET, $changes);
     $p = array_filter($p, fn($v) => $v !== '' && $v !== null);
@@ -66,14 +81,23 @@ function lienFiltre(array $changes) {
 $detail = null;
 if (isset($_GET['id'])) {
     $stmt = $pdo->prepare("
-        SELECT h.*, u.pseudo AS auteur
+        SELECT h.*, u.username AS auteur
         FROM homebrews h
-        JOIN utilisateurs u ON u.id = h.auteur_id
+        JOIN comptes u ON u.id = h.auteur_id
         WHERE h.id = :id AND h.statut = 'publie'
     ");
     $stmt->execute([':id' => (int)$_GET['id']]);
     $detail = $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
     if (!$detail) { http_response_code(404); }
+}
+
+// Likes du compte connecté
+$compteId = compteConnecte();
+$dejaLike = false;
+if ($detail && $compteId) {
+    $stmt = $pdo->prepare('SELECT 1 FROM homebrew_likes WHERE compte_id = ? AND homebrew_id = ?');
+    $stmt->execute([$compteId, $detail['id']]);
+    $dejaLike = (bool)$stmt->fetchColumn();
 }
 ?>
 <!DOCTYPE html>
@@ -101,22 +125,35 @@ if (isset($_GET['id'])) {
                 <i class="fa-solid fa-ghost"></i>
                 <p>Cette création n'existe pas ou n'a pas encore été publiée.</p>
             </div>
-        <?php else: $t = $types[$detail['type']] ?? $types['univers']; ?>
+        <?php else: ?>
             <article class="cellier-fiche">
                 <?php if ($detail['image']): ?>
                     <div class="cellier-fiche-image" style="background-image:url('<?= e($detail['image']) ?>')"></div>
                 <?php endif; ?>
                 <div class="cellier-fiche-contenu">
-                    <span class="cellier-badge badge-<?= e($detail['type']) ?>">
-                        <i class="fa-solid <?= $t['icon'] ?>"></i> <?= e($t['label']) ?>
-                    </span>
+                    <div class="cellier-badges"><?= badges($detail, $types) ?></div>
                     <h1><?= e($detail['titre']) ?></h1>
                     <div class="cellier-meta">
                         <span><i class="fa-solid fa-user-pen"></i> <?= e($detail['auteur']) ?></span>
                         <?php if ($detail['jeu_base']): ?><span><i class="fa-solid fa-book"></i> Pour <?= e($detail['jeu_base']) ?></span><?php endif; ?>
                         <span><i class="fa-solid fa-calendar"></i> <?= e(date('d/m/Y', strtotime($detail['created_at']))) ?></span>
-                        <span><i class="fa-solid fa-heart"></i> <?= (int)$detail['likes'] ?></span>
+
                     </div>
+                    <?php
+                        $estAuteur = $compteId && $compteId === (int)$detail['auteur_id'];
+                        $titreBtn = !$compteId ? 'Connectez-vous pour aimer cette création'
+                                  : ($estAuteur ? 'Vous ne pouvez pas aimer votre propre création' : 'J\'aime');
+                    ?>
+                    <button type="button" class="cellier-like <?= $dejaLike ? 'actif' : '' ?>"
+                            data-id="<?= (int)$detail['id'] ?>"
+                            data-csrf="<?= e(jetonCsrf()) ?>"
+                            data-connecte="<?= $compteId ? '1' : '0' ?>"
+                            title="<?= e($titreBtn) ?>"
+                            <?= $estAuteur ? 'disabled' : '' ?>>
+                        <i class="fa-<?= $dejaLike ? 'solid' : 'regular' ?> fa-heart"></i>
+                        <span class="cellier-like-nb"><?= (int)$detail['likes'] ?></span>
+                    </button>
+
                     <p class="cellier-fiche-resume"><?= nl2br(e($detail['resume'])) ?></p>
                     <?php if (!empty($detail['contenu'])): ?>
                         <div class="cellier-fiche-texte"><?= nl2br(e($detail['contenu'])) ?></div>
@@ -126,6 +163,31 @@ if (isset($_GET['id'])) {
                     <?php endif; ?>
                 </div>
             </article>
+            <script>
+                // Like / unlike sans recharger la page
+                document.querySelectorAll('.cellier-like').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        if (btn.dataset.connecte !== '1') {
+                            window.location.href = 'Pages/Connexion.php';
+                            return;
+                        }
+                        btn.disabled = true;
+                        var donnees = new FormData();
+                        donnees.append('id', btn.dataset.id);
+                        donnees.append('csrf', btn.dataset.csrf);
+                        fetch('like.php', { method: 'POST', body: donnees })
+                            .then(function (r) { return r.json(); })
+                            .then(function (rep) {
+                                if (!rep.ok) { alert(rep.message); return; }
+                                btn.classList.toggle('actif', rep.like);
+                                btn.querySelector('i').className = (rep.like ? 'fa-solid' : 'fa-regular') + ' fa-heart';
+                                btn.querySelector('.cellier-like-nb').textContent = rep.total;
+                            })
+                            .catch(function () { alert('Le like n\'a pas pu être enregistré.'); })
+                            .finally(function () { btn.disabled = false; });
+                    });
+                });
+            </script>
         <?php endif; ?>
     </section>
 
@@ -185,12 +247,10 @@ if (isset($_GET['id'])) {
         <?php else: ?>
             <p class="cellier-compte"><?= $total ?> création<?= $total > 1 ? 's' : '' ?> trouvée<?= $total > 1 ? 's' : '' ?></p>
             <div class="cellier-grille">
-                <?php foreach ($creations as $c): $t = $types[$c['type']] ?? $types['univers']; ?>
+                <?php foreach ($creations as $c): ?>
                     <a class="cellier-carte" href="?id=<?= (int)$c['id'] ?>">
                         <div class="cellier-image" style="background-image:url('<?= e($c['image'] ?: 'images/homebrew_defaut.png') ?>')">
-                            <span class="cellier-badge badge-<?= e($c['type']) ?>">
-                                <i class="fa-solid <?= $t['icon'] ?>"></i> <?= e($t['label']) ?>
-                            </span>
+                            <div class="cellier-badges"><?= badges($c, $types) ?></div>
                         </div>
                         <div class="cellier-contenu">
                             <h2><?= e($c['titre']) ?></h2>
