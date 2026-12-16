@@ -664,6 +664,90 @@ button:hover {
     .cellier-fiche-contenu h1 { font-size: 1.8rem; }
 }
 
+/* Le Cellier : formulaire de dépôt */
+
+.cellier-depot {
+    background-color: rgba(0, 0, 0, 0.8);
+    border-radius: 20px;
+    padding: 30px;
+    margin-left: 30px;
+    max-width: 800px;
+}
+
+.cellier-depot h1 { font-size: 2.5rem; }
+
+.cellier-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cellier-form label,
+.cellier-form legend {
+    color: white;
+    margin-top: 12px;
+}
+
+.cellier-form small { color: #bbb; }
+
+.cellier-form fieldset { border: none; }
+
+.cellier-form textarea { resize: vertical; font-size: 1rem; }
+
+.cellier-form input[type="file"] { color: white; }
+
+.cellier-form button {
+    align-self: center;
+    margin-top: 24px;
+    border-color: #a363aa;
+}
+
+.cellier-form button:hover { background-color: #a363aa; }
+
+.cellier-choix-type {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.cellier-choix-type input { display: none; }
+
+.cellier-choix-type span {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 2px solid #a363aa;
+    border-radius: 25px;
+    color: #ede6e6;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.cellier-choix-type span:hover { background-color: #412444; }
+.cellier-choix-type input:checked + span { background-color: #a363aa; color: white; }
+
+.cellier-erreurs {
+    background-color: rgba(192, 57, 43, 0.3);
+    border: 2px solid #c0392b;
+    border-radius: 10px;
+    padding: 12px 12px 12px 32px;
+    color: white;
+    margin-bottom: 16px;
+}
+
+.cellier-info {
+    color: #009688;
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+}
+
+.cellier-succes { text-align: center; padding: 20px 0; }
+.cellier-succes i { font-size: 3rem; color: #a363aa; margin-bottom: 16px; }
+
+@media (max-width: 600px) {
+    .cellier-depot { margin-left: 0; padding: 20px; }
+}
+
 /* Page séances */
 
 
