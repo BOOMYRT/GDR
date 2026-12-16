@@ -1,0 +1,1867 @@
+From e1c2f26cdb441549c8c1a2f4e3c73664c54ed7b4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 16:52:11 +0100
+Subject: [PATCH] =?UTF-8?q?R=C3=A9organisation=20:=20chemins=20absolus,=20?=
+ =?UTF-8?q?navbar=20unique,=20public/dev,=20js/,=20sql/,=20.gitignore?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .gitignore                                    |    6 +
+ data/gdr.sqlite                               |  Bin 40960 -> 0 bytes
+ include/navbar.php                            |   51 -
+ public/A_propos.php                           |    7 +-
+ public/Connexion.php                          |   13 +-
+ public/Deconnexion.php                        |    2 +-
+ public/Inscription.php                        |   10 +-
+ public/Inscription_reussie.php                |    8 +-
+ public/contact.php                            |   11 +-
+ public/css/style.css                          |    2 +-
+ .../dev}/comptes_test.php                     |    0
+ public/gdr.sqlite                             |  Bin 40960 -> 0 bytes
+ public/index.php                              |   11 +-
+ public/jeux.php                               |    2 +-
+ scriptindex.js => public/js/scriptindex.js    |    0
+ scriptjeux.js => public/js/scriptjeux.js      |    0
+ .../js/scriptseances.js                       |    0
+ public/process_inscription.php                |   10 +-
+ public/process_reservation.php                |    4 +-
+ public/reservations.php                       |   12 +-
+ public/seances.php                            |    9 +-
+ .../script_init_database.sql                  |    0
+ .../script_init_homebrews.sql                 |    0
+ .../script_init_jeux.sql                      |    0
+ style.css                                     | 1222 -----------------
+ 25 files changed, 47 insertions(+), 1333 deletions(-)
+ create mode 100644 .gitignore
+ delete mode 100644 data/gdr.sqlite
+ delete mode 100644 include/navbar.php
+ rename {delete_en_prod => public/dev}/comptes_test.php (100%)
+ delete mode 100644 public/gdr.sqlite
+ rename scriptindex.js => public/js/scriptindex.js (100%)
+ rename scriptjeux.js => public/js/scriptjeux.js (100%)
+ rename scriptseances.js => public/js/scriptseances.js (100%)
+ rename script_init_database.sql => sql/script_init_database.sql (100%)
+ rename script_init_homebrews.sql => sql/script_init_homebrews.sql (100%)
+ rename script_init_jeux.sql => sql/script_init_jeux.sql (100%)
+ delete mode 100644 style.css
+
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..6cb97a3
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,6 @@
++# Base locale et fichiers des membres
++data/
++public/uploads/
++
++# Outils de développement (ne pas déployer)
++public/dev/
+diff --git a/data/gdr.sqlite b/data/gdr.sqlite
+deleted file mode 100644
+index e22ede0b9b0ac8eaf8a997d9192bee38f4000183..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 40960
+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
+
+diff --git a/include/navbar.php b/include/navbar.php
+deleted file mode 100644
+index f29f9a3..0000000
+--- a/include/navbar.php
++++ /dev/null
+@@ -1,51 +0,0 @@
+-<?php 
+-    if (isset($_SESSION['connexion_success'])){
+-        ?>
+-
+-            <!-- Un élément de navigation qui contient les liens vers différentes sections du site -->
+-            <div class="navbar">
+-                    <!-- Le contenu de l'en-tête, qui contient le logo et le menu de navigation -->
+-                    <a href="./index.php" class="logo-link">
+-                    <img src="./images/Logo_sans_fond.png" alt="Logo du site" class="logo">
+-                    </a>
+-                        <ul class="nav-list">
+-                                <li><a href="./public/index.php">Accueil</a></li> <!-- Lien redirection vers l'accueil -->
+-                                <li><a href="./public/jeux.php">Jeux</a></li> <!-- Lien redirection vers la page jeux -->
+-                                <li><a href="./public/seances.php">Séances</a></li> <!-- Lien redirection vers la page séances -->
+-                                <li><a href="./public/A_propos.php">Qui sommes nous ?</a></li>  <!-- Lien redirection vers la page Qui sommes nous -->
+-                                    <?php if (isset($_SESSION['connexion_success'])) // on vérifie si la vairiable est définie, càd si l'utilisateur est connecté
+-                                    {  ?>
+-                                <li><a href="./public/Deconnexion.php">Déconnexion</a></li>  <!-- Lien redirection vers la déconnexion donc l'accueil -->
+-                                <li><a href="./public/reservations.php">Réservations</a></li> <!-- Lien redirection vers la page de reservation -->  
+-                                    <?php }else {  ?>
+-                                <li><a href="./public/Connexion.php">Connexion</a></li>  <!-- Lien redirection vers la page de connexion -->
+-                                    <?php } ?>
+-                                <li><a href="./public/contact.php">Contacts</a></li>  <!-- Lien redirection vers la page de contact -->
+-                        </ul>
+-                </div>
+-    <?php }else{
+-        ?>
+-
+-            <!-- Un élément de navigation qui contient les liens vers différentes sections du site -->
+-            <div class="navbar">
+-                    <!-- Le contenu de l'en-tête, qui contient le logo et le menu de navigation -->
+-                    <a href="./index.php" class="logo-link">
+-                    <img src="./images/Logo_sans_fond.png" alt="Logo du site" class="logo">
+-                    </a>
+-                        <ul class="nav-list">
+-                                <li><a href="./index.php">Accueil</a></li> <!-- Lien redirection vers l'accueil -->
+-                                <li><a href="./jeux.php">Jeux</a></li> <!-- Lien redirection vers la page jeux -->
+-                                <li><a href="./seances.php">Séances</a></li> <!-- Lien redirection vers la page séances -->
+-                                <li><a href="./A_propos.php">Qui sommes nous ?</a></li>  <!-- Lien redirection vers la page Qui sommes nous -->
+-                                <li><a href="./Pages/Inscription.php">Inscription</a></li>  <!-- Lien redirection vers la page d'inscription -->
+-                                    <?php if (isset($_SESSION['connexion_success'])) // on vérifie si la vairiable est définie, càd si l'utilisateur est connecté
+-                                    {  ?>
+-                                <li><a href="./Pages/Deconnexion.php">Déconnexion</a></li>  <!-- Lien redirection vers la déconnexion donc l'accueil -->
+-                                    <?php }else {  ?>
+-                                <li><a href="./Pages/Connexion.php">Connexion</a></li>  <!-- Lien redirection vers la page de connexion -->
+-                                    <?php } ?>
+-                                <li><a href="./contact.php">Contacts</a></li>  <!-- Lien redirection vers la page de contact -->
+-                        </ul>
+-                </div>
+-        <?php } 
+-?>
+\ No newline at end of file
+diff --git a/public/A_propos.php b/public/A_propos.php
+index 1c4179e..31cc7e8 100644
+--- a/public/A_propos.php
++++ b/public/A_propos.php
+@@ -3,16 +3,13 @@
+ <head>
+     <meta charset="UTF-8">
+     <title>Qui sommes nous ?</title>
+-    <link rel="stylesheet" href="../css/style.css">
++    <link rel="stylesheet" href="/css/style.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+ </head>
+ 
+ <body class="quisommesnous_fond">
+     
+-        <section class="navbar">
+-            <!-- Inclusion du fichier Navbar.php -->
+-            <?php include 'navbar.php'; ?>
+-        </section>
++    <?php include __DIR__ . '/../include/header.php'; ?>
+ 
+     <section class="Accueil bodysection" id="accueil">
+         <a class="scroll-down" href="#footer">Scroll <i class="fa-solid fa-arrow-down"></i></a>
+diff --git a/public/Connexion.php b/public/Connexion.php
+index 38a587d..76ca6ee 100644
+--- a/public/Connexion.php
++++ b/public/Connexion.php
+@@ -2,7 +2,7 @@
+ session_start();
+ 
+ if (isset($_SESSION["connexion_success"]) && $_SESSION["connexion_success"] === true) {
+-    header("Location: ./../index.php");
++    header("Location: /index.php");
+     exit();
+ }
+ 
+@@ -20,7 +20,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
+         $error_msg = "Veuillez saisir votre adresse e-mail et votre mot de passe.";
+     } else {
+         try {
+-            require_once __DIR__ . "/Conn_DB.php";
++            require_once __DIR__ . '/../dev/Conn_DB.php';
+ 
+             $stmt = $conn->prepare(
+                 "SELECT id, nom_complet, username, email, password_hash, role FROM comptes WHERE email = ? LIMIT 1"
+@@ -41,7 +41,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
+ 
+                 $stmt->close();
+                 $conn->close();
+-                header("Location: ./../index.php");
++                header("Location: /index.php");
+                 exit();
+             }
+ 
+@@ -66,7 +66,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Connexion</title>
+-    <link rel="stylesheet" href="./../css/style.css">
++    <link rel="stylesheet" href="/css/style.css">
++    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+     <style>
+         .error-message {
+             color: red;
+@@ -75,9 +76,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
+     </style>
+ </head>
+ <body class="Connexion_fond">
+-    <section class="top-page">
+-        <?php include "header.php"; ?>
+-    </section>
++    <?php include __DIR__ . '/../include/header.php'; ?>
+ 
+     <section class="connexion">
+         <h2>Connexion</h2>
+diff --git a/public/Deconnexion.php b/public/Deconnexion.php
+index 3d7a67d..981bc0a 100644
+--- a/public/Deconnexion.php
++++ b/public/Deconnexion.php
+@@ -6,6 +6,6 @@ session_destroy();
+ 
+ 
+ // Redirection vers la page d'accueil
+-header("Location: ./../index.php");
++header("Location: /index.php");
+ exit(); // S'assure que le script se termine après la redirection
+ ?>
+\ No newline at end of file
+diff --git a/public/Inscription.php b/public/Inscription.php
+index 915b8fc..528a088 100644
+--- a/public/Inscription.php
++++ b/public/Inscription.php
+@@ -10,15 +10,13 @@ if (session_status() == PHP_SESSION_NONE) {
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Inscription</title>
+-    <link rel="stylesheet" href="./../css/style.css">
++    <link rel="stylesheet" href="/css/style.css">
++    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+ </head>
+ 
+ <body class="inscription_fond">
+ 
+-    <section class="top-page">
+-        <!-- Inclusion du fichier header.php -->
+-        <?php include 'header.php'; ?>
+-    </section>
++    <?php include __DIR__ . '/../include/header.php'; ?>
+ 
+     <section class="inscription">
+         <!-- Formulaire d'inscription -->
+@@ -35,7 +33,7 @@ if (session_status() == PHP_SESSION_NONE) {
+         }
+         ?>
+ 
+-        <form action="process_inscription.php" method="POST">
++        <form action="/process_inscription.php" method="POST">
+             <label for="Nom_complet">Nom Complet :</label><br>
+             <input type="text" id="Nom_complet" name="Nom_complet" placeholder="Entrez votre nom complet" required><br>
+             <label for="username">Nom d'utilisateur :</label><br>
+diff --git a/public/Inscription_reussie.php b/public/Inscription_reussie.php
+index 9004e7f..4d9edd9 100644
+--- a/public/Inscription_reussie.php
++++ b/public/Inscription_reussie.php
+@@ -4,14 +4,12 @@
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Inscription Réussie</title>
+-    <link rel="stylesheet" href="./../css/style.css">
++    <link rel="stylesheet" href="/css/style.css">
++    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+ </head>
+ <body>
+ 
+-    <section class="top-page">
+-        <!-- Inclusion du fichier header.php -->
+-        <?php include 'header.php'; ?>
+-    </section>
++    <?php include __DIR__ . '/../include/header.php'; ?>
+ 
+     <section class="inscription-reussie">
+         <h2>Inscription Réussie</h2>
+diff --git a/public/contact.php b/public/contact.php
+index 2e32f3e..ba499fa 100644
+--- a/public/contact.php
++++ b/public/contact.php
+@@ -3,15 +3,12 @@
+ <head>
+     <meta charset="UTF-8">
+     <title>Contactez-Nous</title>
+-    <link rel="stylesheet" href="css/style.css">
++    <link rel="stylesheet" href="/css/style.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+ </head>
+ 
+ <body class="contact_fond">
+-        <section class="navbar">
+-            <!-- Inclusion du fichier Navbar.php -->
+-            <?php include 'navbar.php'; ?>
+-        </section>
++    <?php include __DIR__ . '/../include/header.php'; ?>
+ 
+     <div class="container">
+         <form action="https://api.web3forms.com/submit" method="POST" class="contact-left">
+@@ -20,8 +17,8 @@
+             <hr>
+             </div>
+             <input type="hidden" name="access_key" value="02ca6ff4-0616-4ba4-a515-edd0a8b9e869">
+-            <input type="text" name=""name placeholder="Nom" class="contact-inputs" required>
+-            <input type="email" name=""name placeholder="Mail" class="contact-inputs" required>
++            <input type="text" name="name" placeholder="Nom" class="contact-inputs" required>
++            <input type="email" name="email" placeholder="Mail" class="contact-inputs" required>
+             <textarea name="message" placeholder="Message" class="contact-inputs" required></textarea>
+             <script src="https://web3forms.com/client/script.js" async defer></script>
+             <div class="h-captcha" data-captcha="true"></div>
+diff --git a/public/css/style.css b/public/css/style.css
+index 8e1de94..c4ab187 100644
+--- a/public/css/style.css
++++ b/public/css/style.css
+@@ -121,7 +121,7 @@ input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+     }
+ }
+ 
+-/* Nouvelle navbar (Pages/navbar.php) */
++/* Navbar (include/header.php) */
+ 
+ .nav-principale {
+     width: 100%;
+diff --git a/delete_en_prod/comptes_test.php b/public/dev/comptes_test.php
+similarity index 100%
+rename from delete_en_prod/comptes_test.php
+rename to public/dev/comptes_test.php
+diff --git a/public/gdr.sqlite b/public/gdr.sqlite
+deleted file mode 100644
+index 278529ece3da1311a1b672a0582267e0c570e5fc..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 40960
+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
+
+diff --git a/public/index.php b/public/index.php
+index dd5d0fe..bf29c81 100644
+--- a/public/index.php
++++ b/public/index.php
+@@ -9,16 +9,13 @@ $estConnecte = isset($_SESSION['connexion_success']) && $_SESSION['connexion_suc
+ <head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-    <link rel="stylesheet" href="css/style.css">
++    <link rel="stylesheet" href="/css/style.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+     <title>Guilde Des Rôlistes</title>
+ </head>
+ <body>
+     
+-    <section class="navbar">
+-        <!-- Inclusion du fichier Navbar.php -->
+-        <?php include '../include/navbar.php'; ?>
+-    </section>
++    <?php include __DIR__ . '/../include/header.php'; ?>
+         
+     <div class="page_accueil">
+         <div class="page_accueil_content">
+@@ -27,7 +24,7 @@ $estConnecte = isset($_SESSION['connexion_success']) && $_SESSION['connexion_suc
+                 <div class="les_boutons">
+                     <button type="button" id="voir-plus">Voir plus</button>
+                     <?php if (!$estConnecte) : ?>
+-                        <a href="./Pages/Connexion.php" class="button-link">Se connecter</a>
++                        <a href="/Connexion.php" class="button-link">Se connecter</a>
+                     <?php endif; ?>
+                 </div>
+         </div>
+@@ -43,7 +40,7 @@ $estConnecte = isset($_SESSION['connexion_success']) && $_SESSION['connexion_suc
+ 
+     <div id="next-section"></div>
+ 
+-    <script src="scriptindex.js"></script>
++    <script src="/js/scriptindex.js"></script>
+     <div class="spacer"></div>
+ 
+  
+diff --git a/public/jeux.php b/public/jeux.php
+index 70533af..1c26777 100644
+--- a/public/jeux.php
++++ b/public/jeux.php
+@@ -113,7 +113,7 @@ if ($detail && $compteId) {
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title><?= $detail ? e($detail['titre']) . ' – Le Cellier' : 'Le Cellier – Créations de la communauté' ?></title>
+-    <link rel="stylesheet" href="/style.css">
++    <link rel="stylesheet" href="/css/style.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+ </head>
+ 
+diff --git a/scriptindex.js b/public/js/scriptindex.js
+similarity index 100%
+rename from scriptindex.js
+rename to public/js/scriptindex.js
+diff --git a/scriptjeux.js b/public/js/scriptjeux.js
+similarity index 100%
+rename from scriptjeux.js
+rename to public/js/scriptjeux.js
+diff --git a/scriptseances.js b/public/js/scriptseances.js
+similarity index 100%
+rename from scriptseances.js
+rename to public/js/scriptseances.js
+diff --git a/public/process_inscription.php b/public/process_inscription.php
+index 0c57815..085b1f3 100644
+--- a/public/process_inscription.php
++++ b/public/process_inscription.php
+@@ -8,7 +8,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST"
+     || !is_string($_POST["email"])
+     || !is_string($_POST["password"])) {
+     $_SESSION["error_message"] = "Veuillez remplir tous les champs.";
+-    header("Location: Inscription.php");
++    header("Location: /Inscription.php");
+     exit();
+ }
+ 
+@@ -19,12 +19,12 @@ $password = $_POST["password"];
+ 
+ if ($nomComplet === "" || $username === "" || $password === "" || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+     $_SESSION["error_message"] = "Veuillez saisir des informations valides.";
+-    header("Location: Inscription.php");
++    header("Location: /Inscription.php");
+     exit();
+ }
+ 
+ try {
+-    require_once __DIR__ . "/Conn_DB.php";
++    require_once __DIR__ . '/../dev/Conn_DB.php';
+ 
+     $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+     $role = "joueur";
+@@ -45,7 +45,7 @@ try {
+ 
+     $stmt->close();
+     $conn->close();
+-    header("Location: Inscription_reussie.php");
++    header("Location: /Inscription_reussie.php");
+     exit();
+ } catch (mysqli_sql_exception $e) {
+     error_log("Inscription database error: " . $e->getMessage());
+@@ -57,7 +57,7 @@ try {
+         $conn->close();
+     }
+ 
+-    header("Location: Inscription.php");
++    header("Location: /Inscription.php");
+     exit();
+ }
+ ?>
+diff --git a/public/process_reservation.php b/public/process_reservation.php
+index f7fb22f..8a9aa18 100644
+--- a/public/process_reservation.php
++++ b/public/process_reservation.php
+@@ -12,7 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
+         $guests = $_POST["guests"];
+ 
+         // Connexion à la base de données
+-        include_once "Conn_db.php";
++        include_once __DIR__ . '/../dev/Conn_DB.php';
+ 
+         // Vérification de la disponibilité du créneau
+         $query = "SELECT available FROM slots WHERE id = ?";
+@@ -74,6 +74,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
+ }
+ 
+ // Rediriger vers la page de réservation avec un message de confirmation ou d'erreur
+-header("Location: reservations.php");
++header("Location: /reservations.php");
+ exit(); // Assure que le script se termine après la redirection
+ ?>
+diff --git a/public/reservations.php b/public/reservations.php
+index 044dbd8..76d26a2 100644
+--- a/public/reservations.php
++++ b/public/reservations.php
+@@ -1,6 +1,6 @@
+ <?php
+ session_start();
+-include_once "Conn_db.php";
++include_once __DIR__ . '/../dev/Conn_DB.php';
+ 
+ // Vérification de la connexion à la base de données
+ if ($conn->connect_error) {
+@@ -36,12 +36,10 @@ $conn->close();
+         <meta charset="UTF-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <title>Réservations</title>
+-        <link rel="stylesheet" href="./../css/style.css"> 
++        <link rel="stylesheet" href="/css/style.css">
++        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"> 
+ 
+-        <section class="top-page">
+-            <!-- Inclusion du fichier header.php -->
+-            <?php include 'header.php'; ?>
+-        </section>
++    <?php include __DIR__ . '/../include/header.php'; ?>
+ 
+     </head>
+ 
+@@ -50,7 +48,7 @@ $conn->close();
+             <section class="reservation">
+                 <h2>Réserver un créneau</h2>
+                 <?php if (!empty($time_slots)) : ?>
+-                    <form action="process_reservation.php" method="POST" class="reservation-form">
++                    <form action="/process_reservation.php" method="POST" class="reservation-form">
+                         <label for="email">Email:</label>
+                         <input type="email" id="email" name="email" required><br>
+ 
+diff --git a/public/seances.php b/public/seances.php
+index 0c2784d..4f06d75 100644
+--- a/public/seances.php
++++ b/public/seances.php
+@@ -3,17 +3,14 @@
+ <head>
+     <meta charset="UTF-8">
+     <title>Séances</title>
+-    <script src="scriptseances.js"></script>
+-    <link rel="stylesheet" href="css/style.css">
++    <script src="/js/scriptseances.js"></script>
++    <link rel="stylesheet" href="/css/style.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+ </head>
+ 
+ <body class="seance_fond">
+ 
+-    <section class="navbar">
+-        <!-- Inclusion du fichier Navbar.php -->
+-        <?php include 'navbar.php'; ?>
+-    </section>
++    <?php include __DIR__ . '/../include/header.php'; ?>
+     
+     <section class="bodysection" id="accueil">
+         <a class="scroll-down" href="#footer">Scroll <i class="fa-solid fa-arrow-down"></i></a>
+diff --git a/script_init_database.sql b/sql/script_init_database.sql
+similarity index 100%
+rename from script_init_database.sql
+rename to sql/script_init_database.sql
+diff --git a/script_init_homebrews.sql b/sql/script_init_homebrews.sql
+similarity index 100%
+rename from script_init_homebrews.sql
+rename to sql/script_init_homebrews.sql
+diff --git a/script_init_jeux.sql b/sql/script_init_jeux.sql
+similarity index 100%
+rename from script_init_jeux.sql
+rename to sql/script_init_jeux.sql
+diff --git a/style.css b/style.css
+deleted file mode 100644
+index 5a810e7..0000000
+--- a/style.css
++++ /dev/null
+@@ -1,1222 +0,0 @@
+-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+-@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap');
+-@import url('https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap');
+-
+-* {
+-    margin: 0;
+-    padding: 0;
+-    box-sizing: border-box;/* Assure que la bordure et le padding sont inclus dans les dimensions de l'élément */
+-    font-family: 'MedievalSharp';  /* Définir une police par défaut pour tous les éléments */
+-}
+-
+-h1 {
+-    color: #ffffff;
+-    font-size: 2rem; /* Définir explicitement la taille de la police pour les titres h1 */
+-    margin-bottom: 20px;
+-}
+-
+-p {
+-    color: #ffffff;
+-    font-size: 1rem; /* Définir explicitement la taille de la police pour les paragraphes */
+-    margin-bottom: 40px;
+-    line-height: 1.6;/* Espacement entre les lignes pour une meilleure lisibilité */
+-}
+-
+-/* Page d'accueil */
+-body {
+-    font-family: 'Montserrat', sans-serif;
+-    color: #fff;
+-    background-image: url('../images/hero-bg.jpg');
+-    background-size: cover; /* L'image de fond couvre toute la zone */
+-    background-position: center;
+-    background-repeat: no-repeat;
+-    min-height: 100vh; /* Assure que le body prend au moins toute la hauteur de la fenêtre du navigateur */
+-    display: flex;
+-    flex-direction: column;
+-    animation: fadeIn 0.5s ease-in-out;
+-    overflow-x: hidden; /* Empêche le défilement horizontal */
+-}
+-
+-
+-
+-@media (max-width: 600px) {
+-    body {
+-        background-image: url('../images/hero-bg-responsive.jpg'); /* Change l'image de fond pour les petits écrans */
+-    }
+-}
+-
+-@keyframes fadeIn {
+-    from { opacity: 0; } /* Départ de l'animation avec une opacité de 0 */
+-    to { opacity: 1; } /* Fin de l'animation avec une opacité de 1 */
+-}
+-
+-@keyframes fadeOut {
+-    from { opacity: 1; } /* Départ de l'animation avec une opacité de 1 */
+-    to { opacity: 0; } /* Fin de l'animation avec une opacité de 0 */
+-}
+-
+-.img-effect {
+-    width: 100%; /* Assure que l'image prend toute la largeur du conteneur */
+-    overflow: hidden;  /* Contient les débordements causés par le zoom */
+-    transition: transform 0.5s ease, filter 0.5s ease; /* Transition pour le zoom et le filtre */
+-}
+-
+-.img-effect img {
+-    width: 100%; /* L'image prend toute la largeur du conteneur */
+-    transition: transform 0.5s ease; /* Transition pour le zoom */
+-}
+-
+-.img-effect:hover img {
+-    transform: scale(1.1);  /* Effet de zoom */
+-    filter: brightness(80%); /* Assombrit légèrement l'image pour mettre en évidence */
+-}
+-
+-input[type="text"], input[type="email"], textarea {
+-    width: 100%;
+-    padding: 8px;
+-    border: 2px solid #ccc; /* Bordure grise claire */
+-    border-radius: 5px; /* Coins arrondis */
+-    transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out; /* Transition pour les bordures et l'ombre */
+-}
+-
+-input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+-    border-color: #009688; /* Change la couleur de bordure à turquoise quand l'élément est en focus */
+-    box-shadow: 0 0 8px rgba(0, 150, 136, 0.5); /* Ajoute une ombre turquoise */
+-}
+-
+-/* Barre de navigation */
+-.navbar {
+-    width: 100%;
+-    height: 60px; /* Hauteur de la barre de navigation */
+-    background-color: black; /* Couleur de fond pour la barre de navigation */
+-    display: flex;
+-    align-items: center;
+-    padding: 0 20px;
+-    justify-content: flex-start; /* Alignement à gauche */
+-    position: sticky; /* Rend la barre de navigation "sticky" */
+-    top: 0; /* Fixe la barre de navigation en haut de la fenêtre du navigateur */
+-    z-index: 1000; /* S'assure que la barre de navigation reste au-dessus des autres éléments de contenu */
+-}
+-
+-@media (max-width: 600px) { /* Règles de style pour les écrans de 600px de largeur et moins */
+-    .navbar {
+-        flex-direction: column; /* Aligne les éléments en colonne */
+-        height: auto; /* Ajuste la hauteur automatiquement */
+-        padding: 10px 20px; /* Ajoute du padding pour l'espacement */
+-        align-items: center;
+-    }
+-
+-    .nav-list {
+-        flex-wrap: wrap;
+-        justify-content: center;
+-        align-items: center;
+-    }
+-
+-    .nav-list li a {
+-        display: flex;
+-        align-items: center;
+-        justify-content: center;
+-        min-height: 44px;
+-        text-align: center;
+-    }
+-}
+-
+-.logo {
+-    max-width: 100%; /* Limite la largeur maximale du logo */
+-    max-height: 100%; /* Limite la hauteur maximale du logo */
+-    height: 40px; /* Ajustez la hauteur selon votre besoin */
+-    width: auto;  /* Maintient le ratio de l'image */
+-}
+-
+-/* Style pour le lien du logo */
+-.logo-link {
+-    display: inline-block; /* Pour que le lien occupe seulement l'espace nécessaire */
+-}
+-
+-.nav-list {
+-    display: flex; /* Flexbox pour la liste pour aligner les éléments en ligne */
+-    list-style: none; /* Supprime les puces de liste */
+-    margin: 0; /* Enlève la marge par défaut de la liste */
+-    padding: 0; /* Enlève le padding par défaut de la liste */
+-}
+-
+-.nav-list li {
+-    margin-right: 20px; /* Ajoute un espace entre les éléments de la liste */
+-}
+-
+-.nav-list li a {
+-    color: #ede6e6;
+-    text-decoration: none;
+-    padding: 10px 15px;
+-    display: block; /* Assurez-vous que le padding est appliqué correctement */
+-    transition: background-color 0.3s, color 0.3s; /* Transition pour les couleurs */
+-}
+-
+-.nav-list li a:hover, .nav-list li a:focus {
+-    background-color: #412444;
+-    color: white;
+-}
+-
+-.nav-list li a.active {
+-    border-bottom: 3px solid #a363aa; /* Bordure en bas pour les liens actifs */
+-}
+-
+-
+-.page_accueil {
+-    height: 100vh;
+-    background-size: cover;
+-    background-position: center;
+-    display: flex; /* Utilisation de flexbox */
+-    flex-direction: column; /* Aligne les éléments en colonne */
+-    justify-content: center; /* Centre les éléments verticalement */
+-    color: #fff;
+-}
+-
+-.page_accueil_content {
+-    margin-bottom: 20px; /* Marge en bas du contenu */
+-    text-align: center; /* Centrer horizontalement le contenu */
+-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)); /* Dégradé de fond */
+-}
+-
+-.page_accueil_content h1 {
+-    font-size: 3rem; /* Taille de la police pour les titres h1 */
+-    margin-bottom: 10px; /* Marge en bas du titre */
+-}
+-
+-.page_accueil_content p {
+-    font-size: 1.2rem; /* Taille de la police pour les paragraphes */
+-    margin-bottom: 20px; /* Marge en bas du paragraphe */
+-}
+-
+-.les_boutons {
+-    margin-bottom: 20px; /* Marge en bas des boutons */
+-}
+-
+-/* Bouton 'Voir plus' */
+-button {
+-    padding: 15px 30px;
+-    font-size: 16px;
+-    text-transform: uppercase;
+-    border: 2px solid #009688; /* Bordure turquoise */
+-    border-radius: 25px; /* Coins arrondis */
+-    background-color: transparent; /* Fond transparent */
+-    color: white;
+-    cursor: pointer; /* Change le curseur en pointeur */
+-    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease; /* Transition pour les couleurs et la transformation */
+-}
+-
+-button:hover {
+-    background-color: #009688;
+-    color: #fff;
+-    transform: scale(1.05);  /* Légère augmentation de taille pour un effet de focus */
+-}
+-
+-/* Bouton 'se connecter' */
+-
+-.button-link {
+-    display: inline-block;
+-    padding: 15px 30px;
+-    font-size: 16px;
+-    text-transform: uppercase;
+-    border: 2px solid #009688;
+-    border-radius: 25px;
+-    background-color: transparent;
+-    color: white;
+-    cursor: pointer;
+-    text-decoration: none;
+-    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+-}
+-
+-.button-link:hover {
+-    background-color: #009688;
+-    color: #fff;
+-    transform: scale(1.05);
+-}
+-
+-/* 2ème partie de page */
+-
+-.deuxieme_fond {
+-    max-width: 800px; /* Largeur maximale du contenu */
+-    margin: auto; /* Centrer le contenu horizontalement */
+-    padding: 20px;
+-    display: flex; /* Utilisation de flexbox */
+-    flex-direction: column;
+-    justify-content: center; /* Centre verticalement le contenu dans la section */
+-    height: 100vh; /* Assure que la section prend toute la hauteur de la vue */
+-    border-radius: 20px;
+-}
+-
+-
+-.deuxieme_fond_content {
+-    width: 100%; /* Prend la largeur complète de son conteneur */
+-    background-color: rgba(0, 0, 0, 0.5); /* Couleur de fond semi-transparente pour le contenu */
+-    padding: 20px;
+-    border-radius: 20px;
+-}
+-
+-
+-/* Marges pour les écrans très petits (téléphones) */
+-@media (max-width: 600px) {
+-    .bodysection {
+-        margin: 10px; /* Marge de 10px */
+-    }
+-}
+-
+-/* Marges pour les écrans moyens (tablettes) */
+-@media (min-width: 601px) and (max-width: 1024px) {
+-    .bodysection {
+-        margin: 60px; /* Marge de 60px */
+-    }
+-}
+-
+-/* Marges pour les grands écrans (ordinateurs de bureau) */
+-@media (min-width: 1025px) {
+-    .bodysection {
+-        margin: 200px; /* Marge de 200px */
+-    }
+-}
+-/* Page jeux */
+-
+-.scroll-down {
+-    color: white;
+-    text-decoration: none; /* Enlève le soulignage sur le lien scroll */
+-    position: fixed;
+-    bottom: 20px;
+-    right: 20px; /* Ajuste la distance depuis la droite */
+-}
+-
+-.big-title {
+-    text-align: center;
+-    font-size: 100px;
+-    color: black;
+-}
+-
+-.jeux_premiere_page {
+-    background-color: rgba(0, 0, 0, 0.8); /* Noir avec 80% d'opacité */
+-    color: white; /* Texte en blanc */
+-    padding: 20px; /* Padding pour un peu d'espace autour du texte */
+-    border-radius: 20px; /* Coins arrondis si vous le souhaitez */
+-    margin: 20px 0; /* Marge pour espacer les éléments verticalement */
+-    margin-left: 40px; /* Marge à gauche */
+-}
+-
+-.jeux_fond {
+-    background-image: url('../images/parchemin_sur_tableau.png'); 
+-    background-size: cover; 
+-    background-position: center; 
+-    min-height: 100vh; 
+-    background-repeat: repeat;
+-    background-attachment: fixed;
+-
+-}
+-
+-.jeu_titre {
+-    font-size: 50px;
+-}
+-
+-/* Ajoute un effet de transition pour tous les éléments de jeu */
+-.jeu1, .jeu2 {
+-    opacity: 0; /* Opacité initiale */
+-    transition: opacity 0.6s ease-out, transform 0.6s ease-out; /* Transition pour l'opacité et la transformation */
+-}
+-
+-.visible {
+-    opacity: 1; /* Opacité finale */
+-    transform: translateY(0); /* Transformation finale */
+-}
+-
+-.hidden {
+-    opacity: 0; /* Opacité cachée */
+-    transform: translateY(-50px); /* Déplacement vers le haut pour disparition */
+-}
+-
+-.jeu1 {
+-    display: flex; /* Utilisation de flexbox */
+-    flex-wrap: wrap; /* Utile pour le format mobile */
+-    justify-content: center;
+-    align-items: stretch; /* Ajout pour aligner verticalement et étendre */
+-    margin-bottom: 20px; /* Espace entre les éléments */
+-    background-color: #333; /* Couleur de fond pour améliorer le contraste */
+-    border-radius: 20px;
+-    margin-left: 30px; /* Marge à gauche */
+-}
+-
+-.jeu1 .left, .jeu1 .right {
+-    display: flex;
+-    flex-direction: column;
+-    justify-content: center; /* Centrage du contenu */
+-}
+-
+-.jeu1 .left {
+-    flex: 2; /* Prend deux fois plus de place que le .right */
+-    padding: 20px;
+-    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75), rgba(255, 5, 5, 0.75));
+-    color: white;
+-    border-radius: 20px 0px 0px 20px; /* Arrondit les coins gauches de la carte */
+-}
+-
+-.jeu1 .right {
+-    flex: 1; /* Prend deux fois moins de place que le .left */
+-}
+-
+-.jeu1 .right img {
+-    width: 100%; /* Largeur complète du conteneur */
+-    height: auto; /* Hauteur auto pour maintenir le ratio */
+-    object-fit: cover; /* Couvre la zone de contenu sans distorsion */
+-    border-radius: 0px 20px 20px 0px; /* Arrondit les coins droits de l'image */
+-}
+-
+-.jeu2 {
+-    display: flex; /* Utilisation de flexbox */
+-    flex-wrap: wrap; /* Utile pour le format mobile */
+-    justify-content: center;
+-    align-items: stretch; /* Ajout pour aligner verticalement et étendre */
+-    margin-bottom: 20px; /* Espace entre les éléments */
+-    border-radius: 20px; /* Arrondit les coins de la carte */
+-    background-color: #333; /* Couleur de fond pour améliorer le contraste */
+-    margin-left: 30px; /* Marge à gauche */
+-}
+-
+-.jeu2 .left, .jeu2 .right {
+-    display: flex;
+-    flex-direction: column;
+-    justify-content: center; /* Centrage du contenu */
+-}
+-
+-.jeu2 .right {
+-    flex: 2; /* Prend deux fois plus de place que le .right */
+-    padding: 20px;
+-    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75), rgba(255, 5, 5, 0.75));
+-    color: white;
+-    border-radius: 0px 20px 20px 0px; /* Arrondit les coins droits de l'image */
+-}
+-
+-.jeu2 .left {
+-    flex: 1; /* Même flexion que le .left pour équilibre */
+-}
+-
+-.jeu2 .left img {
+-    width: 100%; /* Largeur complète du conteneur */
+-    height: auto; /* Hauteur auto pour maintenir le ratio */
+-    object-fit: cover; /* Couvre la zone de contenu sans distorsion */
+-    border-radius: 20px 0px 0px 20px; /* Arrondit les coins droits de l'image */
+-}
+-
+-/* Le Cellier : vitrine homebrew (page jeux) */
+-
+-.cellier-btn {
+-    display: inline-block;
+-    padding: 12px 26px;
+-    font-size: 16px;
+-    text-transform: uppercase;
+-    border: 2px solid #a363aa;
+-    border-radius: 25px;
+-    background-color: #a363aa;
+-    color: white;
+-    text-decoration: none;
+-    transition: background-color 0.3s ease, transform 0.2s ease;
+-}
+-
+-.cellier-btn:hover {
+-    background-color: #412444;
+-    transform: scale(1.05);
+-}
+-
+-.cellier-filtres {
+-    background-color: rgba(0, 0, 0, 0.8);
+-    border-radius: 20px;
+-    padding: 20px;
+-    margin: 0 0 30px 30px;
+-}
+-
+-.cellier-types {
+-    display: flex;
+-    flex-wrap: wrap;
+-    justify-content: center;
+-    gap: 10px;
+-    margin-bottom: 16px;
+-}
+-
+-.cellier-types a {
+-    color: #ede6e6;
+-    text-decoration: none;
+-    padding: 8px 16px;
+-    border: 2px solid #a363aa;
+-    border-radius: 25px;
+-    transition: background-color 0.3s, color 0.3s;
+-}
+-
+-.cellier-types a:hover {
+-    background-color: #412444;
+-}
+-
+-.cellier-types a.actif {
+-    background-color: #a363aa;
+-    color: white;
+-}
+-
+-.cellier-recherche {
+-    display: flex;
+-    flex-wrap: wrap;
+-    justify-content: center;
+-    gap: 10px;
+-}
+-
+-.cellier-recherche input[type="search"],
+-.cellier-recherche select {
+-    padding: 8px 16px;
+-    border: 2px solid #ccc;
+-    border-radius: 25px;
+-    font-size: 1rem;
+-    background-color: #fff;
+-    color: #333;
+-    transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+-}
+-
+-.cellier-recherche input[type="search"] {
+-    flex: 1 1 260px;
+-    max-width: 420px;
+-}
+-
+-.cellier-recherche input[type="search"]:focus,
+-.cellier-recherche select:focus {
+-    outline: none;
+-    border-color: #a363aa;
+-    box-shadow: 0 0 8px rgba(163, 99, 170, 0.5);
+-}
+-
+-.cellier-recherche button {
+-    padding: 8px 18px; /* Plus compact que le bouton global */
+-}
+-
+-.cellier-compte {
+-    text-align: center;
+-    color: black;
+-    font-weight: bold;
+-    margin: 0 0 20px 30px;
+-}
+-
+-.cellier-grille {
+-    display: grid;
+-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+-    gap: 24px;
+-    margin-left: 30px;
+-}
+-
+-.cellier-carte {
+-    display: flex;
+-    flex-direction: column;
+-    background-color: #333;
+-    border-radius: 20px;
+-    overflow: hidden;
+-    color: white;
+-    text-decoration: none;
+-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+-}
+-
+-.cellier-carte:hover {
+-    transform: translateY(-5px);
+-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+-}
+-
+-.cellier-image {
+-    position: relative;
+-    height: 180px;
+-    background-size: cover;
+-    background-position: center;
+-    transition: filter 0.5s ease;
+-}
+-
+-.cellier-carte:hover .cellier-image {
+-    filter: brightness(80%);
+-}
+-
+-.cellier-badges {
+-    position: absolute;
+-    top: 12px;
+-    left: 12px;
+-    right: 12px;
+-    display: flex;
+-    flex-wrap: wrap;
+-    gap: 6px;
+-}
+-
+-.cellier-badge {
+-    padding: 4px 12px;
+-    border-radius: 20px;
+-    font-size: 0.85rem;
+-    color: white;
+-}
+-
+-.badge-univers { background-color: #009688; }
+-.badge-regles  { background-color: #a363aa; }
+-.badge-systeme { background-color: #c0392b; }
+-
+-.cellier-contenu {
+-    flex: 1;
+-    display: flex;
+-    flex-direction: column;
+-    padding: 20px;
+-    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75), rgba(255, 5, 5, 0.75)); /* Même dégradé que les anciennes cartes jeux */
+-}
+-
+-.cellier-contenu h2 {
+-    font-size: 1.4rem;
+-    margin-bottom: 6px;
+-}
+-
+-.cellier-jeu {
+-    font-size: 0.9rem;
+-    font-style: italic;
+-    color: #ede6e6;
+-    margin-bottom: 12px;
+-}
+-
+-.cellier-contenu p {
+-    flex: 1;
+-    margin-bottom: 16px;
+-}
+-
+-.cellier-meta {
+-    display: flex;
+-    justify-content: space-between;
+-    font-size: 0.9rem;
+-    color: #ede6e6;
+-}
+-
+-.cellier-vide {
+-    text-align: center;
+-    background-color: rgba(0, 0, 0, 0.8);
+-    border-radius: 20px;
+-    padding: 40px 20px;
+-    margin-left: 30px;
+-}
+-
+-.cellier-vide i {
+-    font-size: 3rem;
+-    color: #a363aa;
+-    margin-bottom: 16px;
+-}
+-
+-.cellier-pagination {
+-    display: flex;
+-    justify-content: center;
+-    gap: 8px;
+-    margin-top: 30px;
+-}
+-
+-.cellier-pagination a {
+-    color: white;
+-    background-color: rgba(0, 0, 0, 0.8);
+-    text-decoration: none;
+-    padding: 8px 14px;
+-    border-radius: 10px;
+-    transition: background-color 0.3s;
+-}
+-
+-.cellier-pagination a:hover { background-color: #412444; }
+-.cellier-pagination a.actif { background-color: #a363aa; }
+-
+-@media (max-width: 600px) {
+-    .big-title { font-size: 56px; }
+-    .jeux_premiere_page,
+-    .cellier-filtres,
+-    .cellier-compte,
+-    .cellier-grille,
+-    .cellier-vide { margin-left: 0; }
+-}
+-
+-/* Le Cellier : fiche détaillée (jeux.php?id=X) */
+-
+-.cellier-retour {
+-    display: inline-block;
+-    color: white;
+-    background-color: rgba(0, 0, 0, 0.8);
+-    text-decoration: none;
+-    padding: 8px 16px;
+-    border-radius: 20px;
+-    margin: 0 0 20px 30px;
+-    transition: background-color 0.3s;
+-}
+-
+-.cellier-retour:hover { background-color: #412444; }
+-
+-.cellier-fiche {
+-    background-color: #333;
+-    border-radius: 20px;
+-    overflow: hidden;
+-    margin-left: 30px;
+-}
+-
+-.cellier-fiche-image {
+-    height: 320px;
+-    background-size: cover;
+-    background-position: center;
+-}
+-
+-.cellier-fiche-contenu {
+-    padding: 30px;
+-    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75), rgba(255, 5, 5, 0.75));
+-}
+-
+-.cellier-fiche-contenu .cellier-badges { position: static; margin-bottom: 12px; }
+-.cellier-fiche-contenu h1 { font-size: 2.5rem; }
+-.cellier-fiche-contenu .cellier-meta { flex-wrap: wrap; justify-content: flex-start; gap: 20px; margin-bottom: 24px; }
+-.cellier-like {
+-    display: inline-flex;
+-    align-items: center;
+-    gap: 8px;
+-    padding: 8px 18px;
+-    margin-bottom: 24px;
+-    border-color: #a363aa;
+-    text-transform: none;
+-}
+-
+-.cellier-like i { color: #ff6b81; }
+-
+-.cellier-like.actif {
+-    background-color: #a363aa;
+-}
+-
+-.cellier-like.actif i { color: white; }
+-
+-.cellier-like:hover { background-color: #412444; }
+-.cellier-like.actif:hover { background-color: #a363aa; }
+-
+-.cellier-like:disabled {
+-    opacity: 0.6;
+-    cursor: not-allowed;
+-    transform: none;
+-}
+-
+-.cellier-fiche-resume { font-size: 1.15rem; font-style: italic; }
+-.cellier-fiche-texte { color: white; line-height: 1.6; margin-bottom: 30px; }
+-
+-@media (max-width: 600px) {
+-    .cellier-retour, .cellier-fiche { margin-left: 0; }
+-    .cellier-fiche-image { height: 200px; }
+-    .cellier-fiche-contenu h1 { font-size: 1.8rem; }
+-}
+-
+-/* Le Cellier : formulaire de dépôt */
+-
+-.cellier-depot {
+-    background-color: rgba(0, 0, 0, 0.8);
+-    border-radius: 20px;
+-    padding: 30px;
+-    margin-left: 30px;
+-    max-width: 800px;
+-}
+-
+-.cellier-depot h1 { font-size: 2.5rem; }
+-
+-.cellier-form {
+-    display: flex;
+-    flex-direction: column;
+-    gap: 8px;
+-}
+-
+-.cellier-form label,
+-.cellier-form legend {
+-    color: white;
+-    margin-top: 12px;
+-}
+-
+-.cellier-form small { color: #bbb; }
+-
+-.cellier-form fieldset { border: none; }
+-
+-.cellier-form textarea { resize: vertical; font-size: 1rem; }
+-
+-.cellier-form input[type="file"] { color: white; }
+-
+-.cellier-form button {
+-    align-self: center;
+-    margin-top: 24px;
+-    border-color: #a363aa;
+-}
+-
+-.cellier-form button:hover { background-color: #a363aa; }
+-
+-.cellier-choix-type {
+-    display: flex;
+-    flex-wrap: wrap;
+-    gap: 10px;
+-    margin-top: 8px;
+-}
+-
+-.cellier-choix-type input { display: none; }
+-
+-.cellier-choix-type span {
+-    display: inline-block;
+-    padding: 8px 16px;
+-    border: 2px solid #a363aa;
+-    border-radius: 25px;
+-    color: #ede6e6;
+-    cursor: pointer;
+-    transition: background-color 0.3s;
+-}
+-
+-.cellier-choix-type span:hover { background-color: #412444; }
+-.cellier-choix-type input:checked + span { background-color: #a363aa; color: white; }
+-
+-.cellier-erreurs {
+-    background-color: rgba(192, 57, 43, 0.3);
+-    border: 2px solid #c0392b;
+-    border-radius: 10px;
+-    padding: 12px 12px 12px 32px;
+-    color: white;
+-    margin-bottom: 16px;
+-}
+-
+-.cellier-info {
+-    color: #009688;
+-    font-size: 0.9rem;
+-    margin-bottom: 16px;
+-}
+-
+-.cellier-succes { text-align: center; padding: 20px 0; }
+-.cellier-succes i { font-size: 3rem; color: #a363aa; margin-bottom: 16px; }
+-
+-@media (max-width: 600px) {
+-    .cellier-depot { margin-left: 0; padding: 20px; }
+-}
+-
+-/* Comptes de test (local uniquement) */
+-
+-.cellier-depot h2 { margin: 30px 0 12px; }
+-
+-.cellier-ok {
+-    color: white;
+-    background-color: rgba(0, 150, 136, 0.3);
+-    border: 2px solid #009688;
+-    border-radius: 10px;
+-    padding: 12px;
+-}
+-
+-.comptes-test {
+-    width: 100%;
+-    border-collapse: collapse;
+-    margin-bottom: 16px;
+-}
+-
+-.comptes-test th,
+-.comptes-test td {
+-    padding: 8px;
+-    text-align: left;
+-    border-bottom: 1px solid #555;
+-}
+-
+-.comptes-test small { color: #bbb; }
+-.comptes-test tr.actuel { background-color: rgba(163, 99, 170, 0.3); }
+-.comptes-test button { padding: 6px 14px; font-size: 13px; }
+-
+-/* Page séances */
+-
+-
+-/* Transitions de base */
+-.seance_texte, .horaire_texte {
+-    opacity: 0;
+-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+-    transform: translateX(-100%);
+-    font-size: 20px;
+-    
+-}
+-
+-/* Effet d'entrée de droite à gauche pour les séances */
+-.visible-from-right {
+-    opacity: 1;
+-    transform: translateX(0); /* Se déplace vers sa position d'origine */
+-}
+-
+-/* Effet d'entrée de gauche à droite pour les horaires */
+-.visible-from-left {
+-    opacity: 1;
+-    transform: translateX(0); /* Se déplace vers sa position d'origine */
+-}
+-
+-/* Classe pour cacher les éléments */
+-.hidden {
+-    opacity: 0; /* Opacité cachée */
+-    transform: translateX(100%); /* Déplacement hors écran à droite */
+-}
+-
+-.seance_fond {
+-    background-image: url('../images/maison.png'); 
+-    background-size: cover;
+-    background-position: center;
+-    background-repeat: no-repeat;
+-    min-height: 100vh;  /* Assure que la section prend au moins toute la hauteur de la fenêtre du navigateur */
+-    width: 100%;        /* Assure que la section prend toute la largeur */
+-    height: 100%;
+-}
+-
+-.seances .seance_titre {
+-    font-size: 50px;
+-    margin-bottom: 50px;
+-}
+-
+-.seances .seance_texte {
+-    color: white;
+-    background: linear-gradient(135deg, #009FFF, #ec2F4B);
+-    padding: 20px;
+-    border-radius: 20px;
+-    margin-bottom: 50px;
+-}
+-
+-/* Page Qui sommes nous ? */
+-
+-.quisommesnous_fond {
+-    background-image: url('../images/qui-sommes-nous.png'); 
+-    background-size: cover;
+-    height: 100%;
+-    width: 100%;
+-    overflow-x: hidden; /* Empêche le défilement horizontal */
+-    overflow-y: auto; /* Permet le défilement vertical */
+-}
+-
+-
+-.horaires .horaire_titre {
+-    font-size: 50px;
+-    margin-bottom: 50px;
+-    
+-} 
+-
+-.horaires .horaire_texte {
+-    color: white;
+-    background: linear-gradient(135deg, #ff0f2f, #2fecd0);
+-    padding: 20px;
+-    border-radius: 20px;    
+-}
+-
+-
+-.Aproposdenous {
+-    color: white;
+-}
+-
+-.Aproposdenous .aproposdenous_titre {
+-    font-size: 50px;
+-    margin-bottom: 50px;
+-    text-align: center;
+-}
+-
+-.Aproposdenous .Loukas {
+-    color: white;
+-    background-color: rgba(0, 0, 0, 0.5); /* Couleur de fond semi-transparente */
+-    padding: 20px;
+-    border-radius: 20px;
+-}
+-
+-.Aproposdenous .Thomas {
+-    color: white;
+-    background-color: rgba(0, 0, 0, 0.5); /* Couleur de fond semi-transparente */
+-    padding: 20px;
+-    border-radius: 20px;
+-    margin-top: 100px;
+-}
+-
+-
+-/* Footer */
+-
+-footer {
+-    margin-top: auto;
+-}
+-
+-.footer .about_us {
+-    color: white;
+-    padding: 20px;
+-    margin-top: 100px;
+-    background-color: rgba(0, 0, 0, 0.548); /* Couleur de fond légèrement transparente */
+-    text-align: left; /* Centre le contenu horizontalement */
+-}
+-
+-.footer .about_us .contact a {
+-    color: white;
+-    justify-content: center;
+-    text-decoration: none;
+-}
+-
+-.footer .about_us .contact li {
+-    list-style-type: none; /* Enlever les puces */
+-}
+-
+-@media (max-width: 1024px) {
+-    .footer .about_us {
+-        margin-top: 32px;
+-        padding: 16px;
+-    }
+-
+-    .footer .about_us p {
+-        margin-bottom: 16px;
+-    }
+-
+-    .footer .about_us .contact li {
+-        margin-bottom: 8px;
+-        line-height: 1.4;
+-    }
+-}
+-
+-/* Page inscription/connexion ... */
+-
+-.compte {
+-    background-image: url('../images/inscription_image.png'); 
+-    background-size: cover; 
+-    background-position: center center; 
+-    height: 100vh; 
+-}
+-
+-.inscription {
+-    color: white;
+-    background-color: rgba(0, 0, 0, 0.6); /* Noir avec 80% d'opacité */
+-    border-radius: 20px;
+-    padding: 16px;
+-    margin-top: clamp(24px, 5vh, 48px);
+-    margin-left: auto;
+-    margin-right: auto;
+-    margin-bottom: clamp(16px, 3vh, 32px);
+-    width: calc(100% - 32px);
+-    max-width: 520px;
+-    text-align: center; /*Centre le contenu horizontalement*/
+-}
+-
+-.inscription h2 {
+-    margin: 0 0 12px;
+-}
+-
+-.inscription > p {
+-    margin-bottom: 16px;
+-}
+-
+-.inscription input[type="text"],
+-.inscription input[type="email"],
+-.inscription input[type="password"] {
+-    width: 100%;
+-    padding: 6px;
+-}
+-
+-.inscription_fond {
+-    background-image: url('../images/inscription.png');
+-
+-}
+-
+-.Connexion_fond {
+-    background-image: url('../images/Connexion.webp');
+-}
+-
+-.connexion {
+-    background-color: rgba(0, 0, 0, 0.6); /* Noir avec 80% d'opacité */
+-    border-radius: 20px;
+-    padding: 20px;
+-    margin-top: 100px;
+-    margin-left: auto;
+-    margin-right: auto;
+-    margin-bottom: 100px;
+-    width: calc(100% - 32px);
+-    max-width: 520px;
+-    text-align: center; /*Centre le contenu horizontalement*/
+-}
+-
+-.connexion input[type="email"],
+-.connexion input[type="password"] {
+-    width: 100%;
+-}
+-.Connexion_nonReussie{
+-    background-color: rgba(0, 0, 0, 0.6); /* Noir avec 80% d'opacité */
+-    border-radius: 20px;
+-    padding: 20px;
+-    margin-top: 1px;
+-    margin-left: 500px;
+-    margin-right: 500px;
+-    margin-bottom: 100px;
+-    text-align: center; /*Centre le contenu horizontalement*/
+-} 
+- .failed-message{ 
+-    border-radius: 20px;
+-    padding: 20px;
+-    text-align: center; /*Centre le contenu horizontalement*/
+- }
+-    
+-.inscription-reussie {
+-    background-color: rgba(0, 0, 0, 0.6);
+-    color: white;
+-    padding: 10px;
+-    margin-top: 100px;
+-    margin-left: 100px;
+-    margin-right: 100px;
+-    text-align: center; /* Centre le contenu horizontalement */
+-}
+-
+-.inscription-reussie_fond {
+-    background-image: url('../images/Connexion.webp');
+-}
+-
+-.Connexion_Reussie {
+-    color: white;
+-    background-color: black;
+-    padding: 10px;
+-    margin-top: 100px;
+-    margin-left: 100px;
+-    margin-right: 100px;
+-    text-align: center; /* Centre le contenu horizontalement */
+-}
+-
+-.status-message {
+-    margin: 0; /* Supprime les marges par défaut */
+-    font-weight: bold; /* Texte en gras */
+-}
+-
+-
+-/* Page contact */
+-
+-.contact_fond {
+-    background-image: url('../images/Magicien.png'); 
+-    background-size: cover; 
+-    background-position: center ; 
+-    min-height: 100vh;
+-    height: auto;
+-}
+-
+-@media (max-width: 600px) {
+-    .contact-fond {
+-        background-image: url('../images/inscription_image_responsive.png'); /* Change l'image de fond pour les petits écrans */
+-    }
+-}
+-
+-.container {
+-    margin: 0;
+-    padding: 16px 0;
+-    width: 100%; /* Prend toute la largeur disponible */
+-    height: auto;
+-    min-height: 0;
+-    flex: 1;
+-    display: flex;
+-    align-items: center;
+-    justify-content: space-evenly; /* Espace égal entre les éléments */
+-}
+-
+-.contact-left {
+-    display: flex;
+-    flex-direction: column;
+-    align-items: flex-start;
+-    gap: 12px;
+-    width: calc(100% - 32px);
+-    max-width: 500px;
+-}
+-
+-.contact-left-title {
+-    font-weight: 600;
+-    font-size: 24px;
+-    background-color: black;
+-    padding: 12px;
+-    border-radius: 20px;
+-}
+-
+-.contact-left-title h2 {
+-    font-size: 1.25rem;
+-    margin: 0 0 8px;
+-}
+-
+-.contact-left-title hr {
+-    border: none;
+-    width: 120px;
+-    height: 5px;
+-    margin: 0;
+-    background-color: #a363aa;
+-    border-radius: 10px;
+-}
+-
+-.contact-inputs {
+-    width: 100%; /* Prend toute la largeur disponible */
+-    height: 42px;
+-    border: none;
+-    outline: none;
+-    padding: 8px 16px;
+-    font-weight: 500;
+-    color: #665;
+-    border-radius: 50px;
+-}
+-
+-.contact-inputs:focus {
+-    border: 2px solid #ff994f !important; /* Bordure orange en focus */
+-}
+-
+-.contact-inputs::placeholder {
+-    color: #a9a9a9; /* Couleur des placeholders */
+-}
+-
+-.contact-left textarea {
+-    height: 96px;
+-    padding: 8px 16px;
+-    border-radius: 10px;
+-    width: 100%; /* Assure une largeur cohérente */
+-}
+-
+-.contact-left button {
+-    cursor: pointer; /* Change le curseur en pointeur */
+-    background-color: #a363aa;
+-    color: white;
+-    border: none;
+-    padding: 8px 16px;
+-    border-radius: 20px;
+-    font-weight: 600;
+-}
+-
+-
+-.main {
+-    position: relative;
+-    display: flex;
+-    flex-direction: column;
+-    background-color: #240046;
+-    max-height: 420px;
+-    overflow: hidden;
+-    border-radius: 12px;
+-    box-shadow: 7px 7px 10px 3px #24004628;
+-    width: 100%;
+-    max-width: 500px;
+-    margin: 50px auto;
+-}
+-
+-.reservation_fond{
+-    background-image: url('../images/inscription.png');
+-    
+-}
+-.reservation-container {
+-    display: flex;
+-    justify-content: center;
+-    align-items: center;
+-    height: 100vh; /* Utilise toute la hauteur de la fenêtre */
+-    flex-direction: column; /* Aligne le contenu verticalement */
+-}
+-
+-.reservation-form {
+-    background-color: rgba(0, 0, 0, 0.6);
+-    color: white;
+-    padding: 20px;
+-    border-radius: 10px;
+-    max-width: 500px;
+-    text-align: center;
+-    font-size: 1.2em;
+-    margin-top: 20px; /* Espacement par rapport au header */
+-    margin-left: 100px;
+-    margin-right: 100px;
+-    text-align: center; /*Centre le contenu horizontalement*/
+-
+-
+-}
+-
+-.reservation-form label,
+-.reservation-form input,
+-.reservation-form select,
+-.reservation-form button {
+-    margin-bottom: 10px;
+-}
+-
+-.error-msg {
+-    color: red;
+-    text-align: center;
+-}
+-
+-.success-msg {
+-    color: green;
+-    text-align: center;
+-}
+-- 
+2.43.0
+
