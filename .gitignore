@@ -1,0 +1,6 @@
+# Base locale et fichiers des membres
+data/
+public/uploads/
+
+# Outils de développement (ne pas déployer)
+public/dev/

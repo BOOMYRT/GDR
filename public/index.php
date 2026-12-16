@@ -9,16 +9,13 @@ $estConnecte = isset($_SESSION['connexion_success']) && $_SESSION['connexion_suc
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <title>Guilde Des Rôlistes</title>
 </head>
 <body>
     
-    <section class="navbar">
-        <!-- Inclusion du fichier Navbar.php -->
-        <?php include '../include/navbar.php'; ?>
-    </section>
+    <?php include __DIR__ . '/../include/header.php'; ?>
         
     <div class="page_accueil">
         <div class="page_accueil_content">
@@ -27,7 +24,7 @@ $estConnecte = isset($_SESSION['connexion_success']) && $_SESSION['connexion_suc
                 <div class="les_boutons">
                     <button type="button" id="voir-plus">Voir plus</button>
                     <?php if (!$estConnecte) : ?>
-                        <a href="./Pages/Connexion.php" class="button-link">Se connecter</a>
+                        <a href="/Connexion.php" class="button-link">Se connecter</a>
                     <?php endif; ?>
                 </div>
         </div>
@@ -43,7 +40,7 @@ $estConnecte = isset($_SESSION['connexion_success']) && $_SESSION['connexion_suc
 
     <div id="next-section"></div>
 
-    <script src="scriptindex.js"></script>
+    <script src="/js/scriptindex.js"></script>
     <div class="spacer"></div>
 
  

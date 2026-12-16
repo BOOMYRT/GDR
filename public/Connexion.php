@@ -2,7 +2,7 @@
 session_start();
 
 if (isset($_SESSION["connexion_success"]) && $_SESSION["connexion_success"] === true) {
-    header("Location: ./../index.php");
+    header("Location: /index.php");
     exit();
 }
 
@@ -20,7 +20,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $error_msg = "Veuillez saisir votre adresse e-mail et votre mot de passe.";
     } else {
         try {
-            require_once __DIR__ . "/Conn_DB.php";
+            require_once __DIR__ . '/../dev/Conn_DB.php';
 
             $stmt = $conn->prepare(
                 "SELECT id, nom_complet, username, email, password_hash, role FROM comptes WHERE email = ? LIMIT 1"
@@ -41,7 +41,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 $stmt->close();
                 $conn->close();
-                header("Location: ./../index.php");
+                header("Location: /index.php");
                 exit();
             }
 
@@ -66,7 +66,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion</title>
-    <link rel="stylesheet" href="./../css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <style>
         .error-message {
             color: red;
@@ -75,9 +76,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </style>
 </head>
 <body class="Connexion_fond">
-    <section class="top-page">
-        <?php include "header.php"; ?>
-    </section>
+    <?php include __DIR__ . '/../include/header.php'; ?>
 
     <section class="connexion">
         <h2>Connexion</h2>

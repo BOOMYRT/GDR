@@ -8,7 +8,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST"
     || !is_string($_POST["email"])
     || !is_string($_POST["password"])) {
     $_SESSION["error_message"] = "Veuillez remplir tous les champs.";
-    header("Location: Inscription.php");
+    header("Location: /Inscription.php");
     exit();
 }
 
@@ -19,12 +19,12 @@ $password = $_POST["password"];
 
 if ($nomComplet === "" || $username === "" || $password === "" || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $_SESSION["error_message"] = "Veuillez saisir des informations valides.";
-    header("Location: Inscription.php");
+    header("Location: /Inscription.php");
     exit();
 }
 
 try {
-    require_once __DIR__ . "/Conn_DB.php";
+    require_once __DIR__ . '/../dev/Conn_DB.php';
 
     $passwordHash = password_hash($password, PASSWORD_DEFAULT);
     $role = "joueur";
@@ -45,7 +45,7 @@ try {
 
     $stmt->close();
     $conn->close();
-    header("Location: Inscription_reussie.php");
+    header("Location: /Inscription_reussie.php");
     exit();
 } catch (mysqli_sql_exception $e) {
     error_log("Inscription database error: " . $e->getMessage());
@@ -57,7 +57,7 @@ try {
         $conn->close();
     }
 
-    header("Location: Inscription.php");
+    header("Location: /Inscription.php");
     exit();
 }
 ?>

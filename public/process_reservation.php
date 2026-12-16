@@ -12,7 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $guests = $_POST["guests"];
 
         // Connexion à la base de données
-        include_once "Conn_db.php";
+        include_once __DIR__ . '/../dev/Conn_DB.php';
 
         // Vérification de la disponibilité du créneau
         $query = "SELECT available FROM slots WHERE id = ?";
@@ -74,6 +74,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 
 // Rediriger vers la page de réservation avec un message de confirmation ou d'erreur
-header("Location: reservations.php");
+header("Location: /reservations.php");
 exit(); // Assure que le script se termine après la redirection
 ?>

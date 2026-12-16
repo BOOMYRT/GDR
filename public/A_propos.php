@@ -3,16 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <title>Qui sommes nous ?</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body class="quisommesnous_fond">
     
-        <section class="navbar">
-            <!-- Inclusion du fichier Navbar.php -->
-            <?php include 'navbar.php'; ?>
-        </section>
+    <?php include __DIR__ . '/../include/header.php'; ?>
 
     <section class="Accueil bodysection" id="accueil">
         <a class="scroll-down" href="#footer">Scroll <i class="fa-solid fa-arrow-down"></i></a>

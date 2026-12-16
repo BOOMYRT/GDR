@@ -10,15 +10,13 @@ if (session_status() == PHP_SESSION_NONE) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inscription</title>
-    <link rel="stylesheet" href="./../css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body class="inscription_fond">
 
-    <section class="top-page">
-        <!-- Inclusion du fichier header.php -->
-        <?php include 'header.php'; ?>
-    </section>
+    <?php include __DIR__ . '/../include/header.php'; ?>
 
     <section class="inscription">
         <!-- Formulaire d'inscription -->
@@ -35,7 +33,7 @@ if (session_status() == PHP_SESSION_NONE) {
         }
         ?>
 
-        <form action="process_inscription.php" method="POST">
+        <form action="/process_inscription.php" method="POST">
             <label for="Nom_complet">Nom Complet :</label><br>
             <input type="text" id="Nom_complet" name="Nom_complet" placeholder="Entrez votre nom complet" required><br>
             <label for="username">Nom d'utilisateur :</label><br>

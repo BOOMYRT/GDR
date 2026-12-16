@@ -4,14 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inscription Réussie</title>
-    <link rel="stylesheet" href="./../css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
 
-    <section class="top-page">
-        <!-- Inclusion du fichier header.php -->
-        <?php include 'header.php'; ?>
-    </section>
+    <?php include __DIR__ . '/../include/header.php'; ?>
 
     <section class="inscription-reussie">
         <h2>Inscription Réussie</h2>

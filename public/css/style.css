@@ -121,7 +121,7 @@ input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
     }
 }
 
-/* Nouvelle navbar (Pages/navbar.php) */
+/* Navbar (include/header.php) */
 
 .nav-principale {
     width: 100%;

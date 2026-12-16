@@ -3,17 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <title>Séances</title>
-    <script src="scriptseances.js"></script>
-    <link rel="stylesheet" href="css/style.css">
+    <script src="/js/scriptseances.js"></script>
+    <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body class="seance_fond">
 
-    <section class="navbar">
-        <!-- Inclusion du fichier Navbar.php -->
-        <?php include 'navbar.php'; ?>
-    </section>
+    <?php include __DIR__ . '/../include/header.php'; ?>
     
     <section class="bodysection" id="accueil">
         <a class="scroll-down" href="#footer">Scroll <i class="fa-solid fa-arrow-down"></i></a>

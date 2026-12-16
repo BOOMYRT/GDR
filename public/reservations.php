@@ -1,6 +1,6 @@
 <?php
 session_start();
-include_once "Conn_db.php";
+include_once __DIR__ . '/../dev/Conn_DB.php';
 
 // Vérification de la connexion à la base de données
 if ($conn->connect_error) {
@@ -36,12 +36,10 @@ $conn->close();
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Réservations</title>
-        <link rel="stylesheet" href="./../css/style.css"> 
+        <link rel="stylesheet" href="/css/style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"> 
 
-        <section class="top-page">
-            <!-- Inclusion du fichier header.php -->
-            <?php include 'header.php'; ?>
-        </section>
+    <?php include __DIR__ . '/../include/header.php'; ?>
 
     </head>
 
@@ -50,7 +48,7 @@ $conn->close();
             <section class="reservation">
                 <h2>Réserver un créneau</h2>
                 <?php if (!empty($time_slots)) : ?>
-                    <form action="process_reservation.php" method="POST" class="reservation-form">
+                    <form action="/process_reservation.php" method="POST" class="reservation-form">
                         <label for="email">Email:</label>
                         <input type="email" id="email" name="email" required><br>
 
