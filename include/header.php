@@ -25,7 +25,7 @@ $navPagesCompte = ['/Connexion.php', '/Inscription.php', '/Inscription_reussie.p
 <header class="header">
 <nav class="navbar nav-principale" aria-label="Navigation principale">
     <a href="/index.php" class="logo-link">
-        <img src="/images/Logo_sans_fond.png" alt="Logo de la Guilde des Rôlistes" class="logo">
+        <img src="/images/gdr_logo.jpg" alt="Logo de la Guilde des Rôlistes" class="logo">
     </a>
 
     <button class="nav-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
