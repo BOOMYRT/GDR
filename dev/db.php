@@ -11,7 +11,7 @@ $dbFile = $dossierData . '/gdr.sqlite';
 
 // Version de la structure : à augmenter à chaque changement de tables.
 // Si gdr.sqlite est d'une ancienne version, il est recréé automatiquement.
-const VERSION_SCHEMA = 5;
+const VERSION_SCHEMA = 6;
 
 if (file_exists($dbFile)) {
     $version = (int)(new PDO('sqlite:' . $dbFile))->query('PRAGMA user_version')->fetchColumn();
@@ -65,6 +65,35 @@ if ($premiereFois) {
             created_at  TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
             PRIMARY KEY (compte_id, homebrew_id)
         );
+
+        -- Parties proposées par les MJ
+        CREATE TABLE parties (
+            id          INTEGER PRIMARY KEY AUTOINCREMENT,
+            mj_id       INTEGER NOT NULL REFERENCES comptes(id) ON DELETE CASCADE,
+            titre       TEXT NOT NULL,
+            description TEXT NOT NULL,
+            jeu         TEXT NOT NULL,                       -- système joué (D&D 5e, COF…)
+            homebrew_id INTEGER REFERENCES homebrews(id) ON DELETE SET NULL, -- création du Cellier utilisée
+            format      TEXT NOT NULL CHECK (format IN ('presentiel', 'en_ligne')),
+            lieu        TEXT,                                -- adresse ou plateforme (Discord, Roll20…)
+            niveau      TEXT NOT NULL DEFAULT 'tous' CHECK (niveau IN ('debutant', 'tous', 'confirme')),
+            debut       TEXT NOT NULL,                       -- 'AAAA-MM-JJ HH:MM:SS'
+            duree_min   INTEGER NOT NULL CHECK (duree_min BETWEEN 30 AND 720),
+            places      INTEGER NOT NULL CHECK (places BETWEEN 1 AND 12),
+            prix_cents  INTEGER NOT NULL DEFAULT 0 CHECK (prix_cents >= 0), -- prix par joueur, en centimes
+            statut      TEXT NOT NULL DEFAULT 'ouverte' CHECK (statut IN ('ouverte', 'annulee')),
+            created_at  TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
+        CREATE INDEX idx_parties_debut ON parties(debut);
+
+        -- Joueurs inscrits à une partie
+        CREATE TABLE parties_inscriptions (
+            partie_id  INTEGER NOT NULL REFERENCES parties(id) ON DELETE CASCADE,
+            compte_id  INTEGER NOT NULL REFERENCES comptes(id) ON DELETE CASCADE,
+            paiement   TEXT NOT NULL DEFAULT 'non_requis' CHECK (paiement IN ('non_requis', 'en_attente', 'paye', 'rembourse')), -- pour la monétisation
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (partie_id, compte_id)
+        );
     ");
 
     // Utilisateurs de test (mot de passe : test1234)
@@ -114,6 +143,30 @@ if ($premiereFois) {
     }
     $pdo->exec('UPDATE homebrews SET likes = (SELECT COUNT(*) FROM homebrew_likes WHERE homebrew_id = homebrews.id)');
 
+    // Parties d'exemple, datées par rapport à aujourd'hui
+    $quand = fn(string $rel) => date('Y-m-d H:i:00', strtotime($rel));
+    $p = $pdo->prepare('INSERT INTO parties
+        (mj_id, titre, description, jeu, homebrew_id, format, lieu, niveau, debut, duree_min, places, prix_cents, statut)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+    $parties = [
+        [2, 'La Taverne du Pendu', "Une initiation au jeu de rôle : une enquête dans une taverne où chacun cache quelque chose. Personnages prétirés, aucune connaissance requise.",
+         'Chroniques Oubliées Fantasy', null, 'presentiel', 'Le Cellier, Aix-les-Bains', 'debutant', $quand('saturday this week 14:30'), 240, 5, 3000, 'ouverte'],
+        [3, 'Les charlatans de Miryi', "Première année à la Miryi Academy. Votre magie est fausse, vos professeurs aussi. Tenez jusqu'aux examens sans vous faire démasquer.",
+         'Donjons et Dragons 5e', 4, 'en_ligne', 'Discord + Foundry VTT', 'tous', $quand('+3 days 20:30'), 180, 4, 1500, 'ouverte'],
+        [1, 'Niveau 0 : le couloir jaune', "One-shot d'horreur dans les Backrooms. Ambiance oppressante, mécaniques de lucidité, survie non garantie.",
+         'Dans les Backrooms', 3, 'presentiel', 'Le Cellier, Aix-les-Bains', 'confirme', $quand('sunday next week 14:30'), 240, 4, 3000, 'ouverte'],
+        [2, 'Prophétie express', "Un scénario court pour découvrir les règles de prophéties : un client, une vision funeste, deux heures pour la contrer.",
+         'Chroniques Oubliées Contemporain', 5, 'en_ligne', 'Discord', 'tous', $quand('+10 days 19:00'), 120, 3, 0, 'ouverte'],
+        [3, 'Partie annulée', "Exemple de partie annulée : elle ne doit pas apparaître dans la liste.", 'Donjons et Dragons 5e', null,
+         'en_ligne', 'Discord', 'tous', $quand('+5 days 20:00'), 180, 4, 1500, 'annulee'],
+        [1, 'Partie passée', "Exemple de partie terminée : visible seulement dans « Mes parties ».", 'Chroniques Oubliées Fantasy', null,
+         'presentiel', 'Le Cellier, Aix-les-Bains', 'tous', $quand('-7 days 14:30'), 240, 5, 3000, 'ouverte'],
+    ];
+    foreach ($parties as $partie) { $p->execute($partie); }
+
+    $i = $pdo->prepare('INSERT INTO parties_inscriptions (partie_id, compte_id) VALUES (?, ?)');
+    foreach ([[1, 1], [1, 3], [2, 1], [2, 2], [3, 2], [3, 3], [6, 2], [6, 3]] as $insc) { $i->execute($insc); }
+
     $pdo->exec('PRAGMA user_version = ' . VERSION_SCHEMA);
 }
 
@@ -131,6 +184,26 @@ function enLocal(): bool {
 function compteConnecte(): ?int {
     if (!empty($_SESSION['user_id'])) { return (int)$_SESSION['user_id']; }
     return enLocal() ? 1 : null;
+}
+
+// Prix en centimes -> « 15,00 € » ou « Gratuit »
+function prixLisible(int $cents): string {
+    return $cents === 0 ? 'Gratuit' : number_format($cents / 100, 2, ',', ' ') . ' €';
+}
+
+// Date SQL -> « samedi 20 décembre à 14h30 »
+function dateLisible(string $sql): string {
+    $jours = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+    $mois  = ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    $t = strtotime($sql);
+    $annee = date('Y', $t) !== date('Y') ? ' ' . date('Y', $t) : '';
+    return $jours[date('w', $t)] . ' ' . date('j', $t) . ' ' . $mois[(int)date('n', $t)] . $annee . ' à ' . date('G\hi', $t);
+}
+
+// 150 -> « 2 h 30 »
+function dureeLisible(int $minutes): string {
+    $h = intdiv($minutes, 60); $m = $minutes % 60;
+    return ($h ? $h . ' h' : '') . ($m ? ($h ? ' ' : '') . str_pad($m, 2, '0', STR_PAD_LEFT) . ($h ? '' : ' min') : '');
 }
 
 function jetonCsrf(): string {

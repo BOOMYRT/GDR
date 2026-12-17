@@ -917,6 +917,152 @@ button:hover {
 .comptes-test tr.actuel { background-color: rgba(163, 99, 170, 0.3); }
 .comptes-test button { padding: 6px 14px; font-size: 13px; }
 
+/* Parties (seances.php, creer_partie.php) */
+
+.parties-liste {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-left: 30px;
+}
+
+.partie-carte {
+    display: flex;
+    align-items: stretch;
+    background-color: #333;
+    border-radius: 20px;
+    overflow: hidden;
+    color: white;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.partie-carte:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+.partie-carte.terminee { opacity: 0.6; }
+
+.partie-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 100px;
+    padding: 16px;
+    background-color: #a363aa;
+}
+
+.partie-jour  { font-size: 2.2rem; line-height: 1; }
+.partie-mois  { font-size: 1rem; text-transform: uppercase; }
+.partie-heure { font-size: 0.9rem; margin-top: 6px; }
+
+.partie-contenu {
+    flex: 1;
+    padding: 16px 20px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75), rgba(255, 5, 5, 0.75));
+}
+
+.partie-contenu h2 { font-size: 1.4rem; margin-bottom: 4px; }
+.partie-contenu p  { margin-bottom: 8px; }
+.partie-sous-titre { font-size: 0.9rem; color: #ede6e6; }
+
+.partie-cote {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 120px;
+    padding: 16px;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.partie-prix { font-size: 1.2rem; }
+
+.partie-dispo {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    background-color: #009688;
+}
+
+.partie-dispo.complet { background-color: #c0392b; }
+
+.badge-format  { background-color: #a363aa; }
+.badge-niveau  { background-color: #009688; }
+.badge-annulee { background-color: #c0392b; }
+.badge-passee  { background-color: #555; }
+
+.partie-infos {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px 24px;
+    margin-bottom: 24px;
+    color: white;
+}
+
+.partie-infos i { width: 20px; color: #a363aa; }
+.partie-infos a { color: #ede6e6; }
+
+.partie-places { margin-bottom: 24px; }
+.partie-places p { margin-bottom: 8px; }
+
+.partie-places-barre {
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.partie-places-barre span {
+    display: block;
+    height: 100%;
+    background-color: #a363aa;
+}
+
+.partie-joueurs { font-size: 0.9rem; color: #ede6e6; }
+
+.partie-action button { border-color: #a363aa; }
+.partie-action .partie-inscrire { background-color: #a363aa; }
+.partie-action .partie-inscrire:hover { background-color: #412444; }
+
+.partie-form-ligne {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.partie-form-ligne > div {
+    flex: 1 1 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cellier-form select,
+.cellier-form input[type="number"],
+.cellier-form input[type="date"],
+.cellier-form input[type="time"] {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+@media (max-width: 700px) {
+    .parties-liste { margin-left: 0; }
+    .partie-carte { flex-wrap: wrap; }
+    .partie-date { flex-direction: row; gap: 8px; min-width: 100%; padding: 10px; }
+    .partie-jour { font-size: 1.4rem; }
+    .partie-heure { margin-top: 0; }
+    .partie-cote { flex-direction: row; min-width: 100%; padding: 10px; }
+}
+
 /* Page séances */
 
 

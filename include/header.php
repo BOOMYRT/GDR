@@ -15,7 +15,7 @@ $navConnecte     = !empty($_SESSION['user_id']);
 // les suivants rendent aussi le lien « actif »)
 $navLiens = [
     'Accueil'     => ['/index.php'],
-    'Parties'     => ['/seances.php', '/reservations.php'],
+    'Parties'     => ['/seances.php', '/creer_partie.php', '/reservations.php'],
     'Le Cellier'  => ['/jeux.php', '/deposer_homebrew.php'],
     'Entreprises' => ['/entreprises.php'],
     'Contact'     => ['/contact.php'],
@@ -52,7 +52,7 @@ $navPagesCompte = ['/Connexion.php', '/Inscription.php', '/Inscription_reussie.p
                 </button>
                 <ul class="nav-compte-menu">
                     <li><a href="/jeux.php?auteur=moi"><i class="fa-solid fa-scroll"></i> Mes créations</a></li>
-                    <li><a href="/reservations.php"><i class="fa-solid fa-dice-d20"></i> Mes parties</a></li>
+                    <li><a href="/seances.php?mes=1#parties"><i class="fa-solid fa-dice-d20"></i> Mes parties</a></li>
                     <li><a href="/Deconnexion.php"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a></li>
                 </ul>
             <?php else: ?>
