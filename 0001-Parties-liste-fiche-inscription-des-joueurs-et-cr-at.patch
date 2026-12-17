@@ -1,0 +1,903 @@
+From 45071d9e9c30d0a393003633baef45d554ec239d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 17 Dec 2026 15:01:58 +0100
+Subject: [PATCH] =?UTF-8?q?Parties=20:=20liste,=20fiche,=20inscription=20d?=
+ =?UTF-8?q?es=20joueurs=20et=20cr=C3=A9ation=20par=20les=20MJ?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ dev/db.php                  |  75 +++++++-
+ include/header.php          |   4 +-
+ public/creer_partie.php     | 163 +++++++++++++++++
+ public/css/style.css        | 146 +++++++++++++++
+ public/seances.php          | 354 ++++++++++++++++++++++++++++++++----
+ sql/script_init_parties.sql |  36 ++++
+ 6 files changed, 741 insertions(+), 37 deletions(-)
+ create mode 100644 public/creer_partie.php
+ create mode 100644 sql/script_init_parties.sql
+
+diff --git a/dev/db.php b/dev/db.php
+index 74178f0..865ba85 100644
+--- a/dev/db.php
++++ b/dev/db.php
+@@ -11,7 +11,7 @@ $dbFile = $dossierData . '/gdr.sqlite';
+ 
+ // Version de la structure : à augmenter à chaque changement de tables.
+ // Si gdr.sqlite est d'une ancienne version, il est recréé automatiquement.
+-const VERSION_SCHEMA = 5;
++const VERSION_SCHEMA = 6;
+ 
+ if (file_exists($dbFile)) {
+     $version = (int)(new PDO('sqlite:' . $dbFile))->query('PRAGMA user_version')->fetchColumn();
+@@ -65,6 +65,35 @@ if ($premiereFois) {
+             created_at  TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+             PRIMARY KEY (compte_id, homebrew_id)
+         );
++
++        -- Parties proposées par les MJ
++        CREATE TABLE parties (
++            id          INTEGER PRIMARY KEY AUTOINCREMENT,
++            mj_id       INTEGER NOT NULL REFERENCES comptes(id) ON DELETE CASCADE,
++            titre       TEXT NOT NULL,
++            description TEXT NOT NULL,
++            jeu         TEXT NOT NULL,                       -- système joué (D&D 5e, COF…)
++            homebrew_id INTEGER REFERENCES homebrews(id) ON DELETE SET NULL, -- création du Cellier utilisée
++            format      TEXT NOT NULL CHECK (format IN ('presentiel', 'en_ligne')),
++            lieu        TEXT,                                -- adresse ou plateforme (Discord, Roll20…)
++            niveau      TEXT NOT NULL DEFAULT 'tous' CHECK (niveau IN ('debutant', 'tous', 'confirme')),
++            debut       TEXT NOT NULL,                       -- 'AAAA-MM-JJ HH:MM:SS'
++            duree_min   INTEGER NOT NULL CHECK (duree_min BETWEEN 30 AND 720),
++            places      INTEGER NOT NULL CHECK (places BETWEEN 1 AND 12),
++            prix_cents  INTEGER NOT NULL DEFAULT 0 CHECK (prix_cents >= 0), -- prix par joueur, en centimes
++            statut      TEXT NOT NULL DEFAULT 'ouverte' CHECK (statut IN ('ouverte', 'annulee')),
++            created_at  TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
++        );
++        CREATE INDEX idx_parties_debut ON parties(debut);
++
++        -- Joueurs inscrits à une partie
++        CREATE TABLE parties_inscriptions (
++            partie_id  INTEGER NOT NULL REFERENCES parties(id) ON DELETE CASCADE,
++            compte_id  INTEGER NOT NULL REFERENCES comptes(id) ON DELETE CASCADE,
++            paiement   TEXT NOT NULL DEFAULT 'non_requis' CHECK (paiement IN ('non_requis', 'en_attente', 'paye', 'rembourse')), -- pour la monétisation
++            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
++            PRIMARY KEY (partie_id, compte_id)
++        );
+     ");
+ 
+     // Utilisateurs de test (mot de passe : test1234)
+@@ -114,6 +143,30 @@ if ($premiereFois) {
+     }
+     $pdo->exec('UPDATE homebrews SET likes = (SELECT COUNT(*) FROM homebrew_likes WHERE homebrew_id = homebrews.id)');
+ 
++    // Parties d'exemple, datées par rapport à aujourd'hui
++    $quand = fn(string $rel) => date('Y-m-d H:i:00', strtotime($rel));
++    $p = $pdo->prepare('INSERT INTO parties
++        (mj_id, titre, description, jeu, homebrew_id, format, lieu, niveau, debut, duree_min, places, prix_cents, statut)
++        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
++    $parties = [
++        [2, 'La Taverne du Pendu', "Une initiation au jeu de rôle : une enquête dans une taverne où chacun cache quelque chose. Personnages prétirés, aucune connaissance requise.",
++         'Chroniques Oubliées Fantasy', null, 'presentiel', 'Le Cellier, Aix-les-Bains', 'debutant', $quand('saturday this week 14:30'), 240, 5, 3000, 'ouverte'],
++        [3, 'Les charlatans de Miryi', "Première année à la Miryi Academy. Votre magie est fausse, vos professeurs aussi. Tenez jusqu'aux examens sans vous faire démasquer.",
++         'Donjons et Dragons 5e', 4, 'en_ligne', 'Discord + Foundry VTT', 'tous', $quand('+3 days 20:30'), 180, 4, 1500, 'ouverte'],
++        [1, 'Niveau 0 : le couloir jaune', "One-shot d'horreur dans les Backrooms. Ambiance oppressante, mécaniques de lucidité, survie non garantie.",
++         'Dans les Backrooms', 3, 'presentiel', 'Le Cellier, Aix-les-Bains', 'confirme', $quand('sunday next week 14:30'), 240, 4, 3000, 'ouverte'],
++        [2, 'Prophétie express', "Un scénario court pour découvrir les règles de prophéties : un client, une vision funeste, deux heures pour la contrer.",
++         'Chroniques Oubliées Contemporain', 5, 'en_ligne', 'Discord', 'tous', $quand('+10 days 19:00'), 120, 3, 0, 'ouverte'],
++        [3, 'Partie annulée', "Exemple de partie annulée : elle ne doit pas apparaître dans la liste.", 'Donjons et Dragons 5e', null,
++         'en_ligne', 'Discord', 'tous', $quand('+5 days 20:00'), 180, 4, 1500, 'annulee'],
++        [1, 'Partie passée', "Exemple de partie terminée : visible seulement dans « Mes parties ».", 'Chroniques Oubliées Fantasy', null,
++         'presentiel', 'Le Cellier, Aix-les-Bains', 'tous', $quand('-7 days 14:30'), 240, 5, 3000, 'ouverte'],
++    ];
++    foreach ($parties as $partie) { $p->execute($partie); }
++
++    $i = $pdo->prepare('INSERT INTO parties_inscriptions (partie_id, compte_id) VALUES (?, ?)');
++    foreach ([[1, 1], [1, 3], [2, 1], [2, 2], [3, 2], [3, 3], [6, 2], [6, 3]] as $insc) { $i->execute($insc); }
++
+     $pdo->exec('PRAGMA user_version = ' . VERSION_SCHEMA);
+ }
+ 
+@@ -133,6 +186,26 @@ function compteConnecte(): ?int {
+     return enLocal() ? 1 : null;
+ }
+ 
++// Prix en centimes -> « 15,00 € » ou « Gratuit »
++function prixLisible(int $cents): string {
++    return $cents === 0 ? 'Gratuit' : number_format($cents / 100, 2, ',', ' ') . ' €';
++}
++
++// Date SQL -> « samedi 20 décembre à 14h30 »
++function dateLisible(string $sql): string {
++    $jours = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
++    $mois  = ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
++    $t = strtotime($sql);
++    $annee = date('Y', $t) !== date('Y') ? ' ' . date('Y', $t) : '';
++    return $jours[date('w', $t)] . ' ' . date('j', $t) . ' ' . $mois[(int)date('n', $t)] . $annee . ' à ' . date('G\hi', $t);
++}
++
++// 150 -> « 2 h 30 »
++function dureeLisible(int $minutes): string {
++    $h = intdiv($minutes, 60); $m = $minutes % 60;
++    return ($h ? $h . ' h' : '') . ($m ? ($h ? ' ' : '') . str_pad($m, 2, '0', STR_PAD_LEFT) . ($h ? '' : ' min') : '');
++}
++
+ function jetonCsrf(): string {
+     if (empty($_SESSION['csrf'])) { $_SESSION['csrf'] = bin2hex(random_bytes(16)); }
+     return $_SESSION['csrf'];
+diff --git a/include/header.php b/include/header.php
+index 8228405..e4f44c6 100644
+--- a/include/header.php
++++ b/include/header.php
+@@ -15,7 +15,7 @@ $navConnecte     = !empty($_SESSION['user_id']);
+ // les suivants rendent aussi le lien « actif »)
+ $navLiens = [
+     'Accueil'     => ['/index.php'],
+-    'Parties'     => ['/seances.php', '/reservations.php'],
++    'Parties'     => ['/seances.php', '/creer_partie.php', '/reservations.php'],
+     'Le Cellier'  => ['/jeux.php', '/deposer_homebrew.php'],
+     'Entreprises' => ['/entreprises.php'],
+     'Contact'     => ['/contact.php'],
+@@ -52,7 +52,7 @@ $navPagesCompte = ['/Connexion.php', '/Inscription.php', '/Inscription_reussie.p
+                 </button>
+                 <ul class="nav-compte-menu">
+                     <li><a href="/jeux.php?auteur=moi"><i class="fa-solid fa-scroll"></i> Mes créations</a></li>
+-                    <li><a href="/reservations.php"><i class="fa-solid fa-dice-d20"></i> Mes parties</a></li>
++                    <li><a href="/seances.php?mes=1#parties"><i class="fa-solid fa-dice-d20"></i> Mes parties</a></li>
+                     <li><a href="/Deconnexion.php"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a></li>
+                 </ul>
+             <?php else: ?>
+diff --git a/public/creer_partie.php b/public/creer_partie.php
+new file mode 100644
+index 0000000..fde38c4
+--- /dev/null
++++ b/public/creer_partie.php
+@@ -0,0 +1,163 @@
++<?php
++// ---------------------------------------------------------------
++// Parties : un MJ propose une nouvelle partie
++// ---------------------------------------------------------------
++require_once __DIR__ . '/../dev/db.php'; // ouvre aussi la session
++
++function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
++
++$compteId = compteConnecte();
++$niveaux  = ['debutant' => 'Débutants bienvenus', 'tous' => 'Tous niveaux', 'confirme' => 'Joueurs confirmés'];
++
++// Créations publiées du Cellier, pour lier un univers à la partie
++$homebrews = $pdo->query("SELECT id, titre FROM homebrews WHERE statut = 'publie' ORDER BY titre")->fetchAll(PDO::FETCH_ASSOC);
++$homebrewIds = array_map('intval', array_column($homebrews, 'id'));
++
++$v = ['titre' => '', 'description' => '', 'jeu' => '', 'homebrew_id' => '', 'format' => 'presentiel', 'lieu' => '',
++      'niveau' => 'tous', 'date' => '', 'heure' => '14:30', 'duree' => '240', 'places' => '4', 'prix' => '0'];
++$erreurs = [];
++
++if ($compteId && $_SERVER['REQUEST_METHOD'] === 'POST') {
++    foreach ($v as $k => $_) { $v[$k] = trim($_POST[$k] ?? ''); }
++
++    if (!hash_equals(jetonCsrf(), $_POST['csrf'] ?? ''))                   { $erreurs[] = 'Session expirée, merci de réessayer.'; }
++    if (mb_strlen($v['titre']) < 3 || mb_strlen($v['titre']) > 120)       { $erreurs[] = 'Le titre doit faire entre 3 et 120 caractères.'; }
++    if (mb_strlen($v['description']) < 20)                                 { $erreurs[] = 'Décrivez votre partie en quelques phrases (20 caractères minimum).'; }
++    if ($v['jeu'] === '' || mb_strlen($v['jeu']) > 100)                    { $erreurs[] = 'Indiquez le jeu ou le système utilisé.'; }
++    if ($v['homebrew_id'] !== '' && !in_array((int)$v['homebrew_id'], $homebrewIds, true)) { $erreurs[] = 'Création du Cellier inconnue.'; }
++    if (!in_array($v['format'], ['presentiel', 'en_ligne'], true))         { $erreurs[] = 'Choisissez un format.'; }
++    if ($v['format'] === 'presentiel' && $v['lieu'] === '')                { $erreurs[] = 'Indiquez le lieu de la partie.'; }
++    if (!isset($niveaux[$v['niveau']]))                                    { $erreurs[] = 'Choisissez un niveau.'; }
++
++    $debut = DateTime::createFromFormat('Y-m-d H:i', $v['date'] . ' ' . $v['heure']);
++    if (!$debut)                                                           { $erreurs[] = 'Date ou heure invalide.'; }
++    elseif ($debut <= new DateTime('+1 hour'))                             { $erreurs[] = 'La partie doit commencer dans plus d\'une heure.'; }
++    elseif ($debut > new DateTime('+1 year'))                              { $erreurs[] = 'La partie doit avoir lieu dans l\'année.'; }
++
++    $duree  = (int)$v['duree'];
++    $places = (int)$v['places'];
++    $prix   = (int)round((float)str_replace(',', '.', $v['prix']) * 100);
++    if ($duree < 30 || $duree > 720)   { $erreurs[] = 'La durée doit être comprise entre 30 minutes et 12 heures.'; }
++    if ($places < 1 || $places > 12)   { $erreurs[] = 'Le nombre de places doit être compris entre 1 et 12.'; }
++    if ($prix < 0 || $prix > 20000)    { $erreurs[] = 'Le prix doit être compris entre 0 et 200 €.'; }
++
++    if (!$erreurs) {
++        $pdo->prepare('INSERT INTO parties
++            (mj_id, titre, description, jeu, homebrew_id, format, lieu, niveau, debut, duree_min, places, prix_cents)
++            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
++            ->execute([$compteId, $v['titre'], $v['description'], $v['jeu'], $v['homebrew_id'] ?: null,
++                       $v['format'], $v['lieu'] ?: null, $v['niveau'], $debut->format('Y-m-d H:i:00'),
++                       $duree, $places, $prix]);
++        header('Location: /seances.php?id=' . $pdo->lastInsertId());
++        exit;
++    }
++}
++?>
++<!DOCTYPE html>
++<html lang="fr">
++<head>
++    <meta charset="UTF-8">
++    <meta name="viewport" content="width=device-width, initial-scale=1.0">
++    <title>Proposer une partie – Guilde des Rôlistes</title>
++    <link rel="stylesheet" href="/css/style.css">
++    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
++</head>
++
++<body class="seance_fond">
++
++    <?php include __DIR__ . '/../include/header.php'; ?>
++
++    <section class="bodysection">
++        <a class="cellier-retour" href="/seances.php"><i class="fa-solid fa-arrow-left"></i> Retour aux parties</a>
++
++        <div class="cellier-depot">
++            <h1><i class="fa-solid fa-hat-wizard"></i> Proposer une partie</h1>
++
++            <?php if (!$compteId): ?>
++                <p>Connectez-vous pour proposer une partie en tant que Maître du Jeu.</p>
++                <a class="cellier-btn" href="/Connexion.php">Se connecter</a>
++            <?php else: ?>
++                <p>Vous menez la table : présentez votre aventure, fixez la date et le nombre de joueurs.</p>
++
++                <?php if ($erreurs): ?>
++                    <ul class="cellier-erreurs"><?php foreach ($erreurs as $err): ?><li><?= e($err) ?></li><?php endforeach; ?></ul>
++                <?php endif; ?>
++
++                <form method="post" class="cellier-form">
++                    <input type="hidden" name="csrf" value="<?= e(jetonCsrf()) ?>">
++
++                    <label for="titre">Titre de la partie *</label>
++                    <input type="text" id="titre" name="titre" maxlength="120" required value="<?= e($v['titre']) ?>">
++
++                    <label for="description">Description * <small>(ambiance, pitch, ce que les joueurs doivent savoir)</small></label>
++                    <textarea id="description" name="description" rows="6" required><?= e($v['description']) ?></textarea>
++
++                    <label for="jeu">Jeu / système *</label>
++                    <input type="text" id="jeu" name="jeu" maxlength="100" required placeholder="ex. Donjons et Dragons 5e" value="<?= e($v['jeu']) ?>">
++
++                    <label for="homebrew_id">Création du Cellier utilisée <small>(facultatif)</small></label>
++                    <select id="homebrew_id" name="homebrew_id">
++                        <option value="">Aucune</option>
++                        <?php foreach ($homebrews as $h): ?>
++                            <option value="<?= (int)$h['id'] ?>" <?= (string)$h['id'] === $v['homebrew_id'] ? 'selected' : '' ?>><?= e($h['titre']) ?></option>
++                        <?php endforeach; ?>
++                    </select>
++
++                    <fieldset>
++                        <legend>Format *</legend>
++                        <div class="cellier-choix-type">
++                            <label><input type="radio" name="format" value="presentiel" <?= $v['format'] === 'presentiel' ? 'checked' : '' ?>><span><i class="fa-solid fa-dungeon"></i> Présentiel</span></label>
++                            <label><input type="radio" name="format" value="en_ligne" <?= $v['format'] === 'en_ligne' ? 'checked' : '' ?>><span><i class="fa-solid fa-headset"></i> En ligne</span></label>
++                        </div>
++                    </fieldset>
++
++                    <label for="lieu">Lieu ou plateforme <small>(adresse en présentiel ; Discord, Roll20… en ligne, visible seulement par les inscrits)</small></label>
++                    <input type="text" id="lieu" name="lieu" maxlength="200" value="<?= e($v['lieu']) ?>">
++
++                    <fieldset>
++                        <legend>Niveau des joueurs *</legend>
++                        <div class="cellier-choix-type">
++                            <?php foreach ($niveaux as $cle => $label): ?>
++                                <label><input type="radio" name="niveau" value="<?= $cle ?>" <?= $v['niveau'] === $cle ? 'checked' : '' ?>><span><?= e($label) ?></span></label>
++                            <?php endforeach; ?>
++                        </div>
++                    </fieldset>
++
++                    <div class="partie-form-ligne">
++                        <div>
++                            <label for="date">Date *</label>
++                            <input type="date" id="date" name="date" required min="<?= date('Y-m-d') ?>" value="<?= e($v['date']) ?>">
++                        </div>
++                        <div>
++                            <label for="heure">Heure *</label>
++                            <input type="time" id="heure" name="heure" required value="<?= e($v['heure']) ?>">
++                        </div>
++                        <div>
++                            <label for="duree">Durée *</label>
++                            <select id="duree" name="duree">
++                                <?php foreach ([60, 120, 180, 240, 300, 360, 480] as $d): ?>
++                                    <option value="<?= $d ?>" <?= (string)$d === $v['duree'] ? 'selected' : '' ?>><?= e(dureeLisible($d)) ?></option>
++                                <?php endforeach; ?>
++                            </select>
++                        </div>
++                    </div>
++
++                    <div class="partie-form-ligne">
++                        <div>
++                            <label for="places">Places joueurs *</label>
++                            <input type="number" id="places" name="places" min="1" max="12" required value="<?= e($v['places']) ?>">
++                        </div>
++                        <div>
++                            <label for="prix">Prix par joueur (€) <small>(0 = gratuit)</small></label>
++                            <input type="number" id="prix" name="prix" min="0" max="200" step="0.5" value="<?= e($v['prix']) ?>">
++                        </div>
++                    </div>
++
++                    <button type="submit"><i class="fa-solid fa-scroll"></i> Publier la partie</button>
++                </form>
++            <?php endif; ?>
++        </div>
++    </section>
++
++</body>
++</html>
+diff --git a/public/css/style.css b/public/css/style.css
+index c4ab187..84d869a 100644
+--- a/public/css/style.css
++++ b/public/css/style.css
+@@ -917,6 +917,152 @@ button:hover {
+ .comptes-test tr.actuel { background-color: rgba(163, 99, 170, 0.3); }
+ .comptes-test button { padding: 6px 14px; font-size: 13px; }
+ 
++/* Parties (seances.php, creer_partie.php) */
++
++.parties-liste {
++    display: flex;
++    flex-direction: column;
++    gap: 16px;
++    margin-left: 30px;
++}
++
++.partie-carte {
++    display: flex;
++    align-items: stretch;
++    background-color: #333;
++    border-radius: 20px;
++    overflow: hidden;
++    color: white;
++    text-decoration: none;
++    transition: transform 0.3s ease, box-shadow 0.3s ease;
++}
++
++.partie-carte:hover {
++    transform: translateY(-3px);
++    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
++}
++
++.partie-carte.terminee { opacity: 0.6; }
++
++.partie-date {
++    display: flex;
++    flex-direction: column;
++    align-items: center;
++    justify-content: center;
++    min-width: 100px;
++    padding: 16px;
++    background-color: #a363aa;
++}
++
++.partie-jour  { font-size: 2.2rem; line-height: 1; }
++.partie-mois  { font-size: 1rem; text-transform: uppercase; }
++.partie-heure { font-size: 0.9rem; margin-top: 6px; }
++
++.partie-contenu {
++    flex: 1;
++    padding: 16px 20px;
++    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75), rgba(255, 5, 5, 0.75));
++}
++
++.partie-contenu h2 { font-size: 1.4rem; margin-bottom: 4px; }
++.partie-contenu p  { margin-bottom: 8px; }
++.partie-sous-titre { font-size: 0.9rem; color: #ede6e6; }
++
++.partie-cote {
++    display: flex;
++    flex-direction: column;
++    align-items: center;
++    justify-content: center;
++    gap: 10px;
++    min-width: 120px;
++    padding: 16px;
++    background-color: rgba(0, 0, 0, 0.8);
++}
++
++.partie-prix { font-size: 1.2rem; }
++
++.partie-dispo {
++    padding: 4px 12px;
++    border-radius: 20px;
++    font-size: 0.85rem;
++    background-color: #009688;
++}
++
++.partie-dispo.complet { background-color: #c0392b; }
++
++.badge-format  { background-color: #a363aa; }
++.badge-niveau  { background-color: #009688; }
++.badge-annulee { background-color: #c0392b; }
++.badge-passee  { background-color: #555; }
++
++.partie-infos {
++    list-style: none;
++    display: grid;
++    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
++    gap: 10px 24px;
++    margin-bottom: 24px;
++    color: white;
++}
++
++.partie-infos i { width: 20px; color: #a363aa; }
++.partie-infos a { color: #ede6e6; }
++
++.partie-places { margin-bottom: 24px; }
++.partie-places p { margin-bottom: 8px; }
++
++.partie-places-barre {
++    height: 10px;
++    background-color: rgba(255, 255, 255, 0.2);
++    border-radius: 10px;
++    overflow: hidden;
++    margin-bottom: 8px;
++}
++
++.partie-places-barre span {
++    display: block;
++    height: 100%;
++    background-color: #a363aa;
++}
++
++.partie-joueurs { font-size: 0.9rem; color: #ede6e6; }
++
++.partie-action button { border-color: #a363aa; }
++.partie-action .partie-inscrire { background-color: #a363aa; }
++.partie-action .partie-inscrire:hover { background-color: #412444; }
++
++.partie-form-ligne {
++    display: flex;
++    flex-wrap: wrap;
++    gap: 16px;
++}
++
++.partie-form-ligne > div {
++    flex: 1 1 150px;
++    display: flex;
++    flex-direction: column;
++    gap: 8px;
++}
++
++.cellier-form select,
++.cellier-form input[type="number"],
++.cellier-form input[type="date"],
++.cellier-form input[type="time"] {
++    width: 100%;
++    padding: 8px;
++    border: 2px solid #ccc;
++    border-radius: 5px;
++    font-size: 1rem;
++}
++
++@media (max-width: 700px) {
++    .parties-liste { margin-left: 0; }
++    .partie-carte { flex-wrap: wrap; }
++    .partie-date { flex-direction: row; gap: 8px; min-width: 100%; padding: 10px; }
++    .partie-jour { font-size: 1.4rem; }
++    .partie-heure { margin-top: 0; }
++    .partie-cote { flex-direction: row; min-width: 100%; padding: 10px; }
++}
++
+ /* Page séances */
+ 
+ 
+diff --git a/public/seances.php b/public/seances.php
+index c91d2ca..0dc200c 100644
+--- a/public/seances.php
++++ b/public/seances.php
+@@ -1,10 +1,152 @@
+-<?php session_start(); // avant tout HTML : la navbar lit la session ?>
++<?php
++// ---------------------------------------------------------------
++// Parties : liste des parties proposées par les MJ, fiche
++// détaillée (seances.php?id=X) et inscription des joueurs
++// ---------------------------------------------------------------
++require_once __DIR__ . '/../dev/db.php'; // ouvre aussi la session
++
++function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
++
++$formats = ['presentiel' => ['label' => 'Présentiel', 'icon' => 'fa-dungeon'],
++            'en_ligne'   => ['label' => 'En ligne',   'icon' => 'fa-headset']];
++$moisCourts = ['', 'janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
++$niveaux = ['debutant' => 'Débutants bienvenus', 'tous' => 'Tous niveaux', 'confirme' => 'Joueurs confirmés'];
++
++$compteId   = compteConnecte();
++$maintenant = date('Y-m-d H:i:s');
++$message    = '';
++$erreur     = '';
++
++// ---------- Actions (inscription, désinscription, annulation) ----------
++if ($_SERVER['REQUEST_METHOD'] === 'POST') {
++    $partieId = (int)($_POST['partie_id'] ?? 0);
++    $action   = $_POST['action'] ?? '';
++
++    if (!$compteId) {
++        header('Location: /Connexion.php');
++        exit;
++    }
++    if (!hash_equals(jetonCsrf(), $_POST['csrf'] ?? '')) {
++        $erreur = 'Session expirée, merci de réessayer.';
++    } else {
++        $pdo->beginTransaction();
++        $stmt = $pdo->prepare('SELECT * FROM parties WHERE id = ?');
++        $stmt->execute([$partieId]);
++        $p = $stmt->fetch(PDO::FETCH_ASSOC);
++
++        $stmt = $pdo->prepare('SELECT COUNT(*) FROM parties_inscriptions WHERE partie_id = ?');
++        $stmt->execute([$partieId]);
++        $nbInscrits = (int)$stmt->fetchColumn();
++
++        $stmt = $pdo->prepare('SELECT 1 FROM parties_inscriptions WHERE partie_id = ? AND compte_id = ?');
++        $stmt->execute([$partieId, $compteId]);
++        $estInscrit = (bool)$stmt->fetchColumn();
++
++        if (!$p) {
++            $erreur = 'Cette partie n\'existe pas.';
++        } elseif ($action === 'inscrire') {
++            if ($p['statut'] !== 'ouverte')            { $erreur = 'Cette partie a été annulée.'; }
++            elseif ($p['debut'] <= $maintenant)        { $erreur = 'Cette partie a déjà commencé.'; }
++            elseif ((int)$p['mj_id'] === $compteId)    { $erreur = 'Vous êtes le MJ de cette partie.'; }
++            elseif ($estInscrit)                       { $erreur = 'Vous êtes déjà inscrit.'; }
++            elseif ($nbInscrits >= (int)$p['places'])  { $erreur = 'Il n\'y a plus de place.'; }
++            else {
++                // Monétisation (plus tard) : 'en_attente' tant que le paiement n'est pas fait
++                $pdo->prepare('INSERT INTO parties_inscriptions (partie_id, compte_id, paiement) VALUES (?, ?, ?)')
++                    ->execute([$partieId, $compteId, 'non_requis']);
++                $message = 'Vous êtes inscrit ! Rendez-vous ' . dateLisible($p['debut']) . '.';
++            }
++        } elseif ($action === 'desinscrire') {
++            if (!$estInscrit)                          { $erreur = 'Vous n\'êtes pas inscrit à cette partie.'; }
++            elseif ($p['debut'] <= $maintenant)        { $erreur = 'La partie a déjà commencé.'; }
++            else {
++                $pdo->prepare('DELETE FROM parties_inscriptions WHERE partie_id = ? AND compte_id = ?')
++                    ->execute([$partieId, $compteId]);
++                $message = 'Votre inscription a été annulée.';
++            }
++        } elseif ($action === 'annuler') {
++            if ((int)$p['mj_id'] !== $compteId)        { $erreur = 'Seul le MJ peut annuler sa partie.'; }
++            elseif ($p['debut'] <= $maintenant)        { $erreur = 'La partie a déjà commencé.'; }
++            else {
++                $pdo->prepare("UPDATE parties SET statut = 'annulee' WHERE id = ?")->execute([$partieId]);
++                $message = 'La partie a été annulée. Les joueurs inscrits la verront comme annulée.';
++            }
++        }
++        $pdo->commit();
++    }
++}
++
++// ---------- Fiche détaillée : seances.php?id=X ----------
++$detail = null;
++if (isset($_GET['id'])) {
++    $stmt = $pdo->prepare("
++        SELECT p.*, c.username AS mj, h.titre AS homebrew_titre,
++               (SELECT COUNT(*) FROM parties_inscriptions i WHERE i.partie_id = p.id) AS inscrits
++        FROM parties p
++        JOIN comptes c ON c.id = p.mj_id
++        LEFT JOIN homebrews h ON h.id = p.homebrew_id AND h.statut = 'publie'
++        WHERE p.id = ?
++    ");
++    $stmt->execute([(int)$_GET['id']]);
++    $detail = $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
++
++    if ($detail) {
++        $stmt = $pdo->prepare('SELECT c.id, c.username FROM parties_inscriptions i JOIN comptes c ON c.id = i.compte_id
++                               WHERE i.partie_id = ? ORDER BY i.created_at');
++        $stmt->execute([$detail['id']]);
++        $joueurs = $stmt->fetchAll(PDO::FETCH_ASSOC);
++        $joueursIds = array_map('intval', array_column($joueurs, 'id'));
++    } else {
++        http_response_code(404);
++    }
++}
++
++// ---------- Liste ----------
++$format = isset($_GET['format'], $formats[$_GET['format']]) ? $_GET['format'] : '';
++$niveau = isset($_GET['niveau'], $niveaux[$_GET['niveau']]) ? $_GET['niveau'] : '';
++$q      = trim($_GET['q'] ?? '');
++$mes    = isset($_GET['mes']) && $compteId;
++
++$where  = [];
++$params = [];
++if ($mes) {
++    // Mes parties : celles où je suis MJ ou inscrit, passées comprises
++    $where[] = '(p.mj_id = :moi OR EXISTS (SELECT 1 FROM parties_inscriptions i WHERE i.partie_id = p.id AND i.compte_id = :moi))';
++    $params[':moi'] = $compteId;
++    $ordre = 'p.debut DESC';
++} else {
++    $where[] = "p.statut = 'ouverte'";
++    $where[] = 'p.debut > :maintenant';
++    $params[':maintenant'] = $maintenant;
++    $ordre = 'p.debut ASC';
++}
++if ($format !== '') { $where[] = 'p.format = :format'; $params[':format'] = $format; }
++if ($niveau !== '') { $where[] = 'p.niveau = :niveau'; $params[':niveau'] = $niveau; }
++if ($q !== '')      { $where[] = '(p.titre LIKE :q OR p.jeu LIKE :q OR p.description LIKE :q)'; $params[':q'] = "%$q%"; }
++
++$stmt = $pdo->prepare("
++    SELECT p.*, c.username AS mj,
++           (SELECT COUNT(*) FROM parties_inscriptions i WHERE i.partie_id = p.id) AS inscrits
++    FROM parties p
++    JOIN comptes c ON c.id = p.mj_id
++    WHERE " . implode(' AND ', $where) . "
++    ORDER BY $ordre
++");
++$stmt->execute($params);
++$parties = $stmt->fetchAll(PDO::FETCH_ASSOC);
++
++function lienFiltre(array $changes) {
++    $p = array_filter(array_merge($_GET, $changes), fn($v) => $v !== '' && $v !== null);
++    unset($p['id']);
++    return '?' . http_build_query($p);
++}
++?>
+ <!DOCTYPE html>
+ <html lang="fr">
+ <head>
+     <meta charset="UTF-8">
+-    <title>Séances</title>
+-    <script src="/js/scriptseances.js"></script>
++    <meta name="viewport" content="width=device-width, initial-scale=1.0">
++    <title><?= $detail ? e($detail['titre']) . ' – Parties' : 'Parties – Guilde des Rôlistes' ?></title>
+     <link rel="stylesheet" href="/css/style.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+ </head>
+@@ -12,42 +154,187 @@
+ <body class="seance_fond">
+ 
+     <?php include __DIR__ . '/../include/header.php'; ?>
+-    
+-    <section class="bodysection" id="accueil">
+-        <a class="scroll-down" href="#footer">Scroll <i class="fa-solid fa-arrow-down"></i></a>
+-        <div class="seances" id="seances">
+-            <h1 class="seance_titre">Nos Séances</h1>
+-            <div class="seance_texte from-left">
+-                <p>L’âme d’un aventurier s'est emparée de vous ? Vous
+-                souhaitez dès maintenant partir dans des contrées
+-                lointaines, affronter monts et merveilles de toutes
+-                époques, tout univers ?
+-                Alors la Guilde des Rôlistes se fera un plaisir de vous
+-                accueillir où que vous alliez, que ce soit un monde
+-                fantastique, une planète futuriste ou une
+-                apocalypse zombie, vous pourrez compter sur nous pour
+-                vous épauler, vous guider, et vous narrer vos aventures !
+-                La Guilde des Rôlistes ? La guilde universelle.</p>
++
++<?php if (isset($_GET['id'])): ?>
++
++    <section class="bodysection">
++        <a class="cellier-retour" href="/seances.php"><i class="fa-solid fa-arrow-left"></i> Toutes les parties</a>
++
++        <?php if ($message): ?><p class="cellier-ok"><?= e($message) ?></p><?php endif; ?>
++        <?php if ($erreur): ?><ul class="cellier-erreurs"><li><?= e($erreur) ?></li></ul><?php endif; ?>
++
++        <?php if (!$detail): ?>
++            <div class="cellier-vide">
++                <i class="fa-solid fa-ghost"></i>
++                <p>Cette partie n'existe pas.</p>
+             </div>
++        <?php else:
++            $placesRestantes = max(0, (int)$detail['places'] - (int)$detail['inscrits']);
++            $passee   = $detail['debut'] <= $maintenant;
++            $annulee  = $detail['statut'] === 'annulee';
++            $estMj    = $compteId && $compteId === (int)$detail['mj_id'];
++            $inscrit  = $compteId && in_array($compteId, $joueursIds, true);
++        ?>
++            <article class="cellier-fiche">
++                <div class="cellier-fiche-contenu">
++                    <div class="cellier-badges">
++                        <span class="cellier-badge badge-format"><i class="fa-solid <?= $formats[$detail['format']]['icon'] ?>"></i> <?= e($formats[$detail['format']]['label']) ?></span>
++                        <span class="cellier-badge badge-niveau"><?= e($niveaux[$detail['niveau']]) ?></span>
++                        <?php if ($annulee): ?><span class="cellier-badge badge-annulee">Annulée</span><?php endif; ?>
++                        <?php if ($passee && !$annulee): ?><span class="cellier-badge badge-passee">Terminée</span><?php endif; ?>
++                    </div>
++                    <h1><?= e($detail['titre']) ?></h1>
+ 
+-            <div class="horaires">
+-                <h1 class="horaire_titre">Horaires</h1>
+-                <div class="horaire_texte from-right">
+-                <p>Nous sommes à votre disposition les week-ends et jours fériés aux horaires suivants :</p>
+-                <ul>
+-                    <li>Le matin : de 9h-13h</li>
+-                    <li>L’après-midi : 14h30-18h30</li>
+-                </ul>
+-                <p>Tarifs par personne :</p>
+-                <ul>
+-                    <li>Séance de 2 heures : 18 €</li>
+-                    <li>Séance de 4 heures : 30 €</li>
+-                </ul>
++                    <ul class="partie-infos">
++                        <li><i class="fa-solid fa-calendar-days"></i> <?= e(ucfirst(dateLisible($detail['debut']))) ?></li>
++                        <li><i class="fa-solid fa-hourglass-half"></i> <?= e(dureeLisible((int)$detail['duree_min'])) ?></li>
++                        <li><i class="fa-solid fa-dice-d20"></i> <?= e($detail['jeu']) ?>
++                            <?php if ($detail['homebrew_titre']): ?>
++                                · univers <a href="/jeux.php?id=<?= (int)$detail['homebrew_id'] ?>"><?= e($detail['homebrew_titre']) ?></a>
++                            <?php endif; ?>
++                        </li>
++                        <li><i class="fa-solid fa-location-dot"></i>
++                            <?php if ($inscrit || $estMj || $detail['format'] === 'presentiel'): ?>
++                                <?= e($detail['lieu'] ?: 'Lieu communiqué par le MJ') ?>
++                            <?php else: ?>
++                                Lien communiqué aux inscrits
++                            <?php endif; ?>
++                        </li>
++                        <li><i class="fa-solid fa-hat-wizard"></i> MJ : <?= e($detail['mj']) ?></li>
++                        <li><i class="fa-solid fa-coins"></i> <?= e(prixLisible((int)$detail['prix_cents'])) ?> <?= $detail['prix_cents'] > 0 ? 'par joueur' : '' ?></li>
++                    </ul>
++
++                    <p class="cellier-fiche-resume"><?= nl2br(e($detail['description'])) ?></p>
++
++                    <div class="partie-places">
++                        <div class="partie-places-barre"><span style="width: <?= round(100 * (int)$detail['inscrits'] / max(1, (int)$detail['places'])) ?>%"></span></div>
++                        <p><?= (int)$detail['inscrits'] ?> / <?= (int)$detail['places'] ?> joueurs
++                           <?= !$annulee && !$passee ? ($placesRestantes ? "· $placesRestantes place" . ($placesRestantes > 1 ? 's' : '') . ' restante' . ($placesRestantes > 1 ? 's' : '') : '· complet') : '' ?></p>
++                        <?php if ($joueurs): ?>
++                            <p class="partie-joueurs"><i class="fa-solid fa-users"></i> <?= e(implode(', ', array_column($joueurs, 'username'))) ?></p>
++                        <?php endif; ?>
++                    </div>
++
++                    <?php if (!$annulee && !$passee): ?>
++                        <form method="post" class="partie-action">
++                            <input type="hidden" name="csrf" value="<?= e(jetonCsrf()) ?>">
++                            <input type="hidden" name="partie_id" value="<?= (int)$detail['id'] ?>">
++                            <?php if (!$compteId): ?>
++                                <a class="cellier-btn" href="/Connexion.php">Se connecter pour s'inscrire</a>
++                            <?php elseif ($estMj): ?>
++                                <button type="submit" name="action" value="annuler"
++                                        onclick="return confirm('Annuler cette partie pour tous les joueurs ?');">
++                                    <i class="fa-solid fa-ban"></i> Annuler ma partie
++                                </button>
++                            <?php elseif ($inscrit): ?>
++                                <button type="submit" name="action" value="desinscrire">
++                                    <i class="fa-solid fa-user-minus"></i> Me désinscrire
++                                </button>
++                            <?php elseif ($placesRestantes > 0): ?>
++                                <button type="submit" name="action" value="inscrire" class="partie-inscrire">
++                                    <i class="fa-solid fa-user-plus"></i> M'inscrire
++                                </button>
++                            <?php else: ?>
++                                <p>Cette partie est complète.</p>
++                            <?php endif; ?>
++                        </form>
++                    <?php endif; ?>
+                 </div>
++            </article>
++        <?php endif; ?>
++    </section>
++
++<?php else: ?>
++
++    <section class="bodysection">
++        <a class="scroll-down" href="#parties">Scroll <i class="fa-solid fa-arrow-down"></i></a>
++        <div class="seances">
++            <h1 class="seance_titre">Les Parties</h1>
++            <div class="jeux_premiere_page">
++                <p>L'âme d'un aventurier s'est emparée de vous ? Les Maîtres du Jeu de la Guilde vous ouvrent leurs tables : contrées fantastiques, planètes futuristes ou apocalypse zombie, en présentiel ou en ligne.
++                Choisissez votre aventure, réservez votre place, et laissez-vous narrer vos exploits. Vous préférez être de l'autre côté de l'écran ? Proposez votre propre partie !</p>
++                <a class="cellier-btn" href="/creer_partie.php"><i class="fa-solid fa-hat-wizard"></i> Proposer une partie</a>
+             </div>
+         </div>
+     </section>
+-    
++
++    <section class="bodysection" id="parties">
++        <h1 class="jeu_titre"><?= $mes ? 'Mes parties' : 'Prochaines parties' ?></h1>
++
++        <form class="cellier-filtres" method="get" action="#parties">
++            <div class="cellier-types">
++                <a href="<?= e(lienFiltre(['format' => ''])) ?>#parties" class="<?= $format === '' ? 'actif' : '' ?>">Toutes</a>
++                <?php foreach ($formats as $cle => $f): ?>
++                    <a href="<?= e(lienFiltre(['format' => $cle])) ?>#parties" class="<?= $format === $cle ? 'actif' : '' ?>">
++                        <i class="fa-solid <?= $f['icon'] ?>"></i> <?= e($f['label']) ?>
++                    </a>
++                <?php endforeach; ?>
++                <?php if ($compteId): ?>
++                    <a href="<?= e(lienFiltre(['mes' => $mes ? '' : '1'])) ?>#parties" class="<?= $mes ? 'actif' : '' ?>">
++                        <i class="fa-solid fa-user"></i> Mes parties
++                    </a>
++                <?php endif; ?>
++            </div>
++            <div class="cellier-recherche">
++                <?php if ($format !== ''): ?><input type="hidden" name="format" value="<?= e($format) ?>"><?php endif; ?>
++                <?php if ($mes): ?><input type="hidden" name="mes" value="1"><?php endif; ?>
++                <input type="search" name="q" placeholder="Rechercher un jeu, un titre…" value="<?= e($q) ?>">
++                <select name="niveau">
++                    <option value="">Tous les niveaux</option>
++                    <?php foreach ($niveaux as $cle => $label): ?>
++                        <option value="<?= $cle ?>" <?= $niveau === $cle ? 'selected' : '' ?>><?= e($label) ?></option>
++                    <?php endforeach; ?>
++                </select>
++                <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
++            </div>
++        </form>
++
++        <?php if (!$parties): ?>
++            <div class="cellier-vide">
++                <i class="fa-solid fa-dice"></i>
++                <p><?= $mes ? 'Vous n\'avez encore aucune partie.' : 'Aucune partie prévue pour le moment… Et si vous en proposiez une ?' ?></p>
++                <a class="cellier-btn" href="/creer_partie.php">Proposer une partie</a>
++            </div>
++        <?php else: ?>
++            <div class="parties-liste">
++                <?php foreach ($parties as $p):
++                    $t = strtotime($p['debut']);
++                    $restantes = max(0, (int)$p['places'] - (int)$p['inscrits']);
++                ?>
++                    <a class="partie-carte <?= $p['statut'] === 'annulee' || $p['debut'] <= $maintenant ? 'terminee' : '' ?>" href="?id=<?= (int)$p['id'] ?>">
++                        <div class="partie-date">
++                            <span class="partie-jour"><?= date('d', $t) ?></span>
++                            <span class="partie-mois"><?= $moisCourts[(int)date('n', $t)] ?></span>
++                            <span class="partie-heure"><?= date('G\hi', $t) ?></span>
++                        </div>
++                        <div class="partie-contenu">
++                            <h2><?= e($p['titre']) ?></h2>
++                            <p class="partie-sous-titre">
++                                <i class="fa-solid fa-dice-d20"></i> <?= e($p['jeu']) ?> ·
++                                <i class="fa-solid <?= $formats[$p['format']]['icon'] ?>"></i> <?= e($formats[$p['format']]['label']) ?> ·
++                                <i class="fa-solid fa-hourglass-half"></i> <?= e(dureeLisible((int)$p['duree_min'])) ?> ·
++                                MJ <?= e($p['mj']) ?>
++                            </p>
++                            <p><?= e(mb_strimwidth($p['description'], 0, 160, '…')) ?></p>
++                        </div>
++                        <div class="partie-cote">
++                            <span class="partie-prix"><?= e(prixLisible((int)$p['prix_cents'])) ?></span>
++                            <?php if ($p['statut'] === 'annulee'): ?>
++                                <span class="partie-dispo complet">Annulée</span>
++                            <?php elseif ($p['debut'] <= $maintenant): ?>
++                                <span class="partie-dispo complet">Terminée</span>
++                            <?php else: ?>
++                                <span class="partie-dispo <?= $restantes ? '' : 'complet' ?>"><?= $restantes ? $restantes . ' place' . ($restantes > 1 ? 's' : '') : 'Complet' ?></span>
++                            <?php endif; ?>
++                        </div>
++                    </a>
++                <?php endforeach; ?>
++            </div>
++        <?php endif; ?>
++    </section>
++
++<?php endif; ?>
++
+     <footer>
+         <div class="footer" id="footer">
+             <div class="about_us">
+@@ -64,4 +351,3 @@
+ 
+ </body>
+ </html>
+-
+diff --git a/sql/script_init_parties.sql b/sql/script_init_parties.sql
+new file mode 100644
+index 0000000..2758cec
+--- /dev/null
++++ b/sql/script_init_parties.sql
+@@ -0,0 +1,36 @@
++-- Parties proposées par les MJ et inscriptions des joueurs (MySQL)
++-- S'appuie sur les tables existantes `comptes` et `homebrews`.
++
++CREATE TABLE parties (
++    id          INT AUTO_INCREMENT PRIMARY KEY,
++    mj_id       INT NOT NULL,
++    titre       VARCHAR(120) NOT NULL,
++    description TEXT NOT NULL,
++    jeu         VARCHAR(100) NOT NULL,
++    homebrew_id INT NULL,
++    format      ENUM('presentiel', 'en_ligne') NOT NULL,
++    lieu        VARCHAR(200) NULL,
++    niveau      ENUM('debutant', 'tous', 'confirme') NOT NULL DEFAULT 'tous',
++    debut       DATETIME NOT NULL,
++    duree_min   SMALLINT NOT NULL,
++    places      TINYINT NOT NULL,
++    prix_cents  INT NOT NULL DEFAULT 0,          -- prix par joueur, en centimes
++    statut      ENUM('ouverte', 'annulee') NOT NULL DEFAULT 'ouverte',
++    created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    CHECK (duree_min BETWEEN 30 AND 720),
++    CHECK (places BETWEEN 1 AND 12),
++    CHECK (prix_cents >= 0),
++    FOREIGN KEY (mj_id)       REFERENCES comptes(id)   ON DELETE CASCADE,
++    FOREIGN KEY (homebrew_id) REFERENCES homebrews(id) ON DELETE SET NULL,
++    INDEX (debut), INDEX (statut)
++);
++
++CREATE TABLE parties_inscriptions (
++    partie_id  INT NOT NULL,
++    compte_id  INT NOT NULL,
++    paiement   ENUM('non_requis', 'en_attente', 'paye', 'rembourse') NOT NULL DEFAULT 'non_requis', -- monétisation
++    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    PRIMARY KEY (partie_id, compte_id),
++    FOREIGN KEY (partie_id) REFERENCES parties(id) ON DELETE CASCADE,
++    FOREIGN KEY (compte_id) REFERENCES comptes(id) ON DELETE CASCADE
++);
+-- 
+2.43.0
+
